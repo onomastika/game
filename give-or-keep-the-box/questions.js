@@ -1,0 +1,22 @@
+export const QUESTIONS = [
+  { id: 'F01', prompt: 'What _____ you do after school?', answers: ['do', 'does', 'are', 'is'], correct: 0 },
+  { id: 'F02', prompt: 'Where _____ your cousin live?', answers: ['do', 'does', 'is', 'are'], correct: 1 },
+  { id: 'F03', prompt: 'How old _____ your brother?', answers: ['are', 'do', 'is', 'does'], correct: 2 },
+  { id: 'F04', prompt: 'What _____ the children doing?', answers: ['is', 'do', 'are', 'does'], correct: 2 },
+  { id: 'F05', prompt: 'What time _____ the English lesson start?', answers: ['do', 'does', 'is', 'are'], correct: 1 },
+  { id: 'F06', prompt: 'Who _____ got a red bike?', answers: ['have', 'does', 'has', 'is'], correct: 2 },
+  { id: 'F07', prompt: 'Where _____ your friends play football?', answers: ['does', 'are', 'do', 'is'], correct: 2 },
+  { id: 'F08', prompt: 'What _____ the girl’s name?', answers: ['are', 'is', 'do', 'does'], correct: 1 },
+  { id: 'F09', prompt: 'How many pets _____ Ben got?', answers: ['have', 'has', 'is', 'does'], correct: 1 },
+  { id: 'F10', prompt: 'Which sport _____ you like best?', answers: ['does', 'are', 'do', 'is'], correct: 2 },
+  { id: 'F11', prompt: 'Who _____ your sister sit next to in class?', answers: ['do', 'does', 'is', 'has'], correct: 1 },
+  { id: 'F12', prompt: 'What _____ your parents doing now?', answers: ['is', 'do', 'does', 'are'], correct: 3 },
+  { id: 'F13', prompt: 'Where does Tom keep _____ lunch box?', answers: ['his', 'he', 'him', 'they'], correct: 0 },
+  { id: 'F14', prompt: 'How _____ does Mia visit her grandma?', answers: ['much', 'many', 'often', 'old'], correct: 2 },
+  { id: 'F15', prompt: 'What _____ you wearing today?', answers: ['do', 'are', 'is', 'does'], correct: 1 },
+  { id: 'F16', prompt: 'Which book _____ Oliver want to read?', answers: ['do', 'is', 'does', 'are'], correct: 2 },
+  { id: 'F17', prompt: 'Where _____ the children going after lunch?', answers: ['are', 'do', 'does', 'is'], correct: 0 },
+  { id: 'F18', prompt: 'What _____ your favourite school subject?', answers: ['are', 'do', 'is', 'does'], correct: 2 },
+  { id: 'F19', prompt: 'How many cousins _____ you got?', answers: ['has', 'are', 'have', 'does'], correct: 2 },
+  { id: 'F20', prompt: 'What does your best friend do _____ Saturdays?', answers: ['at', 'on', 'in', 'to'], correct: 1 }
+];
