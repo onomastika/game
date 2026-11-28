@@ -12,4 +12,6 @@ Run logic tests with `npm test` (Node's built-in test runner; no installed packa
 
 Choose 2–4 teams, edit their names, and start. Teams take turns choosing a letter, completing and saying the full question, then keeping the hidden box or giving it to another team. Wrong answers consume the letter but award no points. Your game saves locally and resumes after refresh. Sound and fullscreen are controlled from the top bar.
 
+The teacher can end a game early from the top bar; the current score then determines the winner.
+
 The 20 box values are a shuffled zero-sum set, one of each from +10 to +500 and the matching negatives. Three-team games use 18 turns and omit +10/−10.
