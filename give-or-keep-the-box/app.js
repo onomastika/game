@@ -1,5 +1,5 @@
-import {QUESTIONS} from './questions.js';
-import {STORAGE_KEY,createGame,selectTile,answerQuestion,chooseKeep,chooseGive,selectRecipient,continueFromFeedback,nextTurn,finishEarly,winners,validateSaved,fullQuestion} from './game.js';
+import {QUESTIONS} from './questions.js?v=20261128-4';
+import {STORAGE_KEY,createGame,selectTile,answerQuestion,chooseKeep,chooseGive,selectRecipient,continueFromFeedback,nextTurn,finishEarly,winners,validateSaved,fullQuestion} from './game.js?v=20261128-4';
 const app=document.querySelector('#app'),toast=document.querySelector('#toast');
 let game=loadGame(),teamCount=2,setupNames=['Team Blue','Team Coral','Team Gold','Team Violet'],audioContext=null,soundPref=game?.soundEnabled??true;
 function loadGame(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const value=JSON.parse(raw);return validateSaved(value)?value:null;}catch{return null;}}

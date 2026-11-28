@@ -1,4 +1,4 @@
-import { QUESTIONS } from './questions.js';
+import { QUESTIONS } from './questions.js?v=20261128-4';
 export const STORAGE_KEY = 'give-or-keep-box-v1';
 export const BOX_VALUES = [10,20,30,50,75,100,150,200,300,500,-10,-20,-30,-50,-75,-100,-150,-200,-300,-500];
 export function shuffle(items, rng=Math.random) {
