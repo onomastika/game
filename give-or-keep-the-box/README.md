@@ -1,6 +1,6 @@
 # Give or Keep the Box — Flyers Grammar
 
-A self-contained classroom game show for practising A2 Flyers-style question formation. It uses the 20 author-written Flyers grammar questions from [Turbo Race](https://github.com/onomastika/turbo-race/blob/da23ffbfd30bb66e019fda53fc12545b3883b13a/game.js), with the documented grammar correction to F14. These are practice items, not official Cambridge exam questions.
+A self-contained classroom game show with 20 A2 Flyers-style Part 2 gap-fill questions and four Speaking Part 4 “Tell me…” prompts. Every game includes all four speaking prompts and draws a random set of gap-fill questions. The gap-fill items are original practice questions; the speaking prompts are examples from Cambridge and Collins preparation materials, not a full official exam script.
 
 ## Run
 
@@ -10,7 +10,7 @@ Run logic tests with `npm test` (Node's built-in test runner; no installed packa
 
 ## Play
 
-Choose 2–4 teams, edit their names, and start. Teams take turns choosing a letter, completing and saying the full question, then keeping the hidden box or giving it to another team. Wrong answers consume the letter but award no points. Your game saves locally and resumes after refresh. Sound and fullscreen are controlled from the top bar.
+Choose 2–4 teams, edit their names, and start. Teams take turns choosing a letter. Gap-fill prompts use four choices; for “Tell me…” prompts the student answers aloud and the teacher confirms the response. Then the active team can keep the hidden box or give it to another team. Wrong gap-fill answers consume the letter but award no points. Your game saves locally and resumes after refresh. Sound and fullscreen are controlled from the top bar.
 
 The teacher can end a game early from the top bar; the current score then determines the winner.
 

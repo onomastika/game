@@ -6,3 +6,12 @@
 
 .three-team-board .letter-tile:nth-child(16){grid-column:2}
 .results-stage .finish-action{display:none}
+
+/* Open-ended Part 4 prompt */
+.speaking-stage .question-kicker{color:var(--green)}
+.speaking-stage .question-prompt{max-width:1080px;margin-bottom:clamp(12px,2.5vh,26px)}
+.speaking-hint{margin:0 auto clamp(20px,3vh,34px);color:#bac9e0;font-size:clamp(19px,2vw,27px);font-weight:650}
+.speaking-stage .answer-grid{grid-template-columns:1fr;max-width:760px}
+.speaking-stage .speaking-answer{justify-content:center;text-align:center;min-height:clamp(76px,10vh,108px);color:#fff}
+.speaking-stage .speaking-answer .answer-number{color:var(--green)}
+@media(max-width:700px){.speaking-hint{font-size:16px}.speaking-stage .answer-grid{max-width:100%}.speaking-stage .speaking-answer{height:68px;font-size:21px}}
