@@ -1,7 +1,8 @@
 import {QUESTIONS} from './questions.js?v=20261128-4';
 import {STORAGE_KEY,createGame,selectTile,answerQuestion,chooseKeep,chooseGive,selectRecipient,continueFromFeedback,nextTurn,finishEarly,winners,validateSaved,fullQuestion} from './game.js?v=20261128-4';
 const app=document.querySelector('#app'),toast=document.querySelector('#toast');
-let game=loadGame(),teamCount=2,setupNames=['Team Blue','Team Coral','Team Gold','Team Violet'],audioContext=null,soundPref=game?.soundEnabled??true,projectorMode=localStorage.getItem('give-or-keep-projector-mode')==='true';
+let game=loadGame(),teamCount=2,setupNames=['Team Blue','Team Coral','Team Gold','Team Violet'],audioContext=null,soundPref=game?.soundEnabled??true,projectorMode=false;
+try{projectorMode=localStorage.getItem('give-or-keep-projector-mode')==='true';}catch{}
 document.documentElement.classList.toggle('projector-mode',projectorMode);
 function loadGame(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return null;const value=JSON.parse(raw);return validateSaved(value)?value:null;}catch{return null;}}
 function save(){try{if(game)localStorage.setItem(STORAGE_KEY,JSON.stringify(game));}catch{}}
