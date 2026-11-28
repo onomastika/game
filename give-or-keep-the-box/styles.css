@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 .three-team-board .letter-tile:nth-child(16){grid-column:2}
+.results-stage .finish-action{display:none}
