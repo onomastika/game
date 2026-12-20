@@ -30,3 +30,10 @@
     transform:translateX(100vw) rotate(90deg);
   }
 }
+
+/* Modal controls remain keyboard-visible and scrollable in either game orientation. */
+.modal-body{-webkit-overflow-scrolling:touch;scroll-padding-block:12px}
+.modal-card :focus-visible{outline:2px solid #f5d18a;outline-offset:-2px}
+.modal-card .story-title:focus{outline:none}
+.modal-card button,.resource,.rail-button,.tool-button,.story-teaser,.settings-button{touch-action:manipulation}
+@media (pointer:coarse){.modal-card .tiny,.modal-card .close-modal{min-width:44px;min-height:44px}}
