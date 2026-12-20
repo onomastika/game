@@ -1,4 +1,5 @@
-import type { Flags, GameState, StatChanges } from '../core/types.js';
+import { RESOURCE_META } from '../core/catalog.js';
+import type { Flags, GameState, Metric, StatChanges } from '../core/types.js';
 
 /** Stable identifiers for the existing social policies (not additional save fields). */
 export type PolicyId = 'labor-committee' | 'engineering-support' | 'investigation';
@@ -62,10 +63,22 @@ export function previewPolicyEffects(state: PolicyState): PolicyEffect[] {
 }
 
 export function applyPolicies(s: GameState, apply: (d: StatChanges) => void, lines: string[]): void {
+  const summaries: string[] = [];
   for (const rule of RULES) {
     const effect = effectFor(rule, s);
     if (!effect) continue;
+    // Measure this policy separately so caps never appear as earned resources.
+    const before = (Object.keys(effect.delta) as Metric[]).map(metric => ({
+      metric, value: s[metric], requested: effect.delta[metric] ?? 0,
+    }));
     apply(effect.delta);
-    if (effect.report) lines.push(effect.report);
+    const changes = before.map(({ metric, value, requested }) => {
+      const actual = s[metric] - value;
+      const amount = actual > 0 ? `+${actual}` : String(actual);
+      const limit = requested > 0 && actual < requested ? ' (предел)' : '';
+      return `${RESOURCE_META[metric][1].toLowerCase()} ${amount}${limit}`;
+    });
+    summaries.push(`${effect.title}: ${changes.join(', ')}`);
   }
+  if (summaries.length) lines.push(`${summaries.join('; ')}.`);
 }
