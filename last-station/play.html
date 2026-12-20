@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1219">
 <meta name="color-scheme" content="dark">
 <title>Последняя станция — Командный пункт</title>
@@ -40,6 +40,13 @@
     transform:translateX(100vw) rotate(90deg);
   }
 }
+
+/* Modal controls remain keyboard-visible and scrollable in either game orientation. */
+.modal-body{-webkit-overflow-scrolling:touch;scroll-padding-block:12px}
+.modal-card :focus-visible{outline:2px solid #f5d18a;outline-offset:-2px}
+.modal-card .story-title:focus{outline:none}
+.modal-card button,.resource,.rail-button,.tool-button,.story-teaser,.settings-button{touch-action:manipulation}
+@media (pointer:coarse){.modal-card .tiny,.modal-card .close-modal{min-width:44px;min-height:44px}}
 </style>
 </head>
 <body>
@@ -246,30 +253,57 @@ exports.settleEconomy = settleEconomy;
 const rules_js_1 = require("./rules.js");
 function settleEconomy(s, apply, log) {
     const { foodIncome, waterIncome, powerIncome, eat, drink, burn, clinic } = (0, rules_js_1.forecast)(s);
+    // Consumption is limited by available stock. Keep the existing net settlement
+    // and crisis thresholds, but never claim that absent supplies were consumed.
+    const consumedFood = Math.min(eat, s.food + foodIncome);
+    const consumedWater = Math.min(drink, s.water + waterIncome);
+    const consumedPower = Math.min(burn, s.power + powerIncome);
     apply({ food: foodIncome - eat, water: waterIncome - drink, power: powerIncome - burn, morale: -1 });
-    const lines = [`Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`, `На содержание станции потрачено ${eat} ед. еды, ${drink} ед. воды и ${burn} ед. энергии.`];
-    let extra = 'Станция готовится к новому дню.';
+    const lines = [
+        `Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`,
+        `На содержание станции потрачено ${consumedFood} ед. еды, ${consumedWater} ед. воды и ${consumedPower} ед. энергии.`,
+    ];
+    const shortages = [];
+    if (consumedFood < eat)
+        shortages.push(`еда: ${eat - consumedFood}`);
+    if (consumedWater < drink)
+        shortages.push(`вода: ${drink - consumedWater}`);
+    if (consumedPower < burn)
+        shortages.push(`энергия: ${burn - consumedPower}`);
+    if (shortages.length)
+        lines.push(`Не хватило ресурсов (ед.): ${shortages.join('; ')}.`);
+    // Multiple shortages used to overwrite each other's report. Accumulate them
+    // in the same order the penalties are applied and reflect actual losses.
+    const crises = [];
+    function lossText(lost, normal, single, none) {
+        return lost === 2 ? normal : lost === 1 ? single : none;
+    }
     if (s.food === 0) {
+        const before = s.pop;
         apply({ morale: -9, trust: -7, pop: -2 });
-        extra = 'Голод унёс две жизни. На кухне почти пусто.';
-        log('Голод: двое жителей погибли.', true);
+        const lost = before - s.pop;
+        crises.push(lossText(lost, 'Голод унёс две жизни. На кухне почти пусто.', 'Голод унёс одну жизнь. На кухне почти пусто.', 'На кухне почти пусто. Новых потерь от голода нет.'));
+        log(lossText(lost, 'Голод: двое жителей погибли.', 'Голод: один житель погиб.', 'Голод: новых потерь нет.'), true);
     }
     if (s.water === 0) {
+        const before = s.pop;
         apply({ morale: -9, trust: -7, pop: -2 });
-        extra = 'Недостаток воды унёс две жизни.';
-        log('Недостаток воды: погибли двое жителей.', true);
+        const lost = before - s.pop;
+        crises.push(lossText(lost, 'Недостаток воды унёс две жизни.', 'Недостаток воды унёс одну жизнь.', 'Вода закончилась. Новых потерь нет.'));
+        log(lossText(lost, 'Недостаток воды: погибли двое жителей.', 'Недостаток воды: погиб один житель.', 'Недостаток воды: новых потерь нет.'), true);
     }
     if (s.power === 0) {
         apply({ morale: -7, trust: -5 });
-        extra = 'Станция погрузилась во тьму. Фильтрация и медицинские приборы под угрозой.';
+        crises.push('Станция погрузилась во тьму. Фильтрация и медицинские приборы под угрозой.');
         log('Аварийное отключение электричества.', true);
     }
     if (s.day >= 4 && s.day <= 6 && clinic < 2) {
+        const before = s.pop;
         apply({ pop: -2, morale: -4 });
-        extra = 'Недостаток медиков: болезнь унесла две жизни.';
+        crises.push(lossText(before - s.pop, 'Недостаток медиков: болезнь унесла две жизни.', 'Недостаток медиков: болезнь унесла одну жизнь.', 'Недостаток медиков: новых потерь нет.'));
         log('Медпункт не справляется с нагрузкой.', true);
     }
-    return { lines, extra };
+    return { lines, extra: crises.join(' ') || 'Станция готовится к новому дню.' };
 }
 
 },
@@ -360,7 +394,7 @@ void startScene();
 "/js/persistence/storage.js":function(module,exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BACKUP_KEY = exports.STORAGE_KEY = void 0;
+exports.RECOVERY_KEY = exports.CHECKPOINT_KEY = exports.BACKUP_KEY = exports.STORAGE_KEY = void 0;
 exports.decodeSave = decodeSave;
 exports.load = load;
 exports.save = save;
@@ -368,6 +402,10 @@ const initial_js_1 = require("../core/initial.js");
 const catalog_js_1 = require("../core/catalog.js");
 exports.STORAGE_KEY = 'laststation_russian_v01';
 exports.BACKUP_KEY = exports.STORAGE_KEY + '_pre_architecture_first';
+// The legacy backup is immutable. Keep a separate last known good checkpoint
+// and archive unreadable primary saves rather than overwriting them.
+exports.CHECKPOINT_KEY = exports.STORAGE_KEY + '_checkpoint';
+exports.RECOVERY_KEY = exports.STORAGE_KEY + '_unreadable';
 const record = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const version = 1;
 function validDeltas(x) {
@@ -379,7 +417,7 @@ function validDeltas(x) {
         const names = Object.fromEntries(catalog_js_1.metricKeys.map(k => [catalog_js_1.RESOURCE_META[k][1], k]));
         while (rest) {
             const m = /^<span class="(?:pos|neg)">([^<>]+) ([+-]?\d+(?:\.\d+)?)<\/span>/.exec(rest);
-            if (!m || !Object.hasOwn(names, m[1]) || !Number.isFinite(Number(m[2])))
+            if (!m || !Object.hasOwn(names, m[1]) || Object.hasOwn(out, names[m[1]]) || !Number.isFinite(Number(m[2])))
                 return null;
             out[names[m[1]]] = Number(m[2]);
             rest = rest.slice(m[0].length);
@@ -417,6 +455,32 @@ function decodeSave(raw) {
         return null;
     return { ...structuredClone(s), last: last ? { text: last.text, deltas: last.deltas, follow: last.detail } : null, report: report ? { text: report.text, deltas: report.deltas, extra: report.detail } : null };
 }
+function parseSaved(raw) {
+    if (raw === null)
+        return null;
+    try {
+        return decodeSave(JSON.parse(raw));
+    }
+    catch {
+        return null;
+    }
+}
+function archiveUnreadable(raw) {
+    // Never replace the pre-migration backup or a different corrupt payload.
+    // Repeated attempts with the same raw bytes reuse the existing archive.
+    for (let i = 0; i < 32; i++) {
+        const key = i === 0 ? exports.RECOVERY_KEY : `${exports.RECOVERY_KEY}_${i}`;
+        const existing = localStorage.getItem(key);
+        if (existing === raw)
+            return;
+        if (existing === null) {
+            localStorage.setItem(key, raw);
+            return;
+        }
+    }
+    // All archive slots occupied: fail safely instead of deleting original data.
+    throw new Error('No free recovery archive slot');
+}
 function load() {
     let raw;
     try {
@@ -427,30 +491,52 @@ function load() {
     }
     if (raw === null)
         return { state: (0, initial_js_1.freshState)(), status: 'unsaved' };
+    const state = parseSaved(raw);
+    if (state)
+        return { state, status: 'loaded' };
+    // Resume the newest known good previous checkpoint if it exists. Keep the
+    // existing 'invalid' status so the damaged primary is not reported as saved.
+    // Do not mutate storage during load; the next successful write archives it.
+    let checkpoint = null;
     try {
-        const state = decodeSave(JSON.parse(raw));
-        if (state)
-            return { state, status: 'loaded' };
+        checkpoint = parseSaved(localStorage.getItem(exports.CHECKPOINT_KEY));
     }
-    catch { /* invalid */ }
-    return { state: (0, initial_js_1.freshState)(), status: 'invalid' };
+    catch { /* primary remains untouched */ }
+    return { state: checkpoint ?? (0, initial_js_1.freshState)(), status: 'invalid' };
 }
 function save(state) {
     try {
+        const validated = decodeSave({ version, state });
+        if (!validated)
+            return 'invalid';
+        const next = JSON.stringify({ version, state: validated });
         const previous = localStorage.getItem(exports.STORAGE_KEY);
-        if (previous !== null && localStorage.getItem(exports.BACKUP_KEY) === null) {
-            // One-time backup before replacing a legacy or damaged save. If storage is
-            // full, fail without replacing the original.
+        if (previous === next)
+            return 'saved';
+        if (previous !== null) {
+            const prior = parseSaved(previous);
             let current = false;
             try {
                 const parsed = JSON.parse(previous);
-                current = record(parsed) && parsed.version === version && decodeSave(parsed) !== null;
+                current = record(parsed) && parsed.version === version && prior !== null;
             }
             catch { /* preserve original bytes */ }
-            if (!current)
-                localStorage.setItem(exports.BACKUP_KEY, previous);
+            if (!current) {
+                const backup = localStorage.getItem(exports.BACKUP_KEY);
+                if (backup === null)
+                    localStorage.setItem(exports.BACKUP_KEY, previous);
+                else if (backup !== previous)
+                    archiveUnreadable(previous);
+            }
+            // Update the checkpoint only from a validated save. Perform protective
+            // writes first: if quota is exceeded, the original primary survives.
+            if (prior !== null) {
+                const checkpoint = JSON.stringify({ version, state: prior });
+                if (localStorage.getItem(exports.CHECKPOINT_KEY) !== checkpoint)
+                    localStorage.setItem(exports.CHECKPOINT_KEY, checkpoint);
+            }
         }
-        localStorage.setItem(exports.STORAGE_KEY, JSON.stringify({ version, state }));
+        localStorage.setItem(exports.STORAGE_KEY, next);
         return 'saved';
     }
     catch {
@@ -470,15 +556,55 @@ Object.defineProperty(exports, "MetroScene", { enumerable: true, get: function (
 "/js/society/policies.js":function(module,exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.previewPolicyEffects = previewPolicyEffects;
 exports.applyPolicies = applyPolicies;
+// Order is part of the simulation: keep effects sequential so the core applies
+// its resource caps after each policy, exactly as in the original campaign.
+const RULES = [
+    {
+        id: 'labor-committee',
+        title: 'Рабочий комитет',
+        active: state => state.flags.labor === 'committee',
+        delta: { trust: 1 },
+    },
+    {
+        id: 'engineering-support',
+        title: 'Поддержка инженера',
+        active: state => Boolean(state.flags.engineer),
+        delta: { power: 1 },
+    },
+    {
+        id: 'investigation',
+        title: 'Итоги расследования',
+        active: state => Boolean(state.flags.investigation) && state.day === 6,
+        delta: { guards: 3, trust: 2 },
+        report: 'Расследование помогло вернуть часть дисциплины.',
+    },
+];
+function effectFor(rule, state) {
+    if (!rule.active(state))
+        return;
+    // Callers always receive their own delta object, not mutable registry data.
+    return { id: rule.id, title: rule.title, delta: { ...rule.delta }, report: rule.report };
+}
+/** Read-only projection of today's policy effects, for diagnostics or future UI. */
+function previewPolicyEffects(state) {
+    const effects = [];
+    for (const rule of RULES) {
+        const effect = effectFor(rule, state);
+        if (effect)
+            effects.push(effect);
+    }
+    return effects;
+}
 function applyPolicies(s, apply, lines) {
-    if (s.flags.labor === 'committee')
-        apply({ trust: 1 });
-    if (s.flags.engineer)
-        apply({ power: 1 });
-    if (s.flags.investigation && s.day === 6) {
-        apply({ guards: 3, trust: 2 });
-        lines.push('Расследование помогло вернуть часть дисциплины.');
+    for (const rule of RULES) {
+        const effect = effectFor(rule, s);
+        if (!effect)
+            continue;
+        apply(effect.delta);
+        if (effect.report)
+            lines.push(effect.report);
     }
 }
 
@@ -526,90 +652,100 @@ function followUp(s, eventId, apply) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.events = void 0;
+const catalog_js_1 = require("../core/catalog.js");
 const outcome = (text, add = {}, flags = {}, follow = '') => ({ text, add, flags, follow });
+// Previews are nominal direct effects, before clamping and later narrative consequences.
+// Derive values from the outcome itself so text and mechanics cannot drift apart.
+const choice = (label, context, result) => {
+    const effects = Object.entries(result.add)
+        .filter(([, value]) => value !== 0)
+        .map(([key, value]) => `${catalog_js_1.RESOURCE_META[key][1]} ${value > 0 ? '+' : '−'}${Math.abs(value)}`)
+        .join(' · ');
+    return [label, `${context} • До учёта лимитов: ${effects || 'без изменений'}`, result];
+};
 exports.events = [
     [
         { id: 'refugees', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Состав из темноты', desc: 'На станцию приходит первый поезд за трое суток. Внутри двенадцать измождённых людей. Среди них дети. Запасов хватит ненадолго, и старожилы уже недовольны.', choices: [
-                ['Впустить всех', '+12 жителей · расход еды · рост доверия', outcome('Двенадцать человек выходят на платформу. Ирина выдаёт им одеяла. Не все местные приветствуют новых соседей.', { pop: 12, food: -6, trust: 6, morale: 2 }, { refugees: 'all' })],
-                ['Впустить только шестерых', '+6 жителей · семьи будут разделены', outcome('Ты разрешаешь войти только шестерым. Родственники спорят и плачут у дверей. Поезд увозит остальных.', { pop: 6, food: -2, trust: -4, guards: 4 }, { refugees: 'half' })],
-                ['Не открывать двери', 'Без затрат · удар по доверию', outcome('Поезд уходит. Несколько жителей смотрят на тебя молча. Они запомнят, что произошло.', { trust: -10, guards: 3, morale: -3 }, { refugees: 'none' })]
+                choice('Впустить всех', 'Сохранить семьи вместе', outcome('Двенадцать человек выходят на платформу. Ирина выдаёт им одеяла. Не все местные приветствуют новых соседей.', { pop: 12, food: -6, trust: 6, morale: 2 }, { refugees: 'all' })),
+                choice('Впустить только шестерых', 'Разделить поток прибывших', outcome('Ты разрешаешь войти только шестерым. Родственники спорят и плачут у дверей. Поезд увозит остальных.', { pop: 6, food: -2, trust: -4, guards: 4 }, { refugees: 'half' })),
+                choice('Не открывать двери', 'Не принимать новых жителей', outcome('Поезд уходит. Несколько жителей смотрят на тебя молча. Они запомнят, что произошло.', { trust: -10, guards: 3, morale: -3 }, { refugees: 'none' }))
             ] },
         { id: 'generator', who: 'Андрей Ким', role: 'главный инженер', title: 'Последний резерв', desc: 'Генератор изнашивается. Андрей предлагает направить часть запасов на ремонт. Без этого в ближайшие дни могут погаснуть фильтры и медицинское оборудование.', choices: [
-                ['Отдать ресурсы на ремонт', '−5 еды · +12 энергии · инженер поддержит', outcome('Впервые за несколько дней лампы перестают мигать. Андрей обещает следить за генератором лично.', { food: -5, power: 12, trust: 2 }, { engineer: true })],
-                ['Ввести экономию', '+6 энергии · −4 духа', outcome('Станцию погружают в полумрак. Люди жалуются, но генераторы получили передышку.', { power: 6, morale: -4 }, { rationPower: true })],
-                ['Ничего не менять', 'Нет расходов сейчас · риск в дальнейшем', outcome('Ты откладываешь решение. Андрей уходит раздражённым: «Техника не слушает обещаний».', { trust: -3 }, { neglectPower: true })]
+                choice('Отдать ресурсы на ремонт', 'Поддержать инициативу инженера', outcome('Впервые за несколько дней лампы перестают мигать. Андрей обещает следить за генератором лично.', { food: -5, power: 12, trust: 2 }, { engineer: true })),
+                choice('Ввести экономию', 'Продлить работу генератора в полумраке', outcome('Станцию погружают в полумрак. Люди жалуются, но генераторы получили передышку.', { power: 6, morale: -4 }, { rationPower: true })),
+                choice('Ничего не менять', 'Отложить ремонт', outcome('Ты откладываешь решение. Андрей уходит раздражённым: «Техника не слушает обещаний».', { trust: -3 }, { neglectPower: true }))
             ] }
     ],
     [
-        { id: 'rations', who: 'Вера Алексеева', role: 'заведующая кухней', title: 'Пропавшие пайки', desc: 'Из общего склада исчезла еда. Охрана поймала подростка с двумя банками тушёнки. Его младшая сестра больна и уже сутки не ела.', choices: [
-                ['Накормить семью, провести проверку', '−3 еды · доверие ↑', outcome('Вера приносит горячий суп. К вечеру добровольцы начинают помогать самым уязвимым, но склад приходится пересчитать.', { food: -3, trust: 5, morale: 2 }, { mercy: true })],
-                ['Общее собрание о пайках', '−2 еды · больше прозрачности', outcome('Собрание проходит шумно. Жители требуют равных правил, а не случайных исключений.', { food: -2, trust: 3, guards: -3 }, { assembly: true })],
-                ['Публично наказать вора', 'Без расхода · порядок ↑ · раскол', outcome('Мальчик получает наказание. Его сестра видит это. Несколько жителей тайно приносят им еду.', { guards: 8, trust: -6, morale: -4 }, { punishment: true })]
+        { id: 'rations', who: 'Вера Алексеева', role: 'заведующая кухней', title: 'Пропавшие пайки', desc: a => `Вера приносит ведомость склада: исчезла еда. Охрана поймала подростка с двумя банками тушёнки. Его младшая сестра больна и уже сутки не ела. ${a.flags.refugees === 'all' ? 'После прибытия поезда людей за столами стало больше; спор о пайках затрагивает теперь и пришедшие семьи.' : a.flags.refugees === 'half' ? 'После разделения семей у первого поезда разговоры о справедливости особенно болезненны.' : a.flags.refugees === 'none' ? 'Воспоминание о закрытых дверях первого поезда ещё свежо. Что теперь значит справедливость внутри станции?' : 'Вопрос о справедливости пайков касается всей станции.'}`, choices: [
+                choice('Накормить семью, провести проверку', 'Помочь семье, не отменяя учёт', outcome('Вера приносит горячий суп. К вечеру добровольцы начинают помогать самым уязвимым, но склад приходится пересчитать.', { food: -3, trust: 5, morale: 2 }, { mercy: true })),
+                choice('Общее собрание о пайках', 'Сделать правила общими', outcome('Собрание проходит шумно. Жители требуют равных правил, а не случайных исключений.', { food: -2, trust: 3, guards: -3 }, { assembly: true })),
+                choice('Публично наказать вора', 'Усилить наказания', outcome('Мальчик получает наказание. Его сестра видит это. Несколько жителей тайно приносят им еду.', { guards: 8, trust: -6, morale: -4 }, { punishment: true }))
             ] },
         { id: 'trade', who: 'Марк Седов', role: 'машинист', title: 'Предложение с соседней линии', desc: 'Поезд со станции «Речная» привозит небольшой груз фильтров и предлагает обменять их на медикаменты. Переговорщики торопятся: у них собственный кризис.', choices: [
-                ['Обменять лекарства на воду', '−3 лекарства · +13 воды', outcome('Фильтры запущены. На «Речной» теперь будет сложнее лечить больных. Обе стороны понимают цену сделки.', { meds: -3, water: 13, trust: 1 }, { trade: 'water' })],
-                ['Поделиться пищей, запросить помощь', '−6 еды · +7 воды · союз', outcome('Марк пожимает руку посланнику. Между двумя станциями зарождается осторожное доверие.', { food: -6, water: 7, trust: 4 }, { alliance: true })],
-                ['Отказаться от торговли', 'Сохранить запасы · упустить связь', outcome('Груз уходит. Местные обсуждают, сколько ещё продержатся в одиночку.', { morale: -2 }, { trade: 'none' })]
+                choice('Обменять лекарства на воду', 'Связать судьбы станций обменом', outcome('Фильтры запущены. На «Речной» теперь будет сложнее лечить больных. Обе стороны понимают цену сделки.', { meds: -3, water: 13, trust: 1 }, { trade: 'water' })),
+                choice('Поделиться пищей, запросить помощь', 'Начать осторожный союз', outcome('Марк пожимает руку посланнику. Между двумя станциями зарождается осторожное доверие.', { food: -6, water: 7, trust: 4 }, { alliance: true })),
+                choice('Отказаться от торговли', 'Сохранить независимость', outcome('Груз уходит. Местные обсуждают, сколько ещё продержатся в одиночку.', { morale: -2 }, { trade: 'none' }))
             ] }
     ],
     [
-        { id: 'strike', who: 'Павел Орлов', role: 'представитель рабочих', title: 'Угроза забастовки', desc: 'Ремонтники и фильтровальщики требуют дополнительного пайка. Они считают, что рискуют жизнью, пока остальные получают столько же.', choices: [
-                ['Одинаковый паёк для всех', 'Доверие ↑ · работники недовольны', outcome('Большинство поддерживает равенство. Рабочие молча возвращаются на смену, но напряжение остаётся.', { trust: 4, power: -3, guards: -3 }, { labor: 'equal' })],
-                ['Дополнительный паёк рабочим', '−8 еды · техника работает лучше', outcome('Рабочие благодарны, но на общем собрании звучат обвинения в создании привилегированного класса.', { food: -8, power: 9, trust: -5 }, { labor: 'privilege' })],
-                ['Создать избранный комитет пайков', '−3 еды · доверие и представительство ↑', outcome('Комитет получает право пересматривать нормы. Теперь управление станцией — не только твоё дело.', { food: -3, trust: 7, guards: -4 }, { labor: 'committee' })]
+        { id: 'strike', who: 'Павел Орлов', role: 'представитель рабочих', title: 'Угроза забастовки', desc: a => `В конце смены Павел приводит ремонтников и фильтровальщиков. Они требуют дополнительного пайка: рискуют жизнью, пока остальные получают столько же. ${a.flags.assembly ? 'После общего собрания о запасах рабочие ждут, что и их услышат открыто.' : a.flags.punishment ? 'После наказания подростка часть рабочих боится, что и этот спор решат силой.' : 'Рабочие ждут не столько обещаний, сколько правил, которые не изменятся завтра.'}`, choices: [
+                choice('Одинаковый паёк для всех', 'Сохранить равенство пайков', outcome('Большинство поддерживает равенство. Рабочие молча возвращаются на смену, но напряжение остаётся.', { trust: 4, power: -3, guards: -3 }, { labor: 'equal' })),
+                choice('Дополнительный паёк рабочим', 'Признать особый труд', outcome('Рабочие благодарны, но на общем собрании звучат обвинения в создании привилегированного класса.', { food: -8, power: 9, trust: -5 }, { labor: 'privilege' })),
+                choice('Создать избранный комитет пайков', 'Разделить полномочия', outcome('Комитет получает право пересматривать нормы. Теперь управление станцией — не только твоё дело.', { food: -3, trust: 7, guards: -4 }, { labor: 'committee' }))
             ] },
         { id: 'tunnel', who: 'Андрей Ким', role: 'главный инженер', title: 'Шум за бетонной стеной', desc: a => a.flags.engineer ? 'Андрей обнаружил рабочую шахту вентиляции. Из-за шумов за стеной группа предлагает отправить разведчиков.' : 'Генератор барахлит, а за замурованным тоннелем раздаются металлические удары. Работники требуют разобраться.', choices: [
-                ['Направить разведгруппу', '−4 энергии · шанс найти припасы', outcome('Из тоннеля возвращаются двое. Они нашли запечатанный служебный склад — и следы чужого лагеря.', { power: -4, food: 10, water: 4 }, { tunnel: 'open' })],
-                ['Укрепить переход', '−5 энергии · безопасность ↑', outcome('Шахту закрывают решётками. За стеной ещё несколько часов слышно стук.', { power: -5, guards: 9 }, { tunnel: 'sealed' })],
-                ['Оставить всё как есть', 'Ничего не тратить', outcome('Ночью часть жителей не может уснуть. Кто-то утверждает, что слышал голоса.', { morale: -5 }, { tunnel: 'ignored' })]
+                choice('Направить разведгруппу', 'Проверить источник шума', outcome('Из тоннеля возвращаются двое. Они нашли запечатанный служебный склад — и следы чужого лагеря.', { power: -4, food: 10, water: 4 }, { tunnel: 'open' })),
+                choice('Укрепить переход', 'Ограничить доступ в шахту', outcome('Шахту закрывают решётками. За стеной ещё несколько часов слышно стук.', { power: -5, guards: 9 }, { tunnel: 'sealed' })),
+                choice('Оставить всё как есть', 'Избежать немедленных расходов', outcome('Ночью часть жителей не может уснуть. Кто-то утверждает, что слышал голоса.', { morale: -5 }, { tunnel: 'ignored' }))
             ] }
     ],
     [
         { id: 'fever', who: 'Доктор Лина Фролова', role: 'врач', title: 'Лихорадка', desc: a => `На станции вспышка болезни. ${a.flags.refugees === 'all' ? 'Один из новоприбывших помогает Лине сортировать лекарства. ' : ''}Симптомы пока лёгкие, но врач просит выделить медикаменты и место для изолятора.`, choices: [
-                ['Открыть медпункт и лечить всех', '−4 лекарства · доверие ↑', outcome('Старую диспетчерскую превращают в изолятор. Люди носят туда одеяла и кипяток.', { meds: -4, trust: 5, morale: 3 }, { medical: 'all' })],
-                ['Лечить только тяжёлых', '−2 лекарства · часть жителей обижена', outcome('Врач сортирует пациентов по тяжести. Это спасает лекарства, но родственники отвергнутых возмущены.', { meds: -2, trust: -4 }, { medical: 'triage' })],
-                ['Запереть больных в вагоне', 'Охрана ↑ · страх и недоверие', outcome('Двери старого состава запирают снаружи. Несколько работников отказываются участвовать.', { guards: 5, trust: -10, morale: -5 }, { medical: 'isolation' })]
+                choice('Открыть медпункт и лечить всех', 'Открыть помощь всем', outcome('Старую диспетчерскую превращают в изолятор. Люди носят туда одеяла и кипяток.', { meds: -4, trust: 5, morale: 3 }, { medical: 'all' })),
+                choice('Лечить только тяжёлых', 'Беречь медицинские запасы', outcome('Врач сортирует пациентов по тяжести. Это спасает лекарства, но родственники отвергнутых возмущены.', { meds: -2, trust: -4 }, { medical: 'triage' })),
+                choice('Запереть больных в вагоне', 'Изолировать больных', outcome('Двери старого состава запирают снаружи. Несколько работников отказываются участвовать.', { guards: 5, trust: -10, morale: -5 }, { medical: 'isolation' }))
             ] },
         { id: 'empty-train', who: 'Марк Седов', role: 'машинист', title: 'Пришёл пустой поезд', desc: a => a.flags.alliance ? 'Поезд с «Речной» возвращается без пассажиров. На сиденье записка: «Не верьте передачам с поверхности».' : 'На станцию приходит пустой поезд. В кабине разбитое радио, на сиденье — записка: «Не верьте передачам с поверхности».', choices: [
-                ['Показать записку всем', 'Доверие ↑ · страх ↑', outcome('Жители собираются у информационного стенда. Начинаются споры о том, что происходит наверху.', { trust: 5, morale: -5 }, { info: 'public' })],
-                ['Спрятать записку', 'Покой сейчас · риск разоблачения', outcome('Свидетели исчезновения записки начинают задавать вопросы. Ты просишь Марка молчать.', { morale: 2, trust: -2 }, { info: 'hidden' })],
-                ['Отправить наблюдателей', '−5 еды · получить сведения', outcome('Два добровольца уходят по тоннелю. Один возвращается с картой заблокированных линий.', { food: -5, trust: 2, guards: -3 }, { info: 'scout' })]
+                choice('Показать записку всем', 'Открыто обсудить угрозу', outcome('Жители собираются у информационного стенда. Начинаются споры о том, что происходит наверху.', { trust: 5, morale: -5 }, { info: 'public' })),
+                choice('Спрятать записку', 'Отложить тревожный разговор', outcome('Свидетели исчезновения записки начинают задавать вопросы. Ты просишь Марка молчать.', { morale: 2, trust: -2 }, { info: 'hidden' })),
+                choice('Отправить наблюдателей', 'Проверить сведения', outcome('Два добровольца уходят по тоннелю. Один возвращается с картой заблокированных линий.', { food: -5, trust: 2, guards: -3 }, { info: 'scout' }))
             ] }
     ],
     [
         { id: 'escape-rumors', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Слухи о побеге', desc: a => `Станция гудит слухами. ${a.flags.info === 'hidden' ? 'Кто-то видел, как ты спрятал записку из пустого поезда. ' : 'Люди обсуждают рассказы о поверхности. '}Часть жителей предлагает уйти по тоннелю, другие требуют закрыть все выходы.`, choices: [
-                ['Разрешить добровольцам уйти', '−5 жителей · свобода выбора', outcome('Пятеро жителей собирают вещи и уходят. Их друзья долго смотрят в темноту тоннеля.', { pop: -5, trust: 4, morale: -3 }, { exit: 'allowed' })],
-                ['Провести открытые слушания', 'Доверие ↑ · безопасность ↓', outcome('Спор затягивается до полуночи. Впервые многие открыто критикуют твои решения.', { trust: 7, guards: -7 }, { exit: 'debate' })],
-                ['Закрыть тоннели и ввести пропуска', 'Безопасность ↑ · доверие ↓', outcome('У перехода появляется охранный пост. Станция становится тише, но не спокойнее.', { guards: 12, trust: -9 }, { exit: 'locked' })]
+                choice('Разрешить добровольцам уйти', 'Уважить право уйти', outcome('Пятеро жителей собирают вещи и уходят. Их друзья долго смотрят в темноту тоннеля.', { pop: -5, trust: 4, morale: -3 }, { exit: 'allowed' })),
+                choice('Провести открытые слушания', 'Дать людям голос', outcome('Спор затягивается до полуночи. Впервые многие открыто критикуют твои решения.', { trust: 7, guards: -7 }, { exit: 'debate' })),
+                choice('Закрыть тоннели и ввести пропуска', 'Ограничить свободу перемещения', outcome('У перехода появляется охранный пост. Станция становится тише, но не спокойнее.', { guards: 12, trust: -9 }, { exit: 'locked' }))
             ] },
         { id: 'backup-line', who: 'Андрей Ким', role: 'главный инженер', title: 'Резервная линия', desc: a => a.flags.engineer ? 'Андрей помнит твой ранний приказ на ремонт и предлагает подключить аварийную ветку питания. Это рискованно, но осуществимо.' : 'Ночью снова гаснет свет. Андрей утверждает, что можно запустить заброшенную ветку питания, но для этого потребуются люди и ресурсы.', choices: [
-                ['Запустить аварийное питание', '−8 воды · +20 энергии', outcome('В лампах появляется ровный свет. На платформе раздаются аплодисменты — впервые за неделю.', { water: -8, power: 20, morale: 6 }, { backup: true })],
-                ['Сохранить воду и экономить', '+7 энергии · дух ↓', outcome('Генераторы переводят на строгий график. Ночью снова включают свечи.', { power: 7, morale: -4 }, { backup: false })],
-                ['Передать решение инженерам', '−4 еды · +12 энергии · доверие ↑', outcome('Совет техников принимает план, а жители видят, что решения могут приниматься без твоего единоличного приказа.', { food: -4, power: 12, trust: 5 }, { backup: 'committee' })]
+                choice('Запустить аварийное питание', 'Рискнуть запасами ради питания', outcome('В лампах появляется ровный свет. На платформе раздаются аплодисменты — впервые за неделю.', { water: -8, power: 20, morale: 6 }, { backup: true })),
+                choice('Сохранить воду и экономить', 'Сохранить воду', outcome('Генераторы переводят на строгий график. Ночью снова включают свечи.', { power: 7, morale: -4 }, { backup: false })),
+                choice('Передать решение инженерам', 'Доверить решение специалистам', outcome('Совет техников принимает план, а жители видят, что решения могут приниматься без твоего единоличного приказа.', { food: -4, power: 12, trust: 5 }, { backup: 'committee' }))
             ] }
     ],
     [
         { id: 'shift-disruption', who: 'Павел Орлов', role: 'представитель рабочих', title: 'Срыв смены', desc: a => a.flags.labor === 'committee' ? 'Выбранный комитет обнаружил ошибки в учёте запасов. Виновные спорят, кто должен отвечать. Рабочие готовы вмешаться.' : 'Рабочие отказываются выходить на очередную смену. На станции говорят, что кто-то намеренно портит оборудование.', choices: [
-                ['Начать независимое расследование', '−4 еды · доверие ↑', outcome('Расследование не даёт немедленного ответа, но люди видят справедливую процедуру.', { food: -4, trust: 7, guards: -2 }, { investigation: true })],
-                ['Арестовать подозреваемых', 'Безопасность ↑ · доверие ↓', outcome('Охрана уводит троих. Доказательств мало. В техническом отсеке становится напряжённо тихо.', { guards: 9, trust: -8 }, { arrests: true })],
-                ['Уступить требованиям рабочих', '−7 еды · энергия ↑', outcome('Рабочие возвращаются. Часть людей считает, что давление оказалось эффективнее закона.', { food: -7, power: 10, trust: -3 }, { appeasement: true })]
+                choice('Начать независимое расследование', 'Искать доказательства', outcome('Расследование не даёт немедленного ответа, но люди видят справедливую процедуру.', { food: -4, trust: 7, guards: -2 }, { investigation: true })),
+                choice('Арестовать подозреваемых', 'Действовать при нехватке улик', outcome('Охрана уводит троих. Доказательств мало. В техническом отсеке становится напряжённо тихо.', { guards: 9, trust: -8 }, { arrests: true })),
+                choice('Уступить требованиям рабочих', 'Прекратить спор уступками', outcome('Рабочие возвращаются. Часть людей считает, что давление оказалось эффективнее закона.', { food: -7, power: 10, trust: -3 }, { appeasement: true }))
             ] },
-        { id: 'medical-care', who: 'Доктор Лина Фролова', role: 'врач', title: 'Цена спасения', desc: a => a.flags.medical === 'all' ? 'Врач сообщает, что изолятор справился с первой волной. Но лекарства на исходе, а за дверями ещё есть больные.' : 'Лина докладывает о новых случаях болезни. Медикаментов мало, доверие к медпункту подорвано.', choices: [
-                ['Отдать последние резервы врачам', '−4 лекарства · здоровье и дух ↑', outcome('Лина благодарит тебя. Медпункт открыт всю ночь; семьям разрешают навещать больных.', { meds: -4, trust: 4, morale: 4 }, { care: 'generous' })],
-                ['Ввести медицинские талоны', '−2 лекарства · дисциплина ↑', outcome('Помощь теперь выдаётся по талонам. Система экономит запасы, но порождает очереди.', { meds: -2, guards: 3, trust: -3 }, { care: 'rations' })],
-                ['Попросить жителей голосовать', 'Доверие ↑ · дух ↓ от споров', outcome('Люди сами определяют порядок оказания помощи. Ответственность разделена, но разногласий меньше не стало.', { trust: 6, morale: -2 }, { care: 'vote' })]
+        { id: 'medical-care', who: 'Доктор Лина Фролова', role: 'врач', title: 'Цена спасения', desc: a => a.flags.medical === 'all' ? 'Изолятор справился с первой волной, но за его дверями ещё есть больные. Врач просит решить, как распределять последние резервы.' : a.flags.medical === 'triage' ? 'Лина показывает очередь у медпункта. Люди, которых в прошлый раз не приняли, снова просят о помощи. Врач настаивает на понятных правилах.' : a.flags.medical === 'isolation' ? 'Лина возвращается из вагона, где заперли больных. Врач просит решить, будет ли помощь доступна тем, кого раньше изолировали.' : 'Лина докладывает о новых случаях болезни. Врач просит определить, кто и на каких условиях получит помощь.', choices: [
+                choice('Отдать последние резервы врачам', 'Отдать врачам резерв', outcome('Лина благодарит тебя. Медпункт открыт всю ночь; семьям разрешают навещать больных.', { meds: -4, trust: 4, morale: 4 }, { care: 'generous' })),
+                choice('Ввести медицинские талоны', 'Упорядочить распределение помощи', outcome('Помощь теперь выдаётся по талонам. Система экономит запасы, но порождает очереди.', { meds: -2, guards: 3, trust: -3 }, { care: 'rations' })),
+                choice('Попросить жителей голосовать', 'Разделить ответственность', outcome('Люди сами определяют порядок оказания помощи. Ответственность разделена, но разногласий меньше не стало.', { trust: 6, morale: -2 }, { care: 'vote' }))
             ] }
     ],
     [
-        { id: 'last-train', who: 'Марк Седов', role: 'машинист', title: 'Последний состав', desc: a => `Марк обнаружил поезд, способный дойти до центрального узла метро. ${a.flags.tunnel === 'open' ? 'Открытая шахта дала карту обхода разрушенных участков. ' : ''}Неизвестно, что ждёт вас дальше. Оставаться на станции тоже опасно.`, choices: [
-                ['Готовить эвакуацию', '−8 энергии · надежда ↑', outcome('На платформе начинают составлять списки. Впервые люди видят цель за пределами завтрашнего дня.', { power: -8, morale: 8, trust: 1 }, { ending: 'evacuate' })],
-                ['Остаться и укреплять станцию', '−7 еды · безопасность ↑', outcome('Жители разворачивают мастерскую и укрепляют шлюз. Вы делаете выбор в пользу собственного дома.', { food: -7, guards: 9, morale: 2 }, { ending: 'stay' })],
-                ['Поставить вопрос на голосование', 'Доверие ↑ · напряжение ↑', outcome('На стене вывешивают два варианта. Возле импровизированных урн выстраиваются очереди.', { trust: 8, morale: -3 }, { ending: 'vote' })]
+        { id: 'last-train', who: 'Марк Седов', role: 'машинист', title: 'Последний состав', desc: a => `Марк кладёт на стол схему линии: он обнаружил поезд, способный дойти до центрального узла метро. ${a.flags.tunnel === 'open' ? 'Открытая шахта дала карту обхода разрушенных участков. ' : a.flags.tunnel === 'sealed' ? 'Шахту перекрыли решётками; состояние остальных переходов неизвестно. ' : ''}${a.flags.exit === 'locked' ? 'После введения пропусков вопрос о том, кто вправе покинуть станцию, снова становится открытым. ' : a.flags.exit === 'allowed' ? 'Пятеро уже ушли по тоннелю; теперь речь о будущем всей общины. ' : ''}Неизвестно, что ждёт вас дальше. Оставаться тоже опасно.`, choices: [
+                choice('Готовить эвакуацию', 'Искать дорогу из станции', outcome('На платформе начинают составлять списки. Впервые люди видят цель за пределами завтрашнего дня.', { power: -8, morale: 8, trust: 1 }, { ending: 'evacuate' })),
+                choice('Остаться и укреплять станцию', 'Укрепить постоянное убежище', outcome('Жители разворачивают мастерскую и укрепляют шлюз. Вы делаете выбор в пользу собственного дома.', { food: -7, guards: 9, morale: 2 }, { ending: 'stay' })),
+                choice('Поставить вопрос на голосование', 'Не решать за всех', outcome('На стене вывешивают два варианта. Возле импровизированных урн выстраиваются очереди.', { trust: 8, morale: -3 }, { ending: 'vote' }))
             ] },
-        { id: 'government', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Какой будет наша станция?', desc: a => `Последний день первой недели. ${a.flags.labor === 'committee' ? 'Комитет рабочих требует права участвовать в управлении. ' : 'Среди жителей растёт спор о праве принимать решения. '}Люди просят определить, как станцией будут управлять дальше.`, choices: [
-                ['Создать избранный совет', 'Доверие ↑ · медленные решения', outcome('На стену прикрепляют список кандидатов. Даже твои противники получают право голоса.', { trust: 10, guards: -4 }, { government: 'council' })],
-                ['Сохранить чрезвычайные полномочия', 'Безопасность ↑ · недовольство ↑', outcome('Ты объявляешь, что до конца кризиса власть останется единой. Часть людей аплодирует, часть молчит.', { guards: 10, trust: -8 }, { government: 'emergency' })],
-                ['Передать власть собранию жителей', 'Дух и доверие ↑ · порядок ↓', outcome('На платформе начинается первый открытый сход. Никто не знает, сработает ли эта форма правления.', { morale: 6, trust: 6, guards: -8 }, { government: 'assembly' })]
+        { id: 'government', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Какой будет наша станция?', desc: a => `Последний день первой недели. ${a.flags.labor === 'committee' ? 'Комитет рабочих требует права участвовать в управлении. ' : 'Среди жителей растёт спор о праве принимать решения. '}${a.flags.ending === 'evacuate' ? 'Перед подготовкой эвакуации нужно определить, кто отвечает за общий план. ' : a.flags.ending === 'stay' ? 'Раз уж станция станет домом, нужна власть, с которой жители готовы жить дальше. ' : 'Голосование о будущем станции поднимает и вопрос о власти. '}Люди просят определить, как станцией будут управлять дальше.`, choices: [
+                choice('Создать избранный совет', 'Избрать представителей', outcome('На стену прикрепляют список кандидатов. Даже твои противники получают право голоса.', { trust: 10, guards: -4 }, { government: 'council' })),
+                choice('Сохранить чрезвычайные полномочия', 'Продлить единоличное руководство', outcome('Ты объявляешь, что до конца кризиса власть останется единой. Часть людей аплодирует, часть молчит.', { guards: 10, trust: -8 }, { government: 'emergency' })),
+                choice('Передать власть собранию жителей', 'Передать решения общему сходу', outcome('На платформе начинается первый открытый сход. Никто не знает, сработает ли эта форма правления.', { morale: 6, trust: 6, guards: -8 }, { government: 'assembly' }))
             ] }
     ]
 ];
@@ -714,33 +850,95 @@ function panelHtml(panel, s) {
         default: return '';
     }
 }
+const buttonsWithin = (root) => Array.from(root.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]')).filter(el => el.tabIndex >= 0 && el.getClientRects().length > 0);
+const findTrigger = (panel) => Array.from(document.querySelectorAll('[data-panel]'))
+    .filter(el => el.dataset.panel === panel);
+function captureTrigger(element, panel) {
+    const trigger = element?.closest('[data-panel]') ?? null;
+    const key = trigger?.dataset.panel ?? panel;
+    return { element: trigger, panel: key, index: Math.max(0, trigger ? findTrigger(key).indexOf(trigger) : 0) };
+}
+function restoreTrigger(origin) {
+    const matches = findTrigger(origin.panel);
+    const element = origin.element?.isConnected ? origin.element : matches[origin.index] ?? matches[0];
+    element?.focus({ preventScroll: true });
+}
+function controlIdentity(el) {
+    const button = el?.closest('button');
+    if (!button)
+        return null;
+    const { action, choice, work, amt } = button.dataset;
+    return action !== undefined || choice !== undefined || work !== undefined ? { action, choice, work, amt } : null;
+}
+function matchesControl(button, identity) {
+    return button.dataset.action === identity.action && button.dataset.choice === identity.choice && button.dataset.work === identity.work && button.dataset.amt === identity.amt;
+}
 function initUI(model) {
     let active = null;
     let focusOrigin = null;
-    const layer = (0, common_js_1.$)('modalLayer'), body = (0, common_js_1.$)('modalBody'), card = layer.querySelector('.modal-card');
+    let renderedPanel = null, renderedMarkup = '', storyPosition = '';
+    const app = (0, common_js_1.$)('app'), layer = (0, common_js_1.$)('modalLayer'), body = (0, common_js_1.$)('modalBody'), card = layer.querySelector('.modal-card');
+    function focusStoryHeading() {
+        const heading = body.querySelector('.story-title');
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+        else
+            card.focus({ preventScroll: true });
+    }
     for (const placeholder of document.querySelectorAll('[data-icon]'))
         placeholder.innerHTML = (0, common_js_1.ico)(placeholder.dataset.icon || 'event');
     const redraw = () => {
         const s = model.state;
+        const focused = active ? null : document.activeElement;
+        const trigger = focused?.closest('[data-panel]');
+        const backgroundFocus = trigger ? captureTrigger(trigger, trigger.dataset.panel) : null;
         (0, resources_js_1.resources)(s);
         (0, teaser_js_1.teaser)(s);
+        if (backgroundFocus && !backgroundFocus.element?.isConnected)
+            restoreTrigger(backgroundFocus);
         (0, common_js_1.$)('dayNumber').innerHTML = String(Math.min(7, s.day)).padStart(2, '0') + '<span>/07</span>';
         (0, common_js_1.$)('saveText').textContent = ({ saved: 'ДАННЫЕ СОХРАНЕНЫ', loaded: 'ДАННЫЕ СОХРАНЕНЫ', unsaved: 'НЕТ СОХРАНЕНИЯ', invalid: 'СОХРАНЕНИЕ ПОВРЕЖДЕНО', unavailable: 'СОХРАНЕНИЕ НЕДОСТУПНО' })[model.saveStatus];
         (0, common_js_1.$)('sceneCaption').textContent = s.flags.government === 'emergency' ? 'На станции действует чрезвычайный порядок' : s.flags.refugees === 'all' ? 'Беженцы осваиваются на платформе' : 'Связь с поверхностью отсутствует';
         document.querySelectorAll('[data-panel]').forEach(button => {
             button.classList.toggle('selected', button.dataset.panel === active);
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-expanded', String(button.dataset.panel === active));
             if (button.matches('.tool-button'))
                 button.setAttribute('aria-pressed', String(button.dataset.panel === active));
         });
         if (active) {
-            const y = body.scrollTop;
-            body.innerHTML = panelHtml(active, s);
-            body.scrollTop = y;
+            const markup = panelHtml(active, s);
+            const position = active === 'story' ? [s.day, s.step, s.phase].join(':') : '';
+            const samePanel = renderedPanel === active;
+            const newStory = samePanel && active === 'story' && storyPosition !== position;
+            if (renderedMarkup !== markup || !samePanel) {
+                const hadFocus = body.contains(document.activeElement);
+                const control = hadFocus ? controlIdentity(document.activeElement) : null;
+                const y = body.scrollTop;
+                body.innerHTML = markup;
+                body.scrollTop = samePanel && !newStory ? y : 0;
+                if (newStory) {
+                    focusStoryHeading();
+                }
+                else if (hadFocus && samePanel) {
+                    const candidates = buttonsWithin(body);
+                    const exact = control ? candidates.find(button => matchesControl(button, control)) : undefined;
+                    const adjacent = control?.work !== undefined ? candidates.find(button => button.dataset.work === control.work) : undefined;
+                    (exact ?? adjacent ?? candidates[0] ?? card).focus({ preventScroll: true });
+                    if (exact || adjacent)
+                        body.scrollTop = y;
+                }
+            }
+            renderedPanel = active;
+            renderedMarkup = markup;
+            storyPosition = position;
         }
     };
-    function open(panel) {
+    function open(panel, trigger) {
         if (!active)
-            focusOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            focusOrigin = captureTrigger(trigger ?? document.activeElement, panel);
         active = panel;
         layer.hidden = false;
         const def = (0, common_js_1.basePanel)(panel);
@@ -750,14 +948,20 @@ function initUI(model) {
         body.scrollTop = 0;
         redraw();
         card.focus({ preventScroll: true });
+        app.inert = true;
     }
     function close() {
         if (!active)
             return;
         active = null;
+        app.inert = false;
         layer.hidden = true;
+        renderedPanel = null;
+        renderedMarkup = '';
+        storyPosition = '';
         redraw();
-        focusOrigin?.focus({ preventScroll: true });
+        if (focusOrigin)
+            restoreTrigger(focusOrigin);
         focusOrigin = null;
     }
     function restart() {
@@ -780,6 +984,8 @@ function initUI(model) {
     document.addEventListener('click', ev => {
         const t = ev.target;
         if (!(t instanceof Element))
+            return;
+        if (active && !layer.contains(t))
             return;
         if (t.closest('[data-close="modal"]') || t.closest('#closeModal')) {
             close();
@@ -811,16 +1017,41 @@ function initUI(model) {
                 open('story');
             return;
         }
-        const p = t.closest('[data-panel]')?.dataset.panel;
+        const trigger = t.closest('[data-panel]');
+        const p = trigger?.dataset.panel;
         if (p)
-            open(p);
+            open(p, trigger ?? undefined);
+    });
+    document.addEventListener('focusin', ev => {
+        if (active && ev.target instanceof Node && !card.contains(ev.target))
+            card.focus({ preventScroll: true });
     });
     document.addEventListener('keydown', ev => {
-        if (ev.key === 'Escape') {
+        if (ev.key === 'Escape' && active) {
+            ev.preventDefault();
             close();
             return;
         }
-        if (ev.ctrlKey || ev.metaKey || ev.altKey || active)
+        if (active) {
+            if (ev.key === 'Tab') {
+                const controls = buttonsWithin(card), first = controls[0], last = controls[controls.length - 1];
+                const current = document.activeElement;
+                if (!first || !last) {
+                    ev.preventDefault();
+                    card.focus({ preventScroll: true });
+                }
+                else if (ev.shiftKey && (current === first || !card.contains(current) || current === card)) {
+                    ev.preventDefault();
+                    last.focus();
+                }
+                else if (!ev.shiftKey && (current === last || !card.contains(current) || current === card)) {
+                    ev.preventDefault();
+                    first.focus();
+                }
+            }
+            return;
+        }
+        if (ev.ctrlKey || ev.metaKey || ev.altKey)
             return;
         if (ev.key.toLowerCase() === 'e')
             open('story');
@@ -958,12 +1189,18 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.resources = resources;
 const read_model_js_1 = require("../core/read-model.js");
 const common_js_1 = require("./common.js");
+const renderedResources = new WeakMap();
 function resources(s) {
-    (0, common_js_1.$)('resources').innerHTML = common_js_1.metricKeys.map(k => {
+    const root = (0, common_js_1.$)('resources');
+    const markup = common_js_1.metricKeys.map(k => {
         const max = (0, read_model_js_1.metricMax)(k);
         const danger = (['food', 'water', 'power'].includes(k) && s[k] < 15) || (k === 'meds' && s[k] < 3) || (['trust', 'morale', 'guards'].includes(k) && s[k] < 25);
         return `<button class="resource ${danger ? 'low' : ''}" data-panel="metric-${k}" aria-label="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}: ${s[k]}. Подробнее" title="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}"><span class="resource-icon">${(0, common_js_1.ico)(common_js_1.metricIcons[k])}</span><span class="resource-content"><span class="resource-name">${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}</span><strong class="resource-number">${s[k]}</strong></span><span class="resource-meter"><span class="resource-fill" style="display:block;width:${(0, common_js_1.clamp)(100 * s[k] / max)}%"></span></span></button>`;
     }).join('');
+    if (renderedResources.get(root) !== markup) {
+        root.innerHTML = markup;
+        renderedResources.set(root, markup);
+    }
 }
 
 },
@@ -1009,12 +1246,63 @@ var controller_js_1 = require("./ui/controller.js");
 Object.defineProperty(exports, "initUI", { enumerable: true, get: function () { return controller_js_1.initUI; } });
 
 },
+"/js/world/motion.js":function(module,exports,require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.TRAIN_CYCLE = exports.ease = exports.clamp = void 0;
+exports.trainMotion = trainMotion;
+exports.doorwayPassengers = doorwayPassengers;
+// Presentation-only timeline. All times are seconds, coordinates are scene pixels.
+// No simulation state, DOM or Phaser dependency.
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+exports.clamp = clamp;
+const ease = (t) => { t = (0, exports.clamp)(t); return t * t * (3 - 2 * t); };
+exports.ease = ease;
+exports.TRAIN_CYCLE = 34;
+function trainMotion(time, reducedMotion = false) {
+    if (reducedMotion)
+        return { phase: 12, x: 19, open: 1, stopped: true, status: 'СТОЯНКА СОСТАВА' };
+    const phase = ((time % exports.TRAIN_CYCLE) + exports.TRAIN_CYCLE) % exports.TRAIN_CYCLE;
+    if (phase < 7)
+        return { phase, x: -615 + 634 * (0, exports.ease)(phase / 7), open: 0, stopped: false, status: 'ПРИБЫТИЕ СОСТАВА' };
+    if (phase >= 26)
+        return { phase, x: 19 + 690 * (0, exports.ease)((phase - 26) / 8), open: 0, stopped: false, status: 'ОТПРАВЛЕНИЕ СОСТАВА' };
+    const open = phase < 9 ? (0, exports.ease)((phase - 7) / 2) : phase >= 23 ? (0, exports.ease)((26 - phase) / 3) : 1;
+    return { phase, x: 19, open, stopped: true, status: phase < 9 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 23 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ' };
+}
+// Passengers traverse the doorway and join/leave through the platform edges;
+// each journey begins and ends fully hidden by train or screen edge.
+function doorwayPassengers(phase) {
+    const travelers = [];
+    for (let i = 0; i < 5; i++) {
+        const door = [123, 317, 511][i % 3], sign = i % 2 ? -1 : 1;
+        const from = door, to = sign === 1 ? 660 : -20;
+        const begin = 9.2 + i * .53, end = 18 + i * .7;
+        if (phase >= begin && phase < end) {
+            const progress = (0, exports.clamp)((phase - begin) / (end - begin));
+            // The departing passenger emerges across the platform then follows the surface.
+            const foot = 244 + 18 * (0, exports.ease)(progress * 7) + (i % 3) * 2;
+            travelers.push({ x: from + (to - from) * progress, foot, seed: 20 + i, scale: .87 + .09 * (0, exports.ease)(progress * 6), direction: sign, walking: true });
+        }
+        const entry = sign === 1 ? 660 : -20, enter = 14 + i * .45, arrive = 21.1 + i * .36;
+        if (phase >= enter && phase < arrive) {
+            const progress = (0, exports.clamp)((phase - enter) / (arrive - enter));
+            const foot = 263 + (i % 3) * 2 - 18 * (0, exports.ease)((progress - .80) * 5);
+            travelers.push({ x: entry + (door - entry) * progress, foot, seed: 33 + i, scale: .96 - .09 * (0, exports.ease)((progress - .8) * 5), direction: -sign, walking: true });
+        }
+    }
+    return travelers;
+}
+
+},
 "/js/world/scene.js":function(module,exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MetroScene = void 0;
-const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
-const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const motion_js_1 = require("./motion.js");
+const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
+const skins = ['#daa98e', '#c89278', '#edbca0', '#8b655a'];
+const hairs = ['#2c2934', '#4b3933', '#6b5648', '#94917b'];
 const colorCache = new Map();
 function parseColor(color) {
     const cached = colorCache.get(color);
@@ -1038,6 +1326,10 @@ class MetroScene extends Phaser.Scene {
     paint;
     timeSeconds = 0;
     status = '';
+    lastHud = '';
+    reducedMotion;
+    wasReducedMotion = false;
+    rendered = false;
     particles = Array.from({ length: 40 }, (_, i) => ({ x: (i * 113) % 640, y: (i * 71) % 360, r: (i % 3) + 1, s: (i % 4 + 1) * .1 }));
     constructor(readSceneState) {
         super({ key: 'MetroStation' });
@@ -1054,6 +1346,11 @@ class MetroScene extends Phaser.Scene {
         this.hudText = this.add.text(25, 17, '', { fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: '#dfcba8' }).setDepth(6);
         this.paint = this.background;
         this.station();
+        this.paint = this.hud;
+        this.R(12, 12, 173, 24, '#0a1a25');
+        this.R(14, 14, 169, 20, '#243a41');
+        this.R(14, 14, 169, 1, '#61706a');
+        this.reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
     }
     R(x, y, w, h, color) {
         const [rgb, alpha] = parseColor(color);
@@ -1063,40 +1360,52 @@ class MetroScene extends Phaser.Scene {
         // Called during static station construction; these texts stay below the arriving train.
         this.add.text(x, y - size, content, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color }).setDepth(1);
     }
-    pixelPerson(x, foot, seed, mode = 0, scale = 1) {
-        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + ry * scale, w * scale, h * scale, color);
-        const step = Math.sin(this.timeSeconds * 4 + seed) * 2;
-        const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
-        const coat = coats[seed % coats.length], skin = ['#daa98e', '#c89278', '#edbca0', '#8b655a'][seed % 4], hair = ['#2c2934', '#4b3933', '#6b5648', '#94917b'][seed % 4];
+    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true) {
+        const walking = mode !== 0;
+        const stride = walking ? Math.sin(this.timeSeconds * 6 + seed) : 0;
+        const lift = walking ? Math.abs(stride) * 1.45 : 0;
+        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color);
+        const coat = coats[seed % coats.length], skin = skins[seed % skins.length], hair = hairs[seed % hairs.length];
+        if (shadow)
+            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688');
         R(-4, -29, 8, 8, hair);
         R(-4, -24, 8, 8, skin);
         R(-6, -17, 12, 12, coat);
-        R(-6, -15, 3, 11, coat);
-        R(4, -15, 3, 11, coat);
-        R(-5, -5, 4, 6 + (mode ? step : 0), '#303c48');
-        R(1, -5, 4, 6 - (mode ? step : 0), '#303c48');
-        R(-2, -20, 2, 2, '#392f2a');
-        if (seed % 7 === 0)
-            R(5, -10, 4, 8, '#80684c');
+        R(-5, -16, 10, 2, '#d2c7ab44');
+        R(-7, -15 + stride * 1.65, 3, 11, coat);
+        R(4, -15 - stride * 1.65, 3, 11, coat);
+        R(-5, -5, 4, 6 + stride * 1.8, '#303c48');
+        R(1, -5, 4, 6 - stride * 1.8, '#303c48');
+        R(-6, -1 + stride * 1.8, 5, 2, '#1b2831');
+        R(1, -1 - stride * 1.8, 5, 2, '#1b2831');
+        R(direction > 0 ? 1 : -3, -20, 2, 2, '#392f2a');
+        if (seed % 7 === 0) {
+            R(direction > 0 ? 5 : -9, -10, 4, 8, '#80684c');
+            R(direction > 0 ? 6 : -8, -9, 2, 5, '#c2aa76');
+        }
+        if (seed % 5 === 0)
+            R(-4, -17, 8, 2, '#bc966c');
     }
     update(_time, delta) {
-        this.timeSeconds += Math.min(delta / 1000, .05);
-        const time = this.timeSeconds;
-        const phase = time % 34;
-        let trainX = -615, opened = 0, status = 'ПОЕЗД В ТОННЕЛЕ';
-        if (phase < 7) {
-            trainX = -615 + ease(phase / 7) * 634;
-            status = 'ПРИБЫТИЕ СОСТАВА';
+        const reduced = this.reducedMotion?.matches === true;
+        const s = this.readSceneState();
+        const hud = `ДЕНЬ ${String(Math.min(7, s.day)).padStart(2, '0')}   ЖИТЕЛИ ${s.pop}`;
+        if (hud !== this.lastHud) {
+            this.hudText.setText(hud);
+            this.lastHud = hud;
         }
-        else if (phase < 26) {
-            trainX = 19;
-            status = phase < 10 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 22 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ';
-            opened = ease((phase - 7) / 2) * Math.min(1, (26 - phase) / 3);
-        }
-        else {
-            trainX = 19 + ease((phase - 26) / 8) * 690;
-            status = 'ОТПРАВЛЕНИЕ СОСТАВА';
-        }
+        // Reduced motion renders a stationary train and passengers once. The HUD
+        // stays live, and changing the system preference resumes the timeline.
+        if (reduced && this.rendered && this.wasReducedMotion)
+            return;
+        if (!reduced)
+            this.timeSeconds += Math.min(Math.max(delta, 0) / 1000, .05);
+        const time = reduced ? 0 : this.timeSeconds;
+        const motion = (0, motion_js_1.trainMotion)(time, reduced);
+        const { phase, x, open, stopped, status } = motion;
+        const moving = reduced ? 0 : 1;
+        this.wasReducedMotion = reduced;
+        this.rendered = true;
         if (status !== this.status) {
             this.status = status;
             const el = document.getElementById('trainStatus');
@@ -1105,49 +1414,40 @@ class MetroScene extends Phaser.Scene {
         }
         this.paint = this.lamps;
         this.paint.clear();
-        for (let x = 55; x < 640; x += 170)
-            this.R(x - 17, 50, 34, 2, Math.sin(time * 1.6 + x) < -.9 ? '#5c6561' : '#e6d5a3');
+        for (let lamp = 55; lamp < 640; lamp += 170) {
+            // Soft, low contrast power fluctuations rather than abrupt strobing.
+            const dim = !reduced && Math.sin(time * .8 + lamp) < -.84;
+            this.R(lamp - 17, 50, 34, 2, dim ? '#a3a58b' : '#f0d9a3');
+            if (!dim)
+                this.R(lamp - 25, 52, 50, 3, '#e8ca8a22');
+        }
         this.paint = this.backgroundPeople;
         this.paint.clear();
         for (let i = 0; i < 8; i++) {
             const xx = 76 + i * 73 + Math.sin(time * .2 + i) * 4;
-            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? 1 : 0, .76);
+            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? moving : 0, .76, i % 2 ? 1 : -1);
         }
         this.paint = this.train;
         this.paint.clear();
-        this.trainRender(trainX, opened, phase >= 7 && phase <= 26);
+        this.trainRender(x, open, stopped);
         this.paint = this.foreground;
         this.paint.clear();
-        for (let i = 0; i < 12; i++) {
-            const xx = ((i * 57 + 26 + (time * (i % 2 ? 1.9 : -1.8))) % 680 + 680) % 680 - 20;
-            const sy = 264 + (i % 3) * 3;
-            this.pixelPerson(xx, sy, i + 2, 1, 1);
-        }
-        if (opened > .5) {
-            for (let i = 0; i < 5; i++) {
-                const d = [123, 317, 511][i % 3], p = ease((phase - 10 - i * .48) / 3.2);
-                if (phase > 9 && phase < 18)
-                    this.pixelPerson(d + (i % 2 ? -1 : 1) * p * (22 + i * 13), 260 + (i % 2) * 3, 20 + i, 1, 1 - p * .1);
-            }
-            for (let i = 0; i < 5; i++) {
-                const d = [123, 317, 511][i % 3], p = ease((phase - 16 - i * .35) / 4.1);
-                if (phase > 15 && phase < 24) {
-                    const start = d + (i % 2 ? -1 : 1) * (28 + i * 13);
-                    this.pixelPerson(start + (d - start) * p, 263 + (i % 3) * 2, 33 + i, 1, 1 - p * .15);
-                }
-            }
-        }
-        this.paint = this.hud;
-        this.paint.clear();
-        this.R(12, 12, 173, 24, '#0a1a25');
-        this.R(14, 14, 169, 20, '#243a41');
-        const s = this.readSceneState();
-        this.hudText.setText(`ДЕНЬ ${String(Math.min(7, s.day)).padStart(2, '0')}   ЖИТЕЛИ ${s.pop}`);
+        const crowd = Array.from({ length: 12 }, (_, i) => {
+            const direction = i % 2 ? 1 : -1;
+            const speed = 9 + (i % 4) * 3.4;
+            return { x: ((i * 57 + 26 + time * speed * direction) % 680 + 680) % 680 - 20, foot: 260 + i % 3 * 5, seed: i + 2, scale: .93 + i % 3 * .04, direction, walking: !reduced };
+        });
+        if (!reduced)
+            crowd.push(...(0, motion_js_1.doorwayPassengers)(phase));
+        // Feet are the depth key: nearer travelers occlude farther ones correctly.
+        crowd.sort((a, b) => a.foot - b.foot);
+        for (const p of crowd)
+            this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction);
         this.paint = this.dust;
         this.paint.clear();
         for (let i = 0; i < this.particles.length; i++) {
             const p = this.particles[i], py = (p.y + time * p.s * 12) % 360;
-            this.R(p.x, py, p.r, p.r, i % 2 ? '#afa17f66' : '#afa17f44');
+            this.R(p.x, py, p.r, p.r, i % 2 ? '#afa17f44' : '#afa17f33');
         }
     }
     station() {
@@ -1212,6 +1512,16 @@ class MetroScene extends Phaser.Scene {
             this.R(x, 301, 11, 9, '#2f3535');
             this.R(x + 4, 332, 9, 7, '#262d31');
         }
+        // Subtle tiled wear and directional safety markings on the existing platform.
+        for (let x = 16; x < 640; x += 47) {
+            this.R(x, 254, 20, 1, '#74736a');
+            this.R(x + 5, 259, 7, 1, '#2e3c40');
+        }
+        for (let x = 20; x < 620; x += 80) {
+            this.R(x, 275, 12, 2, '#9f8961');
+            this.R(x + 2, 273, 10, 2, '#b9a57a');
+        }
+        this.R(0, 282, 640, 2, '#1b232c');
         // boarding sign platform edge
         for (let x = 0; x < 640; x += 40)
             this.R(x, 266, 22, 5, '#c2aa76');
@@ -1253,30 +1563,32 @@ class MetroScene extends Phaser.Scene {
             this.R(a + 172, y + 12, 2, 83, '#687b78');
         }
         // passengers visible through windows
-        if (opened) {
+        if (lights) {
             for (let i = 0; i < 5; i++)
-                this.pixelPerson(x + 35 + i * 107, y + 69, 12 + i, 0, .65);
+                this.pixelPerson(x + 43 + i * 105, y + 68, 12 + i, 0, .62, 1, false);
         }
+        // Door jamb and cabin recess are drawn first. Shrinking the visible leaf
+        // inside its own opening imitates a sliding pocket; no panels spill into windows.
         const doors = [104, 298, 492];
-        doors.forEach((d, j) => {
-            let dx = x + d;
+        for (const d of doors) {
+            const dx = x + d, gap = Math.round(opened * 18), leaf = 19 - gap;
             this.R(dx - 24, y + 14, 49, 83, '#6f817e');
             this.R(dx - 22, y + 16, 45, 78, '#252e31');
-            this.R(dx - 19, y + 18, 39, 71, '#a8a99d');
-            const gap = Math.round(opened * 18);
-            this.R(dx - 18 - gap, y + 18, 19, 72, '#aeb3a9');
-            this.R(dx + 1 + gap, y + 18, 19, 72, '#b0b5a9');
-            this.R(dx - 13 - gap, y + 22, 12, 43, '#284755');
-            this.R(dx + 4 + gap, y + 22, 12, 43, '#284755');
-            this.R(dx - 12 - gap, y + 24, 10, 3, '#9fb0a9');
-            this.R(dx + 5 + gap, y + 24, 10, 3, '#9fb0a9');
-            this.R(dx - 22, y + 92, 46, 3, '#ddd5b3');
-            if (opened > 0.65) {
-                this.R(dx - 17, y + 20, 34, 67, '#223039');
-                this.R(dx - 14, y + 25, 29, 4, '#d7c48d');
+            this.R(dx - 19, y + 18, 39, 71, '#223039');
+            this.R(dx - 18, y + 21, 37, 4, '#d7c48d');
+            this.R(dx - 18, y + 18, leaf, 72, '#aeb3a9');
+            this.R(dx + 1 + gap, y + 18, leaf, 72, '#b0b5a9');
+            if (leaf > 5) {
+                const glass = Math.min(12, leaf - 4);
+                this.R(dx - 16, y + 22, glass, 43, '#284755');
+                this.R(dx + 3 + gap, y + 22, glass, 43, '#284755');
+                this.R(dx - 16, y + 24, Math.min(10, glass), 3, '#9fb0a9');
+                this.R(dx + 3 + gap, y + 24, Math.min(10, glass), 3, '#9fb0a9');
             }
+            this.R(dx - 22, y + 92, 46, 3, '#ddd5b3');
             this.R(dx - 23, y + 6, 45, 5, '#d2d1bc');
-        });
+            this.R(dx - 5, y + 7, 10, 2, opened > .98 ? '#83b58c' : '#b58c63');
+        }
         this.R(x + 4, y + 25, 10, 40, '#2c4751');
         this.R(x + width - 17, y + 25, 10, 40, '#2c4751');
         this.R(x + width - 9, y + 45, 6, 16, '#efd99b');

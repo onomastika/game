@@ -1,13 +1,56 @@
 import type {GameState,StatChanges} from '../core/types.js';
 import {forecast} from './rules.js';
+
 export function settleEconomy(s:GameState,apply:(d:StatChanges)=>void,log:(message:string,bad?:boolean)=>void) {
   const {foodIncome,waterIncome,powerIncome,eat,drink,burn,clinic}=forecast(s);
-    apply({food:foodIncome-eat,water:waterIncome-drink,power:powerIncome-burn,morale:-1});
-    const lines = [`Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`, `На содержание станции потрачено ${eat} ед. еды, ${drink} ед. воды и ${burn} ед. энергии.`];
-    let extra = 'Станция готовится к новому дню.';
-    if (s.food===0) {apply({morale:-9,trust:-7,pop:-2});extra='Голод унёс две жизни. На кухне почти пусто.';log('Голод: двое жителей погибли.',true);}
-    if (s.water===0) {apply({morale:-9,trust:-7,pop:-2});extra='Недостаток воды унёс две жизни.';log('Недостаток воды: погибли двое жителей.',true);}
-    if (s.power===0) {apply({morale:-7,trust:-5});extra='Станция погрузилась во тьму. Фильтрация и медицинские приборы под угрозой.';log('Аварийное отключение электричества.',true);}
-    if (s.day>=4 && s.day<=6 && clinic<2) {apply({pop:-2,morale:-4});extra='Недостаток медиков: болезнь унесла две жизни.';log('Медпункт не справляется с нагрузкой.',true);}
-  return {lines,extra};
+  // Consumption is limited by available stock. Keep the existing net settlement
+  // and crisis thresholds, but never claim that absent supplies were consumed.
+  const consumedFood=Math.min(eat,s.food+foodIncome);
+  const consumedWater=Math.min(drink,s.water+waterIncome);
+  const consumedPower=Math.min(burn,s.power+powerIncome);
+  apply({food:foodIncome-eat,water:waterIncome-drink,power:powerIncome-burn,morale:-1});
+
+  const lines=[
+    `Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`,
+    `На содержание станции потрачено ${consumedFood} ед. еды, ${consumedWater} ед. воды и ${consumedPower} ед. энергии.`,
+  ];
+  const shortages:string[]=[];
+  if(consumedFood<eat) shortages.push(`еда: ${eat-consumedFood}`);
+  if(consumedWater<drink) shortages.push(`вода: ${drink-consumedWater}`);
+  if(consumedPower<burn) shortages.push(`энергия: ${burn-consumedPower}`);
+  if(shortages.length) lines.push(`Не хватило ресурсов (ед.): ${shortages.join('; ')}.`);
+
+  // Multiple shortages used to overwrite each other's report. Accumulate them
+  // in the same order the penalties are applied and reflect actual losses.
+  const crises:string[]=[];
+  function lossText(lost:number,normal:string,single:string,none:string) {
+    return lost===2?normal:lost===1?single:none;
+  }
+  if(s.food===0) {
+    const before=s.pop;
+    apply({morale:-9,trust:-7,pop:-2});
+    const lost=before-s.pop;
+    crises.push(lossText(lost,'Голод унёс две жизни. На кухне почти пусто.','Голод унёс одну жизнь. На кухне почти пусто.','На кухне почти пусто. Новых потерь от голода нет.'));
+    log(lossText(lost,'Голод: двое жителей погибли.','Голод: один житель погиб.','Голод: новых потерь нет.'),true);
+  }
+  if(s.water===0) {
+    const before=s.pop;
+    apply({morale:-9,trust:-7,pop:-2});
+    const lost=before-s.pop;
+    crises.push(lossText(lost,'Недостаток воды унёс две жизни.','Недостаток воды унёс одну жизнь.','Вода закончилась. Новых потерь нет.'));
+    log(lossText(lost,'Недостаток воды: погибли двое жителей.','Недостаток воды: погиб один житель.','Недостаток воды: новых потерь нет.'),true);
+  }
+  if(s.power===0) {
+    apply({morale:-7,trust:-5});
+    crises.push('Станция погрузилась во тьму. Фильтрация и медицинские приборы под угрозой.');
+    log('Аварийное отключение электричества.',true);
+  }
+  if(s.day>=4 && s.day<=6 && clinic<2) {
+    const before=s.pop;
+    apply({pop:-2,morale:-4});
+    crises.push(lossText(before-s.pop,'Недостаток медиков: болезнь унесла две жизни.','Недостаток медиков: болезнь унесла одну жизнь.','Недостаток медиков: новых потерь нет.'));
+    log('Медпункт не справляется с нагрузкой.',true);
+  }
+
+  return {lines,extra:crises.join(' ')||'Станция готовится к новому дню.'};
 }

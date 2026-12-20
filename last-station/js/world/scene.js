@@ -1,5 +1,7 @@
-const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
-const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+import { doorwayPassengers, trainMotion } from './motion.js';
+const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
+const skins = ['#daa98e', '#c89278', '#edbca0', '#8b655a'];
+const hairs = ['#2c2934', '#4b3933', '#6b5648', '#94917b'];
 const colorCache = new Map();
 function parseColor(color) {
     const cached = colorCache.get(color);
@@ -23,6 +25,10 @@ export class MetroScene extends Phaser.Scene {
     paint;
     timeSeconds = 0;
     status = '';
+    lastHud = '';
+    reducedMotion;
+    wasReducedMotion = false;
+    rendered = false;
     particles = Array.from({ length: 40 }, (_, i) => ({ x: (i * 113) % 640, y: (i * 71) % 360, r: (i % 3) + 1, s: (i % 4 + 1) * .1 }));
     constructor(readSceneState) {
         super({ key: 'MetroStation' });
@@ -39,6 +45,11 @@ export class MetroScene extends Phaser.Scene {
         this.hudText = this.add.text(25, 17, '', { fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: '#dfcba8' }).setDepth(6);
         this.paint = this.background;
         this.station();
+        this.paint = this.hud;
+        this.R(12, 12, 173, 24, '#0a1a25');
+        this.R(14, 14, 169, 20, '#243a41');
+        this.R(14, 14, 169, 1, '#61706a');
+        this.reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
     }
     R(x, y, w, h, color) {
         const [rgb, alpha] = parseColor(color);
@@ -48,40 +59,52 @@ export class MetroScene extends Phaser.Scene {
         // Called during static station construction; these texts stay below the arriving train.
         this.add.text(x, y - size, content, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color }).setDepth(1);
     }
-    pixelPerson(x, foot, seed, mode = 0, scale = 1) {
-        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + ry * scale, w * scale, h * scale, color);
-        const step = Math.sin(this.timeSeconds * 4 + seed) * 2;
-        const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
-        const coat = coats[seed % coats.length], skin = ['#daa98e', '#c89278', '#edbca0', '#8b655a'][seed % 4], hair = ['#2c2934', '#4b3933', '#6b5648', '#94917b'][seed % 4];
+    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true) {
+        const walking = mode !== 0;
+        const stride = walking ? Math.sin(this.timeSeconds * 6 + seed) : 0;
+        const lift = walking ? Math.abs(stride) * 1.45 : 0;
+        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color);
+        const coat = coats[seed % coats.length], skin = skins[seed % skins.length], hair = hairs[seed % hairs.length];
+        if (shadow)
+            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688');
         R(-4, -29, 8, 8, hair);
         R(-4, -24, 8, 8, skin);
         R(-6, -17, 12, 12, coat);
-        R(-6, -15, 3, 11, coat);
-        R(4, -15, 3, 11, coat);
-        R(-5, -5, 4, 6 + (mode ? step : 0), '#303c48');
-        R(1, -5, 4, 6 - (mode ? step : 0), '#303c48');
-        R(-2, -20, 2, 2, '#392f2a');
-        if (seed % 7 === 0)
-            R(5, -10, 4, 8, '#80684c');
+        R(-5, -16, 10, 2, '#d2c7ab44');
+        R(-7, -15 + stride * 1.65, 3, 11, coat);
+        R(4, -15 - stride * 1.65, 3, 11, coat);
+        R(-5, -5, 4, 6 + stride * 1.8, '#303c48');
+        R(1, -5, 4, 6 - stride * 1.8, '#303c48');
+        R(-6, -1 + stride * 1.8, 5, 2, '#1b2831');
+        R(1, -1 - stride * 1.8, 5, 2, '#1b2831');
+        R(direction > 0 ? 1 : -3, -20, 2, 2, '#392f2a');
+        if (seed % 7 === 0) {
+            R(direction > 0 ? 5 : -9, -10, 4, 8, '#80684c');
+            R(direction > 0 ? 6 : -8, -9, 2, 5, '#c2aa76');
+        }
+        if (seed % 5 === 0)
+            R(-4, -17, 8, 2, '#bc966c');
     }
     update(_time, delta) {
-        this.timeSeconds += Math.min(delta / 1000, .05);
-        const time = this.timeSeconds;
-        const phase = time % 34;
-        let trainX = -615, opened = 0, status = 'ПОЕЗД В ТОННЕЛЕ';
-        if (phase < 7) {
-            trainX = -615 + ease(phase / 7) * 634;
-            status = 'ПРИБЫТИЕ СОСТАВА';
+        const reduced = this.reducedMotion?.matches === true;
+        const s = this.readSceneState();
+        const hud = `ДЕНЬ ${String(Math.min(7, s.day)).padStart(2, '0')}   ЖИТЕЛИ ${s.pop}`;
+        if (hud !== this.lastHud) {
+            this.hudText.setText(hud);
+            this.lastHud = hud;
         }
-        else if (phase < 26) {
-            trainX = 19;
-            status = phase < 10 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 22 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ';
-            opened = ease((phase - 7) / 2) * Math.min(1, (26 - phase) / 3);
-        }
-        else {
-            trainX = 19 + ease((phase - 26) / 8) * 690;
-            status = 'ОТПРАВЛЕНИЕ СОСТАВА';
-        }
+        // Reduced motion renders a stationary train and passengers once. The HUD
+        // stays live, and changing the system preference resumes the timeline.
+        if (reduced && this.rendered && this.wasReducedMotion)
+            return;
+        if (!reduced)
+            this.timeSeconds += Math.min(Math.max(delta, 0) / 1000, .05);
+        const time = reduced ? 0 : this.timeSeconds;
+        const motion = trainMotion(time, reduced);
+        const { phase, x, open, stopped, status } = motion;
+        const moving = reduced ? 0 : 1;
+        this.wasReducedMotion = reduced;
+        this.rendered = true;
         if (status !== this.status) {
             this.status = status;
             const el = document.getElementById('trainStatus');
@@ -90,49 +113,40 @@ export class MetroScene extends Phaser.Scene {
         }
         this.paint = this.lamps;
         this.paint.clear();
-        for (let x = 55; x < 640; x += 170)
-            this.R(x - 17, 50, 34, 2, Math.sin(time * 1.6 + x) < -.9 ? '#5c6561' : '#e6d5a3');
+        for (let lamp = 55; lamp < 640; lamp += 170) {
+            // Soft, low contrast power fluctuations rather than abrupt strobing.
+            const dim = !reduced && Math.sin(time * .8 + lamp) < -.84;
+            this.R(lamp - 17, 50, 34, 2, dim ? '#a3a58b' : '#f0d9a3');
+            if (!dim)
+                this.R(lamp - 25, 52, 50, 3, '#e8ca8a22');
+        }
         this.paint = this.backgroundPeople;
         this.paint.clear();
         for (let i = 0; i < 8; i++) {
             const xx = 76 + i * 73 + Math.sin(time * .2 + i) * 4;
-            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? 1 : 0, .76);
+            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? moving : 0, .76, i % 2 ? 1 : -1);
         }
         this.paint = this.train;
         this.paint.clear();
-        this.trainRender(trainX, opened, phase >= 7 && phase <= 26);
+        this.trainRender(x, open, stopped);
         this.paint = this.foreground;
         this.paint.clear();
-        for (let i = 0; i < 12; i++) {
-            const xx = ((i * 57 + 26 + (time * (i % 2 ? 1.9 : -1.8))) % 680 + 680) % 680 - 20;
-            const sy = 264 + (i % 3) * 3;
-            this.pixelPerson(xx, sy, i + 2, 1, 1);
-        }
-        if (opened > .5) {
-            for (let i = 0; i < 5; i++) {
-                const d = [123, 317, 511][i % 3], p = ease((phase - 10 - i * .48) / 3.2);
-                if (phase > 9 && phase < 18)
-                    this.pixelPerson(d + (i % 2 ? -1 : 1) * p * (22 + i * 13), 260 + (i % 2) * 3, 20 + i, 1, 1 - p * .1);
-            }
-            for (let i = 0; i < 5; i++) {
-                const d = [123, 317, 511][i % 3], p = ease((phase - 16 - i * .35) / 4.1);
-                if (phase > 15 && phase < 24) {
-                    const start = d + (i % 2 ? -1 : 1) * (28 + i * 13);
-                    this.pixelPerson(start + (d - start) * p, 263 + (i % 3) * 2, 33 + i, 1, 1 - p * .15);
-                }
-            }
-        }
-        this.paint = this.hud;
-        this.paint.clear();
-        this.R(12, 12, 173, 24, '#0a1a25');
-        this.R(14, 14, 169, 20, '#243a41');
-        const s = this.readSceneState();
-        this.hudText.setText(`ДЕНЬ ${String(Math.min(7, s.day)).padStart(2, '0')}   ЖИТЕЛИ ${s.pop}`);
+        const crowd = Array.from({ length: 12 }, (_, i) => {
+            const direction = i % 2 ? 1 : -1;
+            const speed = 9 + (i % 4) * 3.4;
+            return { x: ((i * 57 + 26 + time * speed * direction) % 680 + 680) % 680 - 20, foot: 260 + i % 3 * 5, seed: i + 2, scale: .93 + i % 3 * .04, direction, walking: !reduced };
+        });
+        if (!reduced)
+            crowd.push(...doorwayPassengers(phase));
+        // Feet are the depth key: nearer travelers occlude farther ones correctly.
+        crowd.sort((a, b) => a.foot - b.foot);
+        for (const p of crowd)
+            this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction);
         this.paint = this.dust;
         this.paint.clear();
         for (let i = 0; i < this.particles.length; i++) {
             const p = this.particles[i], py = (p.y + time * p.s * 12) % 360;
-            this.R(p.x, py, p.r, p.r, i % 2 ? '#afa17f66' : '#afa17f44');
+            this.R(p.x, py, p.r, p.r, i % 2 ? '#afa17f44' : '#afa17f33');
         }
     }
     station() {
@@ -197,6 +211,16 @@ export class MetroScene extends Phaser.Scene {
             this.R(x, 301, 11, 9, '#2f3535');
             this.R(x + 4, 332, 9, 7, '#262d31');
         }
+        // Subtle tiled wear and directional safety markings on the existing platform.
+        for (let x = 16; x < 640; x += 47) {
+            this.R(x, 254, 20, 1, '#74736a');
+            this.R(x + 5, 259, 7, 1, '#2e3c40');
+        }
+        for (let x = 20; x < 620; x += 80) {
+            this.R(x, 275, 12, 2, '#9f8961');
+            this.R(x + 2, 273, 10, 2, '#b9a57a');
+        }
+        this.R(0, 282, 640, 2, '#1b232c');
         // boarding sign platform edge
         for (let x = 0; x < 640; x += 40)
             this.R(x, 266, 22, 5, '#c2aa76');
@@ -238,30 +262,32 @@ export class MetroScene extends Phaser.Scene {
             this.R(a + 172, y + 12, 2, 83, '#687b78');
         }
         // passengers visible through windows
-        if (opened) {
+        if (lights) {
             for (let i = 0; i < 5; i++)
-                this.pixelPerson(x + 35 + i * 107, y + 69, 12 + i, 0, .65);
+                this.pixelPerson(x + 43 + i * 105, y + 68, 12 + i, 0, .62, 1, false);
         }
+        // Door jamb and cabin recess are drawn first. Shrinking the visible leaf
+        // inside its own opening imitates a sliding pocket; no panels spill into windows.
         const doors = [104, 298, 492];
-        doors.forEach((d, j) => {
-            let dx = x + d;
+        for (const d of doors) {
+            const dx = x + d, gap = Math.round(opened * 18), leaf = 19 - gap;
             this.R(dx - 24, y + 14, 49, 83, '#6f817e');
             this.R(dx - 22, y + 16, 45, 78, '#252e31');
-            this.R(dx - 19, y + 18, 39, 71, '#a8a99d');
-            const gap = Math.round(opened * 18);
-            this.R(dx - 18 - gap, y + 18, 19, 72, '#aeb3a9');
-            this.R(dx + 1 + gap, y + 18, 19, 72, '#b0b5a9');
-            this.R(dx - 13 - gap, y + 22, 12, 43, '#284755');
-            this.R(dx + 4 + gap, y + 22, 12, 43, '#284755');
-            this.R(dx - 12 - gap, y + 24, 10, 3, '#9fb0a9');
-            this.R(dx + 5 + gap, y + 24, 10, 3, '#9fb0a9');
-            this.R(dx - 22, y + 92, 46, 3, '#ddd5b3');
-            if (opened > 0.65) {
-                this.R(dx - 17, y + 20, 34, 67, '#223039');
-                this.R(dx - 14, y + 25, 29, 4, '#d7c48d');
+            this.R(dx - 19, y + 18, 39, 71, '#223039');
+            this.R(dx - 18, y + 21, 37, 4, '#d7c48d');
+            this.R(dx - 18, y + 18, leaf, 72, '#aeb3a9');
+            this.R(dx + 1 + gap, y + 18, leaf, 72, '#b0b5a9');
+            if (leaf > 5) {
+                const glass = Math.min(12, leaf - 4);
+                this.R(dx - 16, y + 22, glass, 43, '#284755');
+                this.R(dx + 3 + gap, y + 22, glass, 43, '#284755');
+                this.R(dx - 16, y + 24, Math.min(10, glass), 3, '#9fb0a9');
+                this.R(dx + 3 + gap, y + 24, Math.min(10, glass), 3, '#9fb0a9');
             }
+            this.R(dx - 22, y + 92, 46, 3, '#ddd5b3');
             this.R(dx - 23, y + 6, 45, 5, '#d2d1bc');
-        });
+            this.R(dx - 5, y + 7, 10, 2, opened > .98 ? '#83b58c' : '#b58c63');
+        }
         this.R(x + 4, y + 25, 10, 40, '#2c4751');
         this.R(x + width - 17, y + 25, 10, 40, '#2c4751');
         this.R(x + width - 9, y + 45, 6, 16, '#efd99b');
