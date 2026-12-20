@@ -1,0 +1,5 @@
+import type {GameState} from '../../core/types.js';
+import {$} from '../common.js';
+export function residents(s:GameState):string{
+  return `<span class="eyebrow">ЛЮДИ · ОБЩЕЕ СОСТОЯНИЕ</span><div class="overview-grid"><div class="overview-card"><small>ЖИТЕЛИ В УБЕЖИЩЕ</small><strong>${s.pop}</strong><p>Люди, которых нужно обеспечить всем необходимым.</p></div><div class="overview-card"><small>ДОВЕРИЕ К СОВЕТУ</small><strong>${s.trust}/100</strong><p>Оценка действий руководства.</p></div><div class="overview-card"><small>МОРАЛЬНЫЙ ДУХ</small><strong>${s.morale}/100</strong><p>Вера общины в возможность выжить.</p></div><div class="overview-card"><small>ОБЩЕСТВЕННЫЙ ПОРЯДОК</small><strong>${s.guards}/100</strong><p>Способность предотвращать угрозы и конфликты.</p></div></div><div class="summary"><strong>На подходе: личные истории.</strong> Позже у жителей появятся отношения, память и самостоятельные действия. Сейчас изменения общества происходят через сюжетные события и показатели.</div>`;
+}
