@@ -1,5 +1,5 @@
 import type {GameState,StatChanges} from '../core/types.js';
-import {forecast} from './rules.js';
+import {forecast,metricMax} from './rules.js';
 
 export function settleEconomy(s:GameState,apply:(d:StatChanges)=>void,log:(message:string,bad?:boolean)=>void) {
   const {foodIncome,waterIncome,powerIncome,eat,drink,burn,clinic}=forecast(s);
@@ -8,6 +8,7 @@ export function settleEconomy(s:GameState,apply:(d:StatChanges)=>void,log:(messa
   const consumedFood=Math.min(eat,s.food+foodIncome);
   const consumedWater=Math.min(drink,s.water+waterIncome);
   const consumedPower=Math.min(burn,s.power+powerIncome);
+  const initialStocks={food:s.food,water:s.water,power:s.power};
   apply({food:foodIncome-eat,water:waterIncome-drink,power:powerIncome-burn,morale:-1});
 
   const lines=[
@@ -19,6 +20,23 @@ export function settleEconomy(s:GameState,apply:(d:StatChanges)=>void,log:(messa
   if(consumedWater<drink) shortages.push(`вода: ${drink-consumedWater}`);
   if(consumedPower<burn) shortages.push(`энергия: ${burn-consumedPower}`);
   if(shortages.length) lines.push(`Не хватило ресурсов (ед.): ${shortages.join('; ')}.`);
+  // Distinguish unmet demand from an exactly exhausted reserve, and explain
+  // production lost to storage limits after consumption (existing net clamp).
+  const exhausted:string[]=[];
+  const overflow:string[]=[];
+  for(const [key,label,available,demand] of [
+    ['food','еда',s.food, eat],
+    ['water','вода',s.water, drink],
+    ['power','энергия',s.power, burn],
+  ] as const) {
+    const income=key==='food'?foodIncome:key==='water'?waterIncome:powerIncome;
+    const consumed=key==='food'?consumedFood:key==='water'?consumedWater:consumedPower;
+    if(available===0 && consumed===demand) exhausted.push(label);
+    const lost=Math.max(0,initialStocks[key]+income-demand-metricMax(key));
+    if(lost>0) overflow.push(`${label}: ${lost}`);
+  }
+  if(exhausted.length) lines.push(`Потребности покрыты, но запас исчерпан: ${exhausted.join('; ')}.`);
+  if(overflow.length) lines.push(`Не поместилось в хранилища (ед.): ${overflow.join('; ')}.`);
 
   // Multiple shortages used to overwrite each other's report. Accumulate them
   // in the same order the penalties are applied and reflect actual losses.

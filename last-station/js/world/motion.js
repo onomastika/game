@@ -14,26 +14,49 @@ export function trainMotion(time, reducedMotion = false) {
     const open = phase < 9 ? ease((phase - 7) / 2) : phase >= 23 ? ease((26 - phase) / 3) : 1;
     return { phase, x: 19, open, stopped: true, status: phase < 9 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 23 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ' };
 }
-// Passengers traverse the doorway and join/leave through the platform edges;
-// each journey begins and ends fully hidden by train or screen edge.
+// Each route has a lateral platform leg and a separate doorway leg. The
+// latter is aligned to the opening until both feet reach the platform lane.
+const DOORS = [123, 317, 511];
+const CABIN_FOOT = 230;
+const lerp = (a, b, t) => a + (b - a) * t;
 export function doorwayPassengers(phase) {
     const travelers = [];
+    // No doorway activity during opening, closing or movement of the train.
+    if (phase < 9 || phase >= 23)
+        return travelers;
     for (let i = 0; i < 5; i++) {
-        const door = [123, 317, 511][i % 3], sign = i % 2 ? -1 : 1;
-        const from = door, to = sign === 1 ? 660 : -20;
-        const begin = 9.2 + i * .53, end = 18 + i * .7;
+        const door = DOORS[i % 3];
+        const direction = door < 320 ? -1 : 1;
+        const edge = direction > 0 ? 660 : -20;
+        // Separate the departing and arriving streams in depth.
+        const outLane = 258 + (i % 2) * 3;
+        const inLane = 267 + (i % 2) * 3;
+        const begin = 9.15 + i * .55, threshold = begin + 1.15, end = threshold + 5.7 + (i % 3) * .35;
         if (phase >= begin && phase < end) {
-            const progress = clamp((phase - begin) / (end - begin));
-            // The departing passenger emerges across the platform then follows the surface.
-            const foot = 244 + 18 * ease(progress * 7) + (i % 3) * 2;
-            travelers.push({ x: from + (to - from) * progress, foot, seed: 20 + i, scale: .87 + .09 * ease(progress * 6), direction: sign, walking: true });
+            const crossing = phase < threshold;
+            const p = ease(crossing ? (phase - begin) / (threshold - begin) : (phase - threshold) / (end - threshold));
+            travelers.push({
+                x: crossing ? door : lerp(door, edge, p),
+                foot: crossing ? lerp(CABIN_FOOT, outLane, p) : outLane,
+                seed: 20 + i, scale: crossing ? lerp(.82, .93, p) : .93,
+                direction, walking: true
+            });
         }
-        const entry = sign === 1 ? 660 : -20, enter = 14 + i * .45, arrive = 21.1 + i * .36;
+        const enter = 13.5 + i * .42, reach = 20.2 + i * .28, arrive = reach + 1.15;
         if (phase >= enter && phase < arrive) {
-            const progress = clamp((phase - enter) / (arrive - enter));
-            const foot = 263 + (i % 3) * 2 - 18 * ease((progress - .80) * 5);
-            travelers.push({ x: entry + (door - entry) * progress, foot, seed: 33 + i, scale: .96 - .09 * ease((progress - .8) * 5), direction: -sign, walking: true });
+            const crossing = phase >= reach;
+            const p = ease(crossing ? (phase - reach) / (arrive - reach) : (phase - enter) / (reach - enter));
+            travelers.push({
+                x: crossing ? door : lerp(edge, door, p),
+                foot: crossing ? lerp(inLane, CABIN_FOOT, p) : inLane,
+                seed: 33 + i, scale: crossing ? lerp(.99, .82, p) : .99,
+                direction: -direction, walking: true
+            });
         }
     }
     return travelers;
+}
+// Fade the traveler into/out of the dark cabin, not at a visible screen edge.
+export function doorwayVisibility(foot) {
+    return ease((foot - CABIN_FOOT) / 15);
 }

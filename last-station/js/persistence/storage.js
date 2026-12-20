@@ -89,8 +89,17 @@ export function load() {
     catch {
         return { state: freshState(), status: 'unavailable' };
     }
-    if (raw === null)
-        return { state: freshState(), status: 'unsaved' };
+    if (raw === null) {
+        // A missing primary can still have a recoverable checkpoint. Do not
+        // report a recovered state as saved or mutate storage during load.
+        try {
+            const checkpoint = parseSaved(localStorage.getItem(CHECKPOINT_KEY));
+            return checkpoint ? { state: checkpoint, status: 'invalid' } : { state: freshState(), status: 'unsaved' };
+        }
+        catch {
+            return { state: freshState(), status: 'unavailable' };
+        }
+    }
     const state = parseSaved(raw);
     if (state)
         return { state, status: 'loaded' };

@@ -1,5 +1,5 @@
 import type {GameState} from '../core/types.js';
-import {doorwayPassengers, trainMotion} from './motion.js';
+import {doorwayPassengers, doorwayVisibility, trainMotion} from './motion.js';
 type SceneState=Readonly<Pick<GameState,'day'|'pop'>>;
 
 const coats=['#c68e71','#829aa6','#a3a17d','#8c7b99','#9b6f66','#85a59d','#ddad78','#637681'];
@@ -48,22 +48,22 @@ export class MetroScene extends Phaser.Scene {
     this.R(14,14,169,1,'#61706a');
     this.reducedMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):undefined;
   }
-  private R(x: number,y: number,w: number,h: number,color: string): void {
+  private R(x: number,y: number,w: number,h: number,color: string,opacity=1): void {
     const [rgb,alpha]=parseColor(color);
-    this.paint.fillStyle(rgb,alpha).fillRect(Math.round(x),Math.round(y),Math.max(0,Math.ceil(w)),Math.max(0,Math.ceil(h)));
+    this.paint.fillStyle(rgb,alpha*opacity).fillRect(Math.round(x),Math.round(y),Math.max(0,Math.ceil(w)),Math.max(0,Math.ceil(h)));
   }
   private T(content: string,x: number,y: number,color='#c6bc9f',size=10): void {
     // Called during static station construction; these texts stay below the arriving train.
     this.add.text(x,y-size,content,{fontFamily:'monospace',fontSize:`${size}px`,fontStyle:'bold',color}).setDepth(1);
   }
-  private pixelPerson(x:number,foot:number,seed:number,mode=0,scale=1,direction=1, shadow=true):void {
+  private pixelPerson(x:number,foot:number,seed:number,mode=0,scale=1,direction=1, shadow=true, opacity=1):void {
     const walking=mode!==0;
     const stride=walking?Math.sin(this.timeSeconds*6+seed):0;
     const lift=walking?Math.abs(stride)*1.45:0;
     const R=(rx:number,ry:number,w:number,h:number,color:string) =>
-      this.R(x+rx*scale,foot+(ry-lift)*scale,w*scale,h*scale,color);
+      this.R(x+rx*scale,foot+(ry-lift)*scale,w*scale,h*scale,color,opacity);
     const coat=coats[seed%coats.length],skin=skins[seed%skins.length],hair=hairs[seed%hairs.length];
-    if(shadow)this.R(x-7*scale,foot+1,15*scale,2*scale,'#111c2688');
+    if(shadow)this.R(x-7*scale,foot+1,15*scale,2*scale,'#111c2688',opacity);
     R(-4,-29,8,8,hair);R(-4,-24,8,8,skin);
     R(-6,-17,12,12,coat);R(-5,-16,10,2,'#d2c7ab44');
     R(-7,-15+stride*1.65,3,11,coat);R(4,-15-stride*1.65,3,11,coat);
@@ -85,21 +85,21 @@ export class MetroScene extends Phaser.Scene {
     const time=reduced?0:this.timeSeconds;
     const motion=trainMotion(time,reduced);
     const {phase,x,open,stopped,status}=motion;
-    const moving=reduced?0:1;
     this.wasReducedMotion=reduced;
     this.rendered=true;
     if(status!==this.status){this.status=status;const el=document.getElementById('trainStatus');if(el)el.textContent=status;}
     this.paint=this.lamps;this.paint.clear();
     for(let lamp=55;lamp<640;lamp+=170){
-      // Soft, low contrast power fluctuations rather than abrupt strobing.
-      const dim=!reduced&&Math.sin(time*.8+lamp)<-.84;
-      this.R(lamp-17,50,34,2,dim?'#a3a58b':'#f0d9a3');
-      if(!dim)this.R(lamp-25,52,50,3,'#e8ca8a22');
+      // Continuous low-contrast light response instead of binary flicker.
+      const glow=reduced?1:.78+.22*Math.sin(time*.8+lamp);
+      this.R(lamp-17,50,34,2,'#a3a58b');
+      this.R(lamp-17,50,34,2,'#f0d9a3',glow);
+      this.R(lamp-25,52,50,3,'#e8ca8a33',glow);
     }
     this.paint=this.backgroundPeople;this.paint.clear();
     for(let i=0;i<8;i++){
       const xx=76+i*73+Math.sin(time*.2+i)*4;
-      this.pixelPerson(xx,246,i+15,i%3===0?moving:0,.76,i%2?1:-1);
+      this.pixelPerson(xx,246,i+15,0,.76,i%2?1:-1);
     }
     this.paint=this.train;this.paint.clear();this.trainRender(x,open,stopped);
     this.paint=this.foreground;this.paint.clear();
@@ -111,7 +111,10 @@ export class MetroScene extends Phaser.Scene {
     if(!reduced)crowd.push(...doorwayPassengers(phase));
     // Feet are the depth key: nearer travelers occlude farther ones correctly.
     crowd.sort((a,b)=>a.foot-b.foot);
-    for(const p of crowd)this.pixelPerson(p.x,p.foot,p.seed,p.walking?1:0,p.scale,p.direction);
+    for(const p of crowd){
+      const visibility=doorwayVisibility(p.foot);
+      if(visibility>0)this.pixelPerson(p.x,p.foot,p.seed,p.walking?1:0,p.scale,p.direction,p.foot>=247,visibility);
+    }
     this.paint=this.dust;this.paint.clear();
     for(let i=0;i<this.particles.length;i++){
       const p=this.particles[i],py=(p.y+time*p.s*12)%360;
@@ -140,7 +143,7 @@ this.R(12,223,70,8,'#4e665f');this.R(8,216,80,7,'#27333d');this.R(25,195,36,20,'
 private trainRender(trainX: number, opened: number, lights: boolean): void {let x=Math.round(trainX),y=139;const width=590;this.R(x-5,y+8,width+7,113,'#171e28');this.R(x,y+5,width,101,'#9aa39f');this.R(x+5,y+10,width-10,87,'#bdc0b3');this.R(x+2,y+77,width-4,12,'#995d55');this.R(x+2,y+88,width-4,5,'#e0b174');this.R(x,y+98,width,10,'#303d42');this.R(x,y+108,width,5,'#1a222b');this.R(x+16,y,560,10,'#697a79');this.R(x+25,y-4,520,5,'#2e4043');
 for(let i=0;i<3;i++){let a=x+i*195;this.R(a+23,y+20,142,47,'#445862');this.R(a+26,y+23,136,41,'#182f3a');for(let k=0;k<3;k++){this.R(a+31+k*42,y+24,2,39,'#637b80');this.R(a+32+k*42,y+25,34,37,(i+k)%3===0?'#52615c':'#24414e');if(lights){this.R(a+32+k*42,y+25,34,3,'#9d9672')}}this.R(a+172,y+12,2,83,'#687b78')}
 // passengers visible through windows
-if(lights){for(let i=0;i<5;i++)this.pixelPerson(x+43+i*105,y+68,12+i,0,.62,1,false)}
+{for(let i=0;i<5;i++)this.pixelPerson(x+43+i*105,y+68,12+i,0,.62,1,false)}
 // Door jamb and cabin recess are drawn first. Shrinking the visible leaf
 // inside its own opening imitates a sliding pocket; no panels spill into windows.
 const doors=[104,298,492];
