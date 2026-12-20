@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const css=readFileSync(new URL('../style.css',import.meta.url),'utf8');
-const ui=readFileSync(new URL('../src/ui.ts',import.meta.url),'utf8');
+const ui=readFileSync(new URL('../src/ui/resources.ts',import.meta.url),'utf8');
 test('One landscape-only UI with no portrait reminder',()=>{
   assert.equal(html.includes('rotate-notice'),false);
   assert.equal(css.includes('.rotate-notice'),false);

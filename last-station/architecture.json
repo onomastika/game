@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "project": "METROPUNK",
+  "base": "776427a9cd3e0a0d263a222717fb1b90564125ce",
+  "root": "last-station",
+  "integrationOnly": ["js/", "play.html", "package.json", "package-lock.json", "tsconfig.json", "src/main.ts", "architecture.json", "scripts/", "README.md", ".gitignore", "tests/"],
+  "nodes": [
+    {"id":"MET-CORE","parent":"METROPUNK","paths":["src/core/","src/state.ts","src/types.ts"],"dependencies":["MET-ECO","MET-STORY","MET-SOC","MET-SAVE"],"subnodes":["contracts","state","commands","campaign","read-model"],"acceptance":"Campaign transitions and snapshot isolation; integration owner; contract changes coordinated."},
+    {"id":"MET-ECO","parent":"METROPUNK","paths":["src/economy/"],"dependencies":["MET-CORE"],"subnodes":["resources","workers","production","consumption","crises","forecast"],"acceptance":"Production and consumption fixtures match baseline; forecast uses same calculation."},
+    {"id":"MET-STORY","parent":"METROPUNK","paths":["src/story/","src/events.ts"],"dependencies":["MET-CORE"],"subnodes":["events","choices","consequences"],"acceptance":"Stable IDs, 14 events, 42 choices; legacy day/step order preserved."},
+    {"id":"MET-SOC","parent":"METROPUNK","paths":["src/society/"],"dependencies":["MET-CORE"],"subnodes":["labor-policy","engineering-policy","investigation-policy"],"acceptance":"Existing policy effects preserve order and resource values; NPC simulation remains planned."},
+    {"id":"MET-WORLD","parent":"METROPUNK","paths":["src/world/","src/scene.ts","src/phaser-global.d.ts"],"dependencies":["MET-CORE"],"subnodes":["station","train","crowd","lighting","atmosphere"],"acceptance":"Uses read-only day/pop projection; rendering changes do not alter simulation."},
+    {"id":"MET-UI","parent":"METROPUNK","paths":["src/ui/","src/ui.ts","index.html","style.css"],"dependencies":["MET-CORE"],"subnodes":["shell","hud","modal","story","workers","residents","journal","governance","radio","settings","metric"],"acceptance":"Stable DOM IDs and read model; preserve landscape and controls."},
+    {"id":"MET-SAVE","parent":"METROPUNK","paths":["src/persistence/"],"dependencies":["MET-CORE"],"subnodes":["storage","validation","legacy-migration","status"],"acceptance":"Load valid old states, reject damaged phases and report storage failures."},
+    {"id":"MET-RELEASE","parent":"METROPUNK","paths":["src/main.ts","scripts/","js/","play.html","package.json","package-lock.json","tsconfig.json","architecture.json","README.md",".gitignore","tests/"],"dependencies":["MET-CORE","MET-ECO","MET-STORY","MET-SOC","MET-WORLD","MET-UI","MET-SAVE"],"subnodes":["bootstrap","build","integration-tests","version"],"acceptance":"Reproducible browser and standalone outputs; no deployment of other projects."}
+  ]
+}

@@ -1,0 +1,27 @@
+name: Metropunk architecture check
+on:
+  pull_request:
+    branches: [last-station-landscape-v03]
+    paths: ['last-station/**', '.github/workflows/metropunk-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: metropunk-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: last-station
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: last-station/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
