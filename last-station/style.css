@@ -37,3 +37,86 @@
 .modal-card .story-title:focus{outline:none}
 .modal-card button,.resource,.rail-button,.tool-button,.story-teaser,.settings-button{touch-action:manipulation}
 @media (pointer:coarse){.modal-card .tiny,.modal-card .close-modal{min-width:44px;min-height:44px}}
+
+/* P2: readable compact HUD and a single scroll surface for landscape panels.
+   Insets are mapped to the logical game axes, including the rotated portrait shell. */
+:root{
+  --game-inset-top:env(safe-area-inset-top,0px);
+  --game-inset-right:env(safe-area-inset-right,0px);
+  --game-inset-bottom:env(safe-area-inset-bottom,0px);
+  --game-inset-left:env(safe-area-inset-left,0px);
+}
+@media (orientation:portrait){
+  :root{
+    --game-inset-top:env(safe-area-inset-right,0px);
+    --game-inset-right:env(safe-area-inset-bottom,0px);
+    --game-inset-bottom:env(safe-area-inset-left,0px);
+    --game-inset-left:env(safe-area-inset-top,0px);
+  }
+}
+.game-shell{padding-block:var(--game-inset-top) var(--game-inset-bottom)}
+.topbar,.commandbar{
+  padding-left:max(8px,var(--game-inset-left));
+  padding-right:max(8px,var(--game-inset-right));
+}
+.station-head{left:max(8px,var(--game-inset-left));right:max(8px,var(--game-inset-right))}
+.scene-rail,.stage-caption{left:max(8px,var(--game-inset-left))}
+.story-teaser{right:max(8px,var(--game-inset-right))}
+.resource-name-compact{display:none}
+.resource-number,.day-counter strong,.worker-control b{font-variant-numeric:tabular-nums}
+.modal-layer{
+  padding:max(4px,var(--game-inset-top)) max(8px,var(--game-inset-right))
+          max(4px,var(--game-inset-bottom)) max(8px,var(--game-inset-left));
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+}
+.modal-card{min-height:0;max-height:min(100%,var(--modal-max-height),760px)}
+.modal-body{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-anchor:none}
+.choice-body,.worker-left>div,.overview-card,.setting-row>div{min-width:0;overflow-wrap:anywhere}
+.choice strong,.worker-left strong{font-size:13px;line-height:1.4}
+.choice small,.worker-left small,.overview-card p,.setting-row small{font-size:12px;line-height:1.45}
+.modal-body .summary{font-size:12px;line-height:1.55}
+.primary-action,.secondary-action{min-height:44px}
+@media (max-width:1190px) and (orientation:landscape), (max-height:1190px) and (orientation:portrait){
+  .resource-name{display:none}
+  .resource-name-compact{display:block;font-size:10px;line-height:1.1;white-space:nowrap}
+}
+@media (max-width:850px) and (orientation:landscape), (max-height:850px) and (orientation:portrait){
+  :root{--header-h:56px;--bottom-h:60px}
+  .topbar{gap:4px}
+  .identity{min-width:0}
+  .resource{height:48px;gap:0;padding:4px 2px}
+  .resource-content{width:100%;flex:none;text-align:center}
+  .resource-name-compact{font-size:10px}
+  .resource-number{font-size:20px;line-height:1.15}
+  .day-counter{width:38px}
+  .command-left{display:none}
+  .tools{flex:1 1 0;min-width:0;gap:4px;justify-content:stretch}
+  .tool-button{flex:1 1 0;min-width:44px;width:auto;height:48px;padding:2px}
+  .tool-label{font-size:9px;letter-spacing:0}
+  .settings-button,.rail-button,.close-modal{width:44px;height:44px}
+  .view-label{margin-left:48px}
+  .story-teaser{min-height:44px;min-width:0;width:min(315px,52%);max-width:none}
+  .teaser-body strong{font-size:16px}
+  .teaser-body small,.teaser-body>span{font-size:10px;letter-spacing:0}
+  .modal-card{width:min(680px,100%);max-height:100%}
+  .modal-head{min-height:54px;padding-block:5px}
+  .modal-body{padding:12px 14px 16px}
+  .choice{min-height:48px;padding:10px 12px}
+  .worker-control{flex:none}
+  .worker-control .tiny{width:44px;height:44px}
+  .worker-control b{min-width:25px}
+  .worker-footer{flex-wrap:wrap}
+}
+@media (max-width:670px) and (orientation:landscape), (max-height:670px) and (orientation:portrait){
+  .identity{display:none}
+  .resources{gap:3px}
+  .tool-label{font-size:9px}
+  .stage-caption{display:none}
+}
+@media (max-width:480px) and (orientation:landscape), (max-height:480px) and (orientation:portrait){
+  .resource-name-compact{font-size:9px}
+  .tool-button{gap:2px}
+  .tool-label{font-size:8px}
+  .modal-body{padding-inline:10px}
+  .worker-left .worker-symbol{display:none}
+}
