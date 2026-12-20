@@ -1,30 +1,63 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c121c"><title>Последняя станция — социальная стратегия</title>
-<style>
-:root{color-scheme:dark;--bg:#0c111a;--panel:#151e2b;--panel2:#1b2936;--line:#344657;--text:#eceddb;--muted:#a6b0b7;--gold:#efc580;--red:#e78578;--green:#9ad6ae;--blue:#87c9d9}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace;min-height:100%}
-body{background:radial-gradient(ellipse at 50% 0%,#223347 0%,#0c111a 70%);padding:16px 20px 35px}
-#app{max-width:1420px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 0 16px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
-.brand small{display:block;color:var(--gold);letter-spacing:3px;font-weight:700;font-size:10px}.brand h1{font-size:clamp(23px,3vw,34px);letter-spacing:2px;margin:3px 0 0;font-weight:900;text-shadow:3px 3px #000}
-.subhead{color:var(--muted);font-size:12px}.topbuttons{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.button,.tiny{background:#253545;color:var(--text);border:1px solid #4a6173;cursor:pointer;font:inherit;transition:.15s;white-space:nowrap}.button{padding:10px 13px;font-size:12px}.button:hover:not(:disabled),.tiny:hover:not(:disabled){background:#365167;border-color:#dfc086;transform:translateY(-1px)}.button:disabled,.tiny:disabled{opacity:.35;cursor:not-allowed}.button.primary{background:#9d7147;border-color:#e5ae72;color:#fff5d8;font-weight:800}.button.primary:hover{background:#b98950}.button:focus-visible,.tiny:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.resources{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 13px}.resource{background:#172230;border:1px solid #304354;padding:11px 9px 9px;min-width:0;position:relative;overflow:hidden}.resource .rlabel{font-size:10px;color:#b5c2cb;white-space:nowrap}.resource .number{font-weight:900;font-size:24px;letter-spacing:-1px;margin:6px 0 8px}.resource.low .number{color:var(--red)}.resource .bar{height:3px;background:#34404b}.resource .fill{height:100%;background:var(--blue)}.resource.low .fill{background:var(--red)}.resource .rsub{font-size:9px;color:#8195a0;margin-top:5px}
-.main{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(330px,.8fr);gap:13px;align-items:start}.left{min-width:0;display:flex;flex-direction:column;gap:13px}.frame{border:1px solid #4b6070;background:#111923;padding:7px;box-shadow:0 12px 30px #0008}.framebar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d6b681;padding:4px 7px 9px;font-size:11px;letter-spacing:1px;flex-wrap:wrap}.live{display:inline-flex;align-items:center;gap:6px}.dot{height:6px;width:6px;border-radius:50%;background:#a4cfb6;box-shadow:0 0 10px #90d2b2}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;background:#101c24}.underframe{display:flex;justify-content:space-between;gap:8px;padding:9px 4px 0;font-size:11px;color:#adbcc5;flex-wrap:wrap}.panel{border:1px solid #374c5e;background:linear-gradient(145deg,#1b2837,#111a26);padding:17px}.panel h2{font-size:15px;letter-spacing:1px;margin:0 0 14px;color:#e8c389}.section-title{font-size:12px;color:#ebc58a;letter-spacing:1.3px;font-weight:900;margin:0 0 13px}.workers{display:grid;gap:10px}.worker{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:#111e2a;padding:9px;border:1px solid #2c3d4c}.worker b{font-size:12px}.worker small{display:block;color:#96a7ad;font-size:10px;margin-top:4px;line-height:1.45}.workercontrol{display:flex;align-items:center;gap:8px}.workercontrol strong{min-width:20px;text-align:center;color:#f1cb8c}.tiny{width:29px;height:29px;font-size:16px;padding:0}.worker-footer{display:flex;justify-content:space-between;color:#adb5bc;font-size:11px;margin:12px 2px 0}.worker-footer b{color:#efc98b}.log{display:grid;gap:8px;max-height:190px;overflow:auto}.entry{border-left:2px solid #8c987d;padding-left:10px;font-size:11px;line-height:1.55;color:#bdc7c8}.entry b{color:#e4c398}.entry.bad{border-color:#c86e68}
-.right .panel{min-height:550px;display:flex;flex-direction:column}.daytag{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:16px}.daytag .muted{font-size:10px;letter-spacing:1px;color:#93aabc}.daytag strong{font-size:15px;color:#ebd2a4}.character{display:flex;align-items:center;gap:12px;margin-bottom:16px}.portrait{height:54px;width:54px;background:#34414b;border:2px solid #81909b;position:relative;flex:none;box-shadow:inset 0 0 0 4px #24333e}.face{position:absolute;left:17px;top:13px;background:#ddb29a;width:19px;height:20px;box-shadow:0 -6px #564747,3px 20px #526c7b,-5px 20px #526c7b}.face:before,.face:after{content:"";position:absolute;background:#302b29;width:2px;height:2px;top:8px}.face:before{left:4px}.face:after{right:4px}.character .role{font-size:11px;color:#caa77c;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}.character .who{font-size:18px;font-weight:800}.storytitle{font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.16;color:#f4e2b6;margin:3px 0 13px}.storytext{font-family:Georgia,'Times New Roman',serif;color:#dce0d7;font-size:16px;line-height:1.57;margin:0 0 20px;white-space:pre-line}.optlabel{font-size:10px;letter-spacing:2px;color:#a4b3bf;padding-bottom:10px;border-bottom:1px solid #344556;margin-bottom:10px}.choices{display:grid;gap:9px;margin-top:auto}.choice{width:100%;text-align:left;white-space:normal;line-height:1.45;padding:12px 13px;background:#263441;border:1px solid #46596a;color:#f4e8cf;cursor:pointer;font:inherit;font-size:12px}.choice b{color:#e7bc7e;font-weight:900;margin-right:7px}.choice span{display:block;font-size:10px;color:#a9b8b9;margin-top:5px}.choice:hover,.choice:focus-visible{outline:none;background:#354b58;border-color:#e1b67f}.resultbox{background:#243c39;border-left:3px solid #8ac4b1;padding:14px;margin:0 0 15px;font-family:Georgia,serif;font-size:16px;line-height:1.5}.delta{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 18px}.delta span{font-size:10px;background:#182632;border:1px solid #344e59;padding:6px 8px}.delta .pos{color:#a9deb2}.delta .neg{color:#ec9d8d}.full{width:100%;white-space:normal}.summary{padding:14px;background:#12232e;border:1px solid #364b59;margin-bottom:16px;line-height:1.6;font-size:12px}.summary b{color:#eacb92}.footer{font-size:10px;color:#8295a0;text-align:center;padding-top:20px}.endstats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}.endstats div{padding:11px;background:#132330}.endstats b{display:block;font-size:21px;color:#eccb93}.endstats small{color:#9aaeb7}.hint{font-size:11px;color:#9bafb5;line-height:1.6;margin:12px 0 0}
-@media(max-width:980px){body{padding:10px}.main{grid-template-columns:1fr}.right .panel{min-height:0}.resources{grid-template-columns:repeat(4,minmax(0,1fr))}.resource .number{font-size:21px}.framebar{font-size:10px}.storytitle{font-size:24px}}
-@media(max-width:480px){.resources{gap:5px}.resource{padding:9px 6px}.resource .rlabel{font-size:9px}.resource .number{font-size:18px}.resource .rsub{font-size:8px}.panel{padding:13px}.frame{padding:5px}.storytext{font-size:15px}.choice{font-size:12px}}
-
-.game-surface{position:relative;width:100%;aspect-ratio:16/9;background:#111c26;overflow:hidden}
-.game-surface canvas{display:block!important;width:100%!important;height:100%!important;object-fit:contain}
-.engine-error{padding:60px 20px;text-align:center;color:#efc580;line-height:1.65;font-size:14px}
-@media(max-width:1150px){.resources{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head><body><div id="app">
-<header><div class="brand"><small>СОЦИАЛЬНАЯ СТРАТЕГИЯ · TYPESCRIPT + PHASER · v0.2</small><h1>ПОСЛЕДНЯЯ СТАНЦИЯ</h1><div class="subhead">Семь дней, чтобы сохранить общество.</div></div><div class="topbuttons"><span class="subhead" id="saveText">Автосохранение</span><button class="button" id="newGame">↻ Новая игра</button></div></header>
-<div class="resources" id="resources"></div>
-<div class="main"><div class="left"><section class="frame"><div class="framebar"><span>● КАМЕРА 01 / ПЛАТФОРМА «СЕВЕРНАЯ»</span><span class="live"><i class="dot"></i><span id="trainStatus">ПОЕЗД В ПУТИ</span></span></div><div id="scene" class="game-surface" role="img" aria-label="Пиксельная станция метро: движущиеся пассажиры, прибывающие и отправляющиеся поезда"></div><div class="underframe"><span id="sceneCaption">Связь с поверхностью отсутствует</span><span id="clock">23:17 · после катастрофы</span></div></section>
-<section class="panel"><h2>⚙ РАБОЧИЕ СМЕНЫ</h2><div class="workers" id="workers"></div><div class="worker-footer"><span>Свободных работников: <b id="freeWorkers">0</b></span><span>Взрослых на смене: <b id="usedWorkers">0</b>/18</span></div><p class="hint">Работники приносят ресурсы в конце каждого дня. Поиск припасов связан с риском, медики уменьшают потери при болезнях.</p></section>
-<section class="panel"><h2>◷ ХРОНИКА СТАНЦИИ</h2><div class="log" id="journal"></div></section></div>
-<div class="right"><section class="panel" id="storypanel"><div id="story"></div></section></div></div>
-<div class="footer">LAST STATION · TYPESCRIPT + PHASER · РЕШЕНИЯ СОХРАНЯЮТСЯ В БРАУЗЕРЕ</div></div>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0b1219">
+<meta name="color-scheme" content="dark">
+<title>Последняя станция — Командный пункт</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app" class="game-shell">
+  <header class="topbar">
+    <div class="identity" aria-label="Последняя станция — Северная">
+      <div class="identity-seal">С<span>01</span></div>
+      <div class="identity-label"><span class="identity-kicker">ОБЪЕКТ · 001 / ПОСЛЕ КАТАСТРОФЫ</span><strong>ПОСЛЕДНЯЯ <em>СТАНЦИЯ</em></strong></div>
+    </div>
+    <div class="resources" id="resources" aria-label="Ресурсы и состояние общества"></div>
+    <div class="day-counter"><span>ДЕНЬ</span><strong id="dayNumber">01<span>/07</span></strong></div>
+  </header>
+  <main class="viewport" id="gameViewport">
+    <div class="game-surface" id="scene" role="img" aria-label="Пиксельная станция метро с прибывающими поездами и пассажирами"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="station-head" aria-hidden="true">
+      <span class="view-label"><span class="live-dot"></span> КАМЕРА 01 <span class="label-divider">/</span> СЕВЕРНАЯ</span>
+      <span class="train-indicator"><span id="trainStatus">СОСТАВ В ТОННЕЛЕ</span><span class="status-pips"><i></i><i></i><i></i></span></span>
+    </div>
+    <div class="scene-rail" aria-label="Быстрый доступ">
+      <button class="rail-button" data-panel="residents" title="Община" aria-label="Открыть общину"><span data-icon="people"></span></button>
+      <button class="rail-button" data-panel="governance" title="Порядок" aria-label="Открыть порядок"><span data-icon="scale"></span></button>
+      <button class="rail-button" data-panel="journal" title="Хроника" aria-label="Открыть хронику"><span data-icon="journal"></span></button>
+    </div>
+    <div class="stage-caption"><span class="caption-mark"></span><span id="sceneCaption">Связь с поверхностью отсутствует</span></div>
+    <button class="story-teaser" data-panel="story" aria-label="Открыть текущее событие">
+      <div class="teaser-badge" id="teaserBadge">!</div>
+      <div class="teaser-body"><small id="teaserKicker">НОВОЕ ОБРАЩЕНИЕ</small><strong id="teaserTitle">Прибывающий поезд</strong><span id="teaserSub">Совет ждёт вашего решения</span></div>
+      <span class="teaser-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="world-coordinates" aria-hidden="true">ПЛАТФОРМА №1 · КОМПЛЕКС «СЕВЕРНАЯ» <span id="clock">23:17</span></div>
+  </main>
+  <footer class="commandbar">
+    <div class="command-left"><div class="command-marker">КОМАНДНЫЙ<br><b>ПУНКТ</b></div><div class="signal"><span class="signal-pip"></span><span id="saveText">ДАННЫЕ СОХРАНЕНЫ</span></div></div>
+    <nav class="tools" aria-label="Управление станцией">
+      <button class="tool-button story-tool" data-panel="story"><span class="tool-icon" data-icon="event"></span><span class="tool-label">РЕШЕНИЯ</span><i class="tool-alert"></i></button>
+      <button class="tool-button" data-panel="workers"><span class="tool-icon" data-icon="tools"></span><span class="tool-label">СЛУЖБЫ</span></button>
+      <button class="tool-button" data-panel="residents"><span class="tool-icon" data-icon="people"></span><span class="tool-label">ОБЩИНА</span></button>
+      <button class="tool-button" data-panel="journal"><span class="tool-icon" data-icon="journal"></span><span class="tool-label">ХРОНИКА</span></button>
+      <button class="tool-button" data-panel="governance"><span class="tool-icon" data-icon="scale"></span><span class="tool-label">ПОРЯДОК</span></button>
+      <button class="tool-button" data-panel="radio"><span class="tool-icon" data-icon="radio"></span><span class="tool-label">СВЯЗЬ</span><i class="tool-locked" aria-label="Раздел ещё недоступен">•</i></button>
+    </nav>
+    <button class="settings-button" data-panel="settings" aria-label="Настройки игры" title="Настройки"><span data-icon="settings"></span></button>
+  </footer>
+</div>
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal-backdrop" data-close="modal"></div>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <header class="modal-head"><span class="modal-head-icon" id="modalIcon"></span><div><span class="modal-eyebrow" id="modalEyebrow">УПРАВЛЕНИЕ СТАНЦИЕЙ</span><h2 id="modalTitle">Решение</h2></div><button id="closeModal" class="close-modal" aria-label="Закрыть окно">×</button></header>
+    <div id="modalBody" class="modal-body"></div>
+  </section>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 <script type="module" src="./js/main.js"></script>
 </body></html>

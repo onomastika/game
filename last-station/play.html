@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0b1219">
+<meta name="color-scheme" content="dark">
+<title>Последняя станция — Командный пункт</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#0c131a;--panel:#141e28;--panel2:#1d2c36;--stroke:#334851;--highlight:#ecc18c;--text:#e8e8df;--muted:#8fa4a9;--good:#a3c9aa;--bad:#d98975;--header-h:73px;--bottom-h:85px;}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:var(--bg);color:var(--text);font-family:'IBM Plex Mono','Consolas',monospace;font-size:12px;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:2px solid var(--highlight);outline-offset:-2px}button:disabled{cursor:not-allowed;opacity:.4}button svg{pointer-events:none}.game-shell{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#0d151c}
+.topbar{height:var(--header-h);min-height:var(--header-h);display:flex;align-items:stretch;background:linear-gradient(#1b2832,#111a23);border-bottom:2px solid #46545a;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));box-shadow:0 3px 15px #060b0faa;z-index:4;position:relative;gap:12px}
+.identity{display:flex;gap:10px;align-items:center;flex:0 0 auto;min-width:195px}.identity-seal{border:1px solid #b5936c;box-shadow:inset 0 0 0 3px #1e2a32;color:var(--highlight);height:38px;width:42px;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:23px;letter-spacing:-1px;font-weight:600;position:relative;background:#25313a}.identity-seal span{font-size:11px;align-self:flex-end;margin-bottom:7px}.identity-label{display:flex;flex-direction:column;gap:2px}.identity-kicker{font-size:8px;letter-spacing:1.1px;color:#8d9fa5}.identity-label strong{font-family:Oswald,'Arial Narrow',sans-serif;line-height:1.03;font-weight:600;letter-spacing:1.2px;font-size:19px;white-space:nowrap}.identity-label em{font-style:normal;color:var(--highlight)}
+.resources{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:center;flex:1;min-width:0}.resource{background:#1c2a33;border:1px solid #35454b;height:53px;display:flex;align-items:center;gap:6px;padding:6px 7px;text-align:left;position:relative;min-width:0;overflow:hidden;transition:background .15s}.resource:hover,.resource:focus-visible{background:#2b4048}.resource-icon{color:#c9b999;display:flex;flex-shrink:0}.resource-icon svg{width:18px;height:18px}.resource-content{min-width:0;flex:1}.resource-name{color:#9eb0b5;font-size:9px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}.resource-number{color:#e4e7dd;font-family:Oswald,sans-serif;font-size:22px;display:block;line-height:1.25;font-weight:500}.resource-meter{height:2px;background:#35464b;position:absolute;bottom:0;left:0;right:0}.resource-fill{height:100%;background:#c9b789}.resource.low .resource-number,.resource.low .resource-icon{color:#df8b74}.resource.low .resource-fill{background:#d96e63}.day-counter{width:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-left:1px solid #364650;flex-shrink:0}.day-counter>span{color:#a1a7a2;letter-spacing:2px;font-size:9px}.day-counter strong{font-family:Oswald,sans-serif;font-size:28px;font-weight:500;color:#f2d19c;line-height:1.1}.day-counter strong span{font-size:14px;color:#83959b}
+.viewport{position:relative;flex:1;min-height:0;background:#1b2b35;isolation:isolate;overflow:hidden}.game-surface{position:absolute;inset:0;background:linear-gradient(#203138,#111821);overflow:hidden}.game-surface canvas{position:absolute!important;inset:0;display:block!important;width:100%!important;height:100%!important;object-fit:cover;image-rendering:pixelated;image-rendering:crisp-edges}.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b121caa 0%,transparent 19%,transparent 81%,#0c141c88 100%),linear-gradient(180deg,#0c151d77 0%,transparent 26%,transparent 76%,#0a121bb0 100%);z-index:1}.station-head{position:absolute;top:14px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3;pointer-events:none}.view-label,.train-indicator{display:flex;align-items:center;gap:7px;background:#0b1821bb;backdrop-filter:blur(6px);padding:8px 12px;color:#cfdece;letter-spacing:1.1px;font-weight:700;font-size:10px;border:1px solid #475a5c}.view-label{margin-left:60px}.live-dot,.signal-pip{width:6px;height:6px;background:#9acaa9;border-radius:50%;box-shadow:0 0 8px #a6deb4}.label-divider{color:#85969b}.train-indicator{font-size:9px;color:#d2bd8e}.status-pips{display:flex;gap:3px}.status-pips i{width:4px;height:9px;background:#b8a679;opacity:.75}.status-pips i:nth-child(2){opacity:.35}.status-pips i:nth-child(3){opacity:.2}
+.scene-rail{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:3}.rail-button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:#14232ad9;border:1px solid #66736f;color:#d4c7a7;box-shadow:0 4px 10px #0005}.rail-button:hover,.rail-button.selected{background:#3d4b49;border-color:#e0bc80}.rail-button svg{width:20px;height:20px}
+.stage-caption{position:absolute;bottom:18px;left:16px;z-index:3;display:flex;align-items:center;gap:7px;color:#c3c7b5;background:#0d1922c7;letter-spacing:.45px;padding:8px 10px;font-size:10px;border-left:2px solid #cfb387;max-width:36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.caption-mark{display:inline-block;width:5px;height:5px;background:#d9b280;flex:none}.story-teaser{position:absolute;right:20px;bottom:18px;z-index:3;display:flex;text-align:left;align-items:center;gap:12px;background:linear-gradient(95deg,#18262de8,#28343ce8);border:1px solid #a28a67;box-shadow:0 5px 25px #050b0ea8;padding:10px 12px 10px 10px;min-width:278px;max-width:min(410px,50%);transition:transform .15s,background .15s}.story-teaser:hover{transform:translateY(-2px);background:#2b3d45}.teaser-badge{border:1px solid #9e8065;background:#513c35;color:#ffd4a0;font:600 26px Oswald,sans-serif;display:grid;place-items:center;width:39px;height:42px;flex:none}.teaser-body{display:flex;flex-direction:column;min-width:0;gap:3px}.teaser-body small{color:#e1ad76;font-size:9px;letter-spacing:1.8px}.teaser-body strong{color:#f3e4cc;font-family:Oswald,sans-serif;font-size:18px;line-height:1.05;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px}.teaser-body>span{color:#b2b9b6;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.teaser-chevron{font-size:30px;font-family:Arial,sans-serif;color:#e5c18f;margin-left:auto}.world-coordinates{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;font-size:8px;letter-spacing:2px;color:#b3b5a37a;pointer-events:none}.world-coordinates span{margin-left:8px}
+.commandbar{height:var(--bottom-h);min-height:var(--bottom-h);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(#192630,#101820);border-top:3px solid #57625a;box-shadow:0 -4px 17px #000a;z-index:4;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}.command-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}.command-marker{font-family:Oswald,sans-serif;color:#d4bb8c;letter-spacing:1.6px;font-size:11px;line-height:1.15;border-right:1px solid #53615e;padding-right:14px}.command-marker b{font-size:17px;font-weight:500}.signal{color:#8fa89d;font-size:9px;display:flex;align-items:center;gap:7px;white-space:nowrap}.tools{display:flex;align-items:center;gap:6px;justify-content:center;flex:0 1 auto}.tool-button{width:76px;height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #3c525c;background:linear-gradient(#293942,#18272f);position:relative;transition:background .15s,border-color .15s}.tool-button:hover,.tool-button.selected{background:linear-gradient(#3b4b4e,#26353b);border-color:#bb9c73}.tool-button.story-tool{border-color:#987550;background:linear-gradient(#483e35,#292c2d)}.tool-button.story-tool:hover,.tool-button.story-tool.selected{background:#60503c}.tool-button svg{width:25px;height:25px;stroke:#d3c7a9}.tool-label{font-size:9px;letter-spacing:.5px;color:#bac7bf;font-weight:700}.tool-alert{position:absolute;right:6px;top:5px;height:6px;width:6px;border-radius:50%;background:#efb36e;box-shadow:0 0 9px #e7a65d}.tool-locked{position:absolute;right:5px;top:3px;color:#d8af7b;font-style:normal}.settings-button{flex:none;width:43px;height:44px;border:1px solid #4b5b62;display:grid;place-items:center;background:#26323a}.settings-button svg{width:21px;height:21px}.settings-button:hover{border-color:#d3ac79;background:#37434a}
+.modal-layer[hidden]{display:none!important}.modal-layer{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:14px env(safe-area-inset-right) 14px env(safe-area-inset-left)}.modal-backdrop{position:absolute;inset:0;background:#080e15cf;backdrop-filter:blur(3px)}.modal-card{position:relative;width:min(690px,90%);max-height:min(var(--modal-max-height,88dvh),760px);min-height:190px;display:flex;flex-direction:column;background:linear-gradient(145deg,#22313a 0%,#121f2a 65%);border:1px solid #ac926c;box-shadow:0 0 0 4px #0b151ccc,0 30px 70px #000c;overflow:hidden}.modal-card:before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,#dec18a,transparent)}.modal-head{display:flex;align-items:center;gap:13px;padding:16px 18px 14px;background:#26343b;border-bottom:1px solid #54635e;flex-shrink:0;min-height:70px}.modal-head-icon{height:37px;width:37px;border:1px solid #988469;display:grid;place-items:center;color:#d9c49c;flex:none}.modal-head-icon svg{width:23px;height:23px}.modal-head>div{flex:1;min-width:0}.modal-eyebrow{font-size:9px;letter-spacing:2px;color:#b2ab92}.modal-head h2{font:500 24px Oswald,'Arial Narrow',sans-serif;letter-spacing:.6px;margin:3px 0 0;color:#f2dec1;line-height:1.1}.close-modal{border:1px solid #5b6e71;background:#1a2831;font:28px/1 sans-serif;width:38px;height:38px;flex:none;color:#e5cfaa}.close-modal:hover{background:#4a3631;border-color:#db9a7d}.modal-body{overflow-y:auto;padding:19px 20px 23px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7d806c #1d2a31;min-height:0}.modal-body::-webkit-scrollbar{width:8px}.modal-body::-webkit-scrollbar-thumb{background:#526663}.eyebrow{color:#d6ae7d;font-weight:700;letter-spacing:1.5px;font-size:9px;text-transform:uppercase}.character{display:flex;align-items:center;gap:11px;margin:5px 0 15px;padding-bottom:13px;border-bottom:1px solid #3a4d53}.portrait{height:43px;width:43px;background:#38434b;border:1px solid #938c74;display:grid;place-items:center;flex:none;color:#d7b58b}.portrait svg{width:28px;height:28px}.character .role{display:block;color:#b5ad8f;font-size:10px;margin:0 0 4px}.character .who{font:500 18px Oswald,sans-serif;color:#efe0c8;letter-spacing:.3px}.story-title{font:500 31px/1.12 Oswald,sans-serif;color:#f4e4c5;letter-spacing:.5px;margin:6px 0 10px}.story-text{font:15px/1.52 Georgia,serif;color:#d5dfd5;white-space:pre-line;margin:0 0 18px}.choices{display:grid;gap:8px}.choice{width:100%;border:1px solid #50626a;background:#25363f;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:11px 13px;line-height:1.35}.choice-index{color:#ecc58e;font:500 22px Oswald,sans-serif;line-height:1;flex:none}.choice-body{display:flex;flex-direction:column;gap:4px}.choice strong{font-size:12px;font-weight:600;color:#f3eadc}.choice small{font-size:10px;color:#a6bbc0}.choice:hover,.choice:focus-visible{background:#395058;border-color:#dfb77d}.primary-action,.secondary-action{border:1px solid #d2b07b;background:#806141;color:#fff5dd;padding:12px 17px;font-weight:700;font-size:12px;letter-spacing:.5px}.primary-action:hover{background:#a27a4c}.secondary-action{background:#273a43;border-color:#576d70}.secondary-action:hover{background:#395058}.result-box{border-left:3px solid #96bca5;background:#253d3c;padding:15px;color:#e9e3d2;font:15px/1.5 Georgia,serif;margin:10px 0 15px}.deltas{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.deltas span{background:#263840;border:1px solid #415762;padding:5px 9px;font-size:11px}.deltas .pos{color:#b8dbb5}.deltas .neg{color:#eeb0a0}.summary{border:1px solid #374d55;background:#192b34;color:#c6d3cc;padding:13px;font-size:11px;line-height:1.7;margin:13px 0 18px}.summary strong{color:#f2cc96}.endstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.endstats>div{border:1px solid #3f5054;background:#1b2c34;padding:12px;text-align:center}.endstats b{font:500 26px Oswald,sans-serif;display:block;color:#eecb96}.endstats small{color:#a6b9b8;font-size:10px}
+.worker-grid{display:grid;gap:9px}.worker{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#20313b;border:1px solid #415560;padding:11px 12px}.worker-left{display:flex;align-items:center;gap:10px;min-width:0}.worker-symbol{border:1px solid #5c716c;color:#e7c78d;display:grid;place-items:center;flex:none;width:37px;height:37px}.worker-symbol svg{width:21px;height:21px}.worker-left strong{color:#eae0cd;font-size:12px}.worker-left small{display:block;color:#aabbb9;font-size:10px;margin-top:4px;line-height:1.35}.worker-control{display:flex;align-items:center;gap:8px}.worker-control b{min-width:18px;text-align:center;font:500 24px Oswald,sans-serif;color:#ebc58e}.tiny{border:1px solid #67736f;background:#2b424a;width:33px;height:33px;font:21px/1 Oswald,sans-serif}.tiny:hover:not(:disabled){background:#46616a}.worker-footer{display:flex;justify-content:space-between;gap:10px;margin:12px 1px 4px;color:#bdc6b7;font-size:11px}.worker-footer strong{color:#ecca92}.journal-list{display:grid;gap:8px}.entry{border-left:3px solid #859780;background:#1c2c34;padding:10px 12px;font-size:12px;line-height:1.5;color:#c6d0c8}.entry.bad{border-color:#ba745e}.entry b{color:#e7c597;font-size:10px;display:block;margin-bottom:4px}.stat-detail{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;margin:5px 0 15px}.stat-detail-icon{color:#e6c493;background:#2d403f;border:1px solid #7d8877;width:68px;height:68px;display:grid;place-items:center}.stat-detail-icon svg{width:34px;height:34px}.stat-detail-value{font:500 40px Oswald,sans-serif;color:#e9d1a5}.stat-detail small{color:#aab8b9;font-size:11px;display:block}.stat-bar{height:8px;background:#3c4947;border:1px solid #61706a;margin-bottom:13px}.stat-bar>div{height:100%;background:#a5b995}.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.overview-card{padding:13px;background:#20323b;border:1px solid #41535b}.overview-card small{color:#9fb0af;font-size:10px;display:block;margin-bottom:5px}.overview-card strong{font:500 23px Oswald,sans-serif;color:#e6cd9e}.overview-card p{color:#b4c3be;font-size:10px;margin:4px 0 0}.notice-lock{padding:20px;text-align:center;background:#1c2c35;border:1px dashed #63756f;color:#bec7b8}.notice-lock svg{width:40px;height:40px;color:#d7b887;margin-bottom:9px}.notice-lock strong{font:500 25px Oswald,sans-serif;display:block;color:#edd8ac}.notice-lock p{font-size:12px;line-height:1.6}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #3c5056;padding:14px 0}.setting-row strong{color:#e9dbc0}.setting-row small{display:block;color:#a4b7b9;margin-top:5px}.subtle{color:#9aafb0;font-size:11px;line-height:1.5}.action-row{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}.engine-error{padding:20px;text-align:center;margin:auto;color:#ecc18c;line-height:1.6;font-size:13px;background:#1b2c33}
+@media (max-width:1190px){:root{--header-h:63px;--bottom-h:73px}.topbar{gap:6px;padding-left:8px;padding-right:8px}.identity{min-width:156px;gap:7px}.identity-seal{width:33px;height:33px;font-size:18px}.identity-kicker{font-size:7px}.identity-label strong{font-size:15px}.resource{padding:6px 5px;gap:4px;height:46px}.resource-icon svg{width:15px;height:15px}.resource-name{font-size:8px}.resource-number{font-size:20px}.day-counter{width:51px}.day-counter strong{font-size:23px}.tools{gap:4px}.tool-button{width:68px;height:59px}.tool-button svg{width:23px;height:23px}.command-marker{font-size:10px}.command-marker b{font-size:15px}.command-left{gap:6px}.signal{display:none}}
+@media (max-width:850px) and (orientation: landscape), (max-height:850px) and (orientation: portrait){:root{--header-h:49px;--bottom-h:58px}.topbar{gap:4px}.identity{min-width:99px;gap:5px}.identity-seal{width:25px;height:27px;font-size:14px;box-shadow:none}.identity-seal span{font-size:7px;margin-bottom:5px}.identity-kicker{display:none}.identity-label strong{font-size:12px;white-space:normal;line-height:1}.identity-label em{display:block}.resource{height:37px;padding:3px;gap:3px;flex-direction:column;justify-content:center}.resource-icon{display:none}.resource-name{font-size:7px;line-height:1}.resource-number{font-size:17px;line-height:1.15}.day-counter{width:39px}.day-counter strong{font-size:18px}.day-counter strong span{font-size:10px}.day-counter>span{font-size:7px}.commandbar{padding:4px 8px;gap:7px}.command-left{flex:0 1 94px}.command-marker{font-size:9px;padding-right:0;border:0}.command-marker b{font-size:14px}.tools{gap:3px}.tool-button{width:52px;height:46px;gap:2px}.tool-button svg{width:19px;height:19px}.tool-label{font-size:7px}.settings-button{width:34px;height:34px}.settings-button svg{width:18px;height:18px}.station-head{top:7px;left:8px;right:8px}.view-label{margin-left:40px}.view-label,.train-indicator{padding:5px 7px;font-size:8px}.scene-rail{left:7px;gap:3px}.rail-button{width:33px;height:33px}.rail-button svg{width:16px;height:16px}.stage-caption{left:8px;bottom:6px;padding:4px 7px;font-size:8px;max-width:32%}.story-teaser{bottom:6px;right:8px;min-width:210px;max-width:45%;gap:6px;padding:6px}.teaser-badge{width:26px;height:30px;font-size:19px}.teaser-body small{font-size:7px}.teaser-body strong{font-size:14px}.teaser-body>span{font-size:8px}.teaser-chevron{font-size:21px}.world-coordinates{display:none}.modal-card{width:min(680px,93%);max-height:calc(var(--game-height,100dvh) - 16px)}.modal-head{min-height:48px;padding:7px 12px;gap:9px}.modal-head-icon{width:30px;height:30px}.modal-head-icon svg{width:18px;height:18px}.modal-eyebrow{font-size:7px}.modal-head h2{font-size:18px}.close-modal{height:30px;width:30px;font-size:23px}.modal-body{padding:12px 15px}.story-title{font-size:23px}.story-text{font-size:14px;line-height:1.42}.character{margin-bottom:9px;padding-bottom:8px}.choice{padding:8px}.choice-index{font-size:18px}.choice small{font-size:9px}.choice strong{font-size:11px}.worker{padding:7px}.worker-symbol{width:29px;height:29px}.worker-symbol svg{width:16px;height:16px}.worker-left small{font-size:9px}.worker-left strong{font-size:11px}.tiny{width:27px;height:27px}}
+@media (max-width:670px) and (orientation: landscape), (max-height:670px) and (orientation: portrait){.identity{min-width:65px}.identity-seal{display:none}.resources{gap:2px}.resource-name{font-size:6px}.tool-button{width:44px}.tool-label{font-size:6px}.command-left{flex-basis:60px}.settings-button{width:29px}.stage-caption{display:none}}
+@media (max-height:390px) and (orientation:landscape), (max-width:390px) and (orientation:portrait){.modal-card{max-height:calc(var(--game-height,100dvh) - 8px)}.modal-body{padding:10px 14px}}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* The application has ONE orientation: landscape. In a portrait browser the very
+   same landscape UI is rotated rather than replaced by a portrait layout or notice.
+   This works in iOS Safari, where Screen Orientation.lock is not generally available. */
+:root{--game-width:100vw;--game-height:100dvh;--modal-max-height:88dvh}
+@media (orientation:portrait){
+  :root{--game-width:100dvh;--game-height:100vw;--modal-max-height:88vw}
+  .game-shell,.modal-layer{
+    position:fixed;inset:auto;top:0;left:0;right:auto;bottom:auto;
+    width:var(--game-width);height:var(--game-height);
+    transform-origin:top left;
+    transform:translateX(100vw) rotate(90deg);
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="app" class="game-shell">
+  <header class="topbar">
+    <div class="identity" aria-label="Последняя станция — Северная">
+      <div class="identity-seal">С<span>01</span></div>
+      <div class="identity-label"><span class="identity-kicker">ОБЪЕКТ · 001 / ПОСЛЕ КАТАСТРОФЫ</span><strong>ПОСЛЕДНЯЯ <em>СТАНЦИЯ</em></strong></div>
+    </div>
+    <div class="resources" id="resources" aria-label="Ресурсы и состояние общества"></div>
+    <div class="day-counter"><span>ДЕНЬ</span><strong id="dayNumber">01<span>/07</span></strong></div>
+  </header>
+  <main class="viewport" id="gameViewport">
+    <div class="game-surface" id="scene" role="img" aria-label="Пиксельная станция метро с прибывающими поездами и пассажирами"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="station-head" aria-hidden="true">
+      <span class="view-label"><span class="live-dot"></span> КАМЕРА 01 <span class="label-divider">/</span> СЕВЕРНАЯ</span>
+      <span class="train-indicator"><span id="trainStatus">СОСТАВ В ТОННЕЛЕ</span><span class="status-pips"><i></i><i></i><i></i></span></span>
+    </div>
+    <div class="scene-rail" aria-label="Быстрый доступ">
+      <button class="rail-button" data-panel="residents" title="Община" aria-label="Открыть общину"><span data-icon="people"></span></button>
+      <button class="rail-button" data-panel="governance" title="Порядок" aria-label="Открыть порядок"><span data-icon="scale"></span></button>
+      <button class="rail-button" data-panel="journal" title="Хроника" aria-label="Открыть хронику"><span data-icon="journal"></span></button>
+    </div>
+    <div class="stage-caption"><span class="caption-mark"></span><span id="sceneCaption">Связь с поверхностью отсутствует</span></div>
+    <button class="story-teaser" data-panel="story" aria-label="Открыть текущее событие">
+      <div class="teaser-badge" id="teaserBadge">!</div>
+      <div class="teaser-body"><small id="teaserKicker">НОВОЕ ОБРАЩЕНИЕ</small><strong id="teaserTitle">Прибывающий поезд</strong><span id="teaserSub">Совет ждёт вашего решения</span></div>
+      <span class="teaser-chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="world-coordinates" aria-hidden="true">ПЛАТФОРМА №1 · КОМПЛЕКС «СЕВЕРНАЯ» <span id="clock">23:17</span></div>
+  </main>
+  <footer class="commandbar">
+    <div class="command-left"><div class="command-marker">КОМАНДНЫЙ<br><b>ПУНКТ</b></div><div class="signal"><span class="signal-pip"></span><span id="saveText">ДАННЫЕ СОХРАНЕНЫ</span></div></div>
+    <nav class="tools" aria-label="Управление станцией">
+      <button class="tool-button story-tool" data-panel="story"><span class="tool-icon" data-icon="event"></span><span class="tool-label">РЕШЕНИЯ</span><i class="tool-alert"></i></button>
+      <button class="tool-button" data-panel="workers"><span class="tool-icon" data-icon="tools"></span><span class="tool-label">СЛУЖБЫ</span></button>
+      <button class="tool-button" data-panel="residents"><span class="tool-icon" data-icon="people"></span><span class="tool-label">ОБЩИНА</span></button>
+      <button class="tool-button" data-panel="journal"><span class="tool-icon" data-icon="journal"></span><span class="tool-label">ХРОНИКА</span></button>
+      <button class="tool-button" data-panel="governance"><span class="tool-icon" data-icon="scale"></span><span class="tool-label">ПОРЯДОК</span></button>
+      <button class="tool-button" data-panel="radio"><span class="tool-icon" data-icon="radio"></span><span class="tool-label">СВЯЗЬ</span><i class="tool-locked" aria-label="Раздел ещё недоступен">•</i></button>
+    </nav>
+    <button class="settings-button" data-panel="settings" aria-label="Настройки игры" title="Настройки"><span data-icon="settings"></span></button>
+  </footer>
+</div>
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal-backdrop" data-close="modal"></div>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <header class="modal-head"><span class="modal-head-icon" id="modalIcon"></span><div><span class="modal-eyebrow" id="modalEyebrow">УПРАВЛЕНИЕ СТАНЦИЕЙ</span><h2 id="modalTitle">Решение</h2></div><button id="closeModal" class="close-modal" aria-label="Закрыть окно">×</button></header>
+    <div id="modalBody" class="modal-body"></div>
+  </section>
+</div>
+<script id="phaserLoader" src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" async></script>
+
+<script>
+(function(){
+
+const outcome = (text, add = {}, flags = {}, follow = '') => ({ text, add, flags, follow });
+const events = [
+    [
+        { who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Состав из темноты', desc: 'На станцию приходит первый поезд за трое суток. Внутри двенадцать измождённых людей. Среди них дети. Запасов хватит ненадолго, и старожилы уже недовольны.', choices: [
+                ['Впустить всех', '+12 жителей · расход еды · рост доверия', outcome('Двенадцать человек выходят на платформу. Ирина выдаёт им одеяла. Не все местные приветствуют новых соседей.', { pop: 12, food: -6, trust: 6, morale: 2 }, { refugees: 'all' })],
+                ['Впустить только шестерых', '+6 жителей · семьи будут разделены', outcome('Ты разрешаешь войти только шестерым. Родственники спорят и плачут у дверей. Поезд увозит остальных.', { pop: 6, food: -2, trust: -4, guards: 4 }, { refugees: 'half' })],
+                ['Не открывать двери', 'Без затрат · удар по доверию', outcome('Поезд уходит. Несколько жителей смотрят на тебя молча. Они запомнят, что произошло.', { trust: -10, guards: 3, morale: -3 }, { refugees: 'none' })]
+            ] },
+        { who: 'Андрей Ким', role: 'главный инженер', title: 'Последний резерв', desc: 'Генератор изнашивается. Андрей предлагает направить часть запасов на ремонт. Без этого в ближайшие дни могут погаснуть фильтры и медицинское оборудование.', choices: [
+                ['Отдать ресурсы на ремонт', '−5 еды · +12 энергии · инженер поддержит', outcome('Впервые за несколько дней лампы перестают мигать. Андрей обещает следить за генератором лично.', { food: -5, power: 12, trust: 2 }, { engineer: true })],
+                ['Ввести экономию', '+6 энергии · −4 духа', outcome('Станцию погружают в полумрак. Люди жалуются, но генераторы получили передышку.', { power: 6, morale: -4 }, { rationPower: true })],
+                ['Ничего не менять', 'Нет расходов сейчас · риск в дальнейшем', outcome('Ты откладываешь решение. Андрей уходит раздражённым: «Техника не слушает обещаний».', { trust: -3 }, { neglectPower: true })]
+            ] }
+    ],
+    [
+        { who: 'Вера Алексеева', role: 'заведующая кухней', title: 'Пропавшие пайки', desc: 'Из общего склада исчезла еда. Охрана поймала подростка с двумя банками тушёнки. Его младшая сестра больна и уже сутки не ела.', choices: [
+                ['Накормить семью, провести проверку', '−3 еды · доверие ↑', outcome('Вера приносит горячий суп. К вечеру добровольцы начинают помогать самым уязвимым, но склад приходится пересчитать.', { food: -3, trust: 5, morale: 2 }, { mercy: true })],
+                ['Общее собрание о пайках', '−2 еды · больше прозрачности', outcome('Собрание проходит шумно. Жители требуют равных правил, а не случайных исключений.', { food: -2, trust: 3, guards: -3 }, { assembly: true })],
+                ['Публично наказать вора', 'Без расхода · порядок ↑ · раскол', outcome('Мальчик получает наказание. Его сестра видит это. Несколько жителей тайно приносят им еду.', { guards: 8, trust: -6, morale: -4 }, { punishment: true })]
+            ] },
+        { who: 'Марк Седов', role: 'машинист', title: 'Предложение с соседней линии', desc: 'Поезд со станции «Речная» привозит небольшой груз фильтров и предлагает обменять их на медикаменты. Переговорщики торопятся: у них собственный кризис.', choices: [
+                ['Обменять лекарства на воду', '−3 лекарства · +13 воды', outcome('Фильтры запущены. На «Речной» теперь будет сложнее лечить больных. Обе стороны понимают цену сделки.', { meds: -3, water: 13, trust: 1 }, { trade: 'water' })],
+                ['Поделиться пищей, запросить помощь', '−6 еды · +7 воды · союз', outcome('Марк пожимает руку посланнику. Между двумя станциями зарождается осторожное доверие.', { food: -6, water: 7, trust: 4 }, { alliance: true })],
+                ['Отказаться от торговли', 'Сохранить запасы · упустить связь', outcome('Груз уходит. Местные обсуждают, сколько ещё продержатся в одиночку.', { morale: -2 }, { trade: 'none' })]
+            ] }
+    ],
+    [
+        { who: 'Павел Орлов', role: 'представитель рабочих', title: 'Угроза забастовки', desc: 'Ремонтники и фильтровальщики требуют дополнительного пайка. Они считают, что рискуют жизнью, пока остальные получают столько же.', choices: [
+                ['Одинаковый паёк для всех', 'Доверие ↑ · работники недовольны', outcome('Большинство поддерживает равенство. Рабочие молча возвращаются на смену, но напряжение остаётся.', { trust: 4, power: -3, guards: -3 }, { labor: 'equal' })],
+                ['Дополнительный паёк рабочим', '−8 еды · техника работает лучше', outcome('Рабочие благодарны, но на общем собрании звучат обвинения в создании привилегированного класса.', { food: -8, power: 9, trust: -5 }, { labor: 'privilege' })],
+                ['Создать избранный комитет пайков', '−3 еды · доверие и представительство ↑', outcome('Комитет получает право пересматривать нормы. Теперь управление станцией — не только твоё дело.', { food: -3, trust: 7, guards: -4 }, { labor: 'committee' })]
+            ] },
+        { who: 'Андрей Ким', role: 'главный инженер', title: 'Шум за бетонной стеной', desc: a => a.flags.engineer ? 'Андрей обнаружил рабочую шахту вентиляции. Из-за шумов за стеной группа предлагает отправить разведчиков.' : 'Генератор барахлит, а за замурованным тоннелем раздаются металлические удары. Работники требуют разобраться.', choices: [
+                ['Направить разведгруппу', '−4 энергии · шанс найти припасы', outcome('Из тоннеля возвращаются двое. Они нашли запечатанный служебный склад — и следы чужого лагеря.', { power: -4, food: 10, water: 4 }, { tunnel: 'open' })],
+                ['Укрепить переход', '−5 энергии · безопасность ↑', outcome('Шахту закрывают решётками. За стеной ещё несколько часов слышно стук.', { power: -5, guards: 9 }, { tunnel: 'sealed' })],
+                ['Оставить всё как есть', 'Ничего не тратить', outcome('Ночью часть жителей не может уснуть. Кто-то утверждает, что слышал голоса.', { morale: -5 }, { tunnel: 'ignored' })]
+            ] }
+    ],
+    [
+        { who: 'Доктор Лина Фролова', role: 'врач', title: 'Лихорадка', desc: a => `На станции вспышка болезни. ${a.flags.refugees === 'all' ? 'Один из новоприбывших помогает Лине сортировать лекарства. ' : ''}Симптомы пока лёгкие, но врач просит выделить медикаменты и место для изолятора.`, choices: [
+                ['Открыть медпункт и лечить всех', '−4 лекарства · доверие ↑', outcome('Старую диспетчерскую превращают в изолятор. Люди носят туда одеяла и кипяток.', { meds: -4, trust: 5, morale: 3 }, { medical: 'all' })],
+                ['Лечить только тяжёлых', '−2 лекарства · часть жителей обижена', outcome('Врач сортирует пациентов по тяжести. Это спасает лекарства, но родственники отвергнутых возмущены.', { meds: -2, trust: -4 }, { medical: 'triage' })],
+                ['Запереть больных в вагоне', 'Охрана ↑ · страх и недоверие', outcome('Двери старого состава запирают снаружи. Несколько работников отказываются участвовать.', { guards: 5, trust: -10, morale: -5 }, { medical: 'isolation' })]
+            ] },
+        { who: 'Марк Седов', role: 'машинист', title: 'Пришёл пустой поезд', desc: a => a.flags.alliance ? 'Поезд с «Речной» возвращается без пассажиров. На сиденье записка: «Не верьте передачам с поверхности».' : 'На станцию приходит пустой поезд. В кабине разбитое радио, на сиденье — записка: «Не верьте передачам с поверхности».', choices: [
+                ['Показать записку всем', 'Доверие ↑ · страх ↑', outcome('Жители собираются у информационного стенда. Начинаются споры о том, что происходит наверху.', { trust: 5, morale: -5 }, { info: 'public' })],
+                ['Спрятать записку', 'Покой сейчас · риск разоблачения', outcome('Свидетели исчезновения записки начинают задавать вопросы. Ты просишь Марка молчать.', { morale: 2, trust: -2 }, { info: 'hidden' })],
+                ['Отправить наблюдателей', '−5 еды · получить сведения', outcome('Два добровольца уходят по тоннелю. Один возвращается с картой заблокированных линий.', { food: -5, trust: 2, guards: -3 }, { info: 'scout' })]
+            ] }
+    ],
+    [
+        { who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Слухи о побеге', desc: a => `Станция гудит слухами. ${a.flags.info === 'hidden' ? 'Кто-то видел, как ты спрятал записку из пустого поезда. ' : 'Люди обсуждают рассказы о поверхности. '}Часть жителей предлагает уйти по тоннелю, другие требуют закрыть все выходы.`, choices: [
+                ['Разрешить добровольцам уйти', '−5 жителей · свобода выбора', outcome('Пятеро жителей собирают вещи и уходят. Их друзья долго смотрят в темноту тоннеля.', { pop: -5, trust: 4, morale: -3 }, { exit: 'allowed' })],
+                ['Провести открытые слушания', 'Доверие ↑ · безопасность ↓', outcome('Спор затягивается до полуночи. Впервые многие открыто критикуют твои решения.', { trust: 7, guards: -7 }, { exit: 'debate' })],
+                ['Закрыть тоннели и ввести пропуска', 'Безопасность ↑ · доверие ↓', outcome('У перехода появляется охранный пост. Станция становится тише, но не спокойнее.', { guards: 12, trust: -9 }, { exit: 'locked' })]
+            ] },
+        { who: 'Андрей Ким', role: 'главный инженер', title: 'Резервная линия', desc: a => a.flags.engineer ? 'Андрей помнит твой ранний приказ на ремонт и предлагает подключить аварийную ветку питания. Это рискованно, но осуществимо.' : 'Ночью снова гаснет свет. Андрей утверждает, что можно запустить заброшенную ветку питания, но для этого потребуются люди и ресурсы.', choices: [
+                ['Запустить аварийное питание', '−8 воды · +20 энергии', outcome('В лампах появляется ровный свет. На платформе раздаются аплодисменты — впервые за неделю.', { water: -8, power: 20, morale: 6 }, { backup: true })],
+                ['Сохранить воду и экономить', '+7 энергии · дух ↓', outcome('Генераторы переводят на строгий график. Ночью снова включают свечи.', { power: 7, morale: -4 }, { backup: false })],
+                ['Передать решение инженерам', '−4 еды · +12 энергии · доверие ↑', outcome('Совет техников принимает план, а жители видят, что решения могут приниматься без твоего единоличного приказа.', { food: -4, power: 12, trust: 5 }, { backup: 'committee' })]
+            ] }
+    ],
+    [
+        { who: 'Павел Орлов', role: 'представитель рабочих', title: 'Срыв смены', desc: a => a.flags.labor === 'committee' ? 'Выбранный комитет обнаружил ошибки в учёте запасов. Виновные спорят, кто должен отвечать. Рабочие готовы вмешаться.' : 'Рабочие отказываются выходить на очередную смену. На станции говорят, что кто-то намеренно портит оборудование.', choices: [
+                ['Начать независимое расследование', '−4 еды · доверие ↑', outcome('Расследование не даёт немедленного ответа, но люди видят справедливую процедуру.', { food: -4, trust: 7, guards: -2 }, { investigation: true })],
+                ['Арестовать подозреваемых', 'Безопасность ↑ · доверие ↓', outcome('Охрана уводит троих. Доказательств мало. В техническом отсеке становится напряжённо тихо.', { guards: 9, trust: -8 }, { arrests: true })],
+                ['Уступить требованиям рабочих', '−7 еды · энергия ↑', outcome('Рабочие возвращаются. Часть людей считает, что давление оказалось эффективнее закона.', { food: -7, power: 10, trust: -3 }, { appeasement: true })]
+            ] },
+        { who: 'Доктор Лина Фролова', role: 'врач', title: 'Цена спасения', desc: a => a.flags.medical === 'all' ? 'Врач сообщает, что изолятор справился с первой волной. Но лекарства на исходе, а за дверями ещё есть больные.' : 'Лина докладывает о новых случаях болезни. Медикаментов мало, доверие к медпункту подорвано.', choices: [
+                ['Отдать последние резервы врачам', '−4 лекарства · здоровье и дух ↑', outcome('Лина благодарит тебя. Медпункт открыт всю ночь; семьям разрешают навещать больных.', { meds: -4, trust: 4, morale: 4 }, { care: 'generous' })],
+                ['Ввести медицинские талоны', '−2 лекарства · дисциплина ↑', outcome('Помощь теперь выдаётся по талонам. Система экономит запасы, но порождает очереди.', { meds: -2, guards: 3, trust: -3 }, { care: 'rations' })],
+                ['Попросить жителей голосовать', 'Доверие ↑ · дух ↓ от споров', outcome('Люди сами определяют порядок оказания помощи. Ответственность разделена, но разногласий меньше не стало.', { trust: 6, morale: -2 }, { care: 'vote' })]
+            ] }
+    ],
+    [
+        { who: 'Марк Седов', role: 'машинист', title: 'Последний состав', desc: a => `Марк обнаружил поезд, способный дойти до центрального узла метро. ${a.flags.tunnel === 'open' ? 'Открытая шахта дала карту обхода разрушенных участков. ' : ''}Неизвестно, что ждёт вас дальше. Оставаться на станции тоже опасно.`, choices: [
+                ['Готовить эвакуацию', '−8 энергии · надежда ↑', outcome('На платформе начинают составлять списки. Впервые люди видят цель за пределами завтрашнего дня.', { power: -8, morale: 8, trust: 1 }, { ending: 'evacuate' })],
+                ['Остаться и укреплять станцию', '−7 еды · безопасность ↑', outcome('Жители разворачивают мастерскую и укрепляют шлюз. Вы делаете выбор в пользу собственного дома.', { food: -7, guards: 9, morale: 2 }, { ending: 'stay' })],
+                ['Поставить вопрос на голосование', 'Доверие ↑ · напряжение ↑', outcome('На стене вывешивают два варианта. Возле импровизированных урн выстраиваются очереди.', { trust: 8, morale: -3 }, { ending: 'vote' })]
+            ] },
+        { who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Какой будет наша станция?', desc: a => `Последний день первой недели. ${a.flags.labor === 'committee' ? 'Комитет рабочих требует права участвовать в управлении. ' : 'Среди жителей растёт спор о праве принимать решения. '}Люди просят определить, как станцией будут управлять дальше.`, choices: [
+                ['Создать избранный совет', 'Доверие ↑ · медленные решения', outcome('На стену прикрепляют список кандидатов. Даже твои противники получают право голоса.', { trust: 10, guards: -4 }, { government: 'council' })],
+                ['Сохранить чрезвычайные полномочия', 'Безопасность ↑ · недовольство ↑', outcome('Ты объявляешь, что до конца кризиса власть останется единой. Часть людей аплодирует, часть молчит.', { guards: 10, trust: -8 }, { government: 'emergency' })],
+                ['Передать власть собранию жителей', 'Дух и доверие ↑ · порядок ↓', outcome('На платформе начинается первый открытый сход. Никто не знает, сработает ли эта форма правления.', { morale: 6, trust: 6, guards: -8 }, { government: 'assembly' })]
+            ] }
+    ]
+];
+
+window.__lsEvents=events;
+})();
+(function(){
+const events=window.__lsEvents;
+const STORAGE_KEY = 'laststation_russian_v01'; // Compatible with the original prototype.
+const MAX_WORKERS = 18;
+const RESOURCE_META = {
+    food: ['▣', 'Еда'], water: ['◈', 'Вода'], power: ['ϟ', 'Энергия'], meds: ['✚', 'Лекарства'],
+    pop: ['♟', 'Жители'], trust: ['✦', 'Доверие'], morale: ['♥', 'Дух'], guards: ['◉', 'Безопасность'],
+};
+const WORK_DEFS = [
+    ['🔦', 'Поиск припасов', 'Приносят пищу и находки из тоннелей.'],
+    ['◈', 'Фильтрация', 'Обеспечивают станцию чистой водой.'],
+    ['ϟ', 'Электростанция', 'Поддерживают генераторы и освещение.'],
+    ['✚', 'Медпункт', 'Снижают риск болезней и потерь.'],
+];
+const metricKeys = Object.keys(RESOURCE_META);
+const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
+const freshState = () => ({
+    day: 1, step: 0, phase: 'event', pop: 70, food: 40, water: 45, power: 35,
+    meds: 8, trust: 55, morale: 52, guards: 44, workers: [5, 5, 5, 3], flags: {},
+    journal: [{ day: 1, text: 'После катастрофы оставшиеся в живых выбрали временный Совет станции.' }],
+    last: null, report: null,
+});
+function validSave(a) {
+    if (!a || typeof a !== 'object')
+        return false;
+    const s = a;
+    return Number.isInteger(s.day) && s.day >= 1 && s.day <= 8 &&
+        Number.isInteger(s.step) && s.step >= 0 && s.step < 2 &&
+        ['event', 'aftermath', 'dawn', 'end'].includes(s.phase) &&
+        Array.isArray(s.workers) && s.workers.length === 4 &&
+        s.workers.every(n => Number.isInteger(n) && n >= 0 && n <= MAX_WORKERS) &&
+        s.workers.reduce((a, b) => a + b, 0) <= MAX_WORKERS &&
+        Array.isArray(s.journal) && !!s.flags && typeof s.flags === 'object' &&
+        ['food', 'water', 'power', 'meds', 'pop', 'trust', 'morale', 'guards'].every(k => typeof s[k] === 'number' && Number.isFinite(s[k]));
+}
+function load() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        return validSave(saved) ? saved : freshState();
+    }
+    catch {
+        return freshState();
+    }
+}
+class GameModel {
+    state;
+    listeners = [];
+    constructor(initial) { this.state = initial ?? load(); }
+    subscribe(listener) { this.listeners.push(listener); listener(); }
+    notify() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+        }
+        catch { /* Private browsing may disable storage. */ }
+        for (const cb of this.listeners)
+            cb();
+    }
+    log(message, bad = false) {
+        this.state.journal.unshift({ day: this.state.day, text: message, bad });
+        this.state.journal = this.state.journal.slice(0, 20);
+    }
+    apply(delta) {
+        for (const [key, value] of Object.entries(delta)) {
+            if (typeof value !== 'number' || !Number.isFinite(value))
+                continue;
+            const hi = key === 'pop' ? 140 : key === 'meds' ? 35 : 100;
+            this.state[key] = clamp(this.state[key] + value, 0, hi);
+        }
+    }
+    statDeltas(before) {
+        return metricKeys.map(k => {
+            const d = this.state[k] - before[k];
+            return d ? `<span class="${d > 0 ? 'pos' : 'neg'}">${RESOURCE_META[k][1]} ${d > 0 ? '+' : ''}${d}</span>` : '';
+        }).filter(Boolean).join('');
+    }
+    adjustWorkers(index, delta) {
+        if (!Number.isInteger(index) || index < 0 || index >= 4 || ![-1, 1].includes(delta) || this.state.phase === 'end')
+            return;
+        const proposed = this.state.workers[index] + delta;
+        if (proposed < 0 || this.state.workers.reduce((a, b) => a + b, 0) + delta > MAX_WORKERS)
+            return;
+        this.state.workers[index] = proposed;
+        this.notify();
+    }
+    decide(index) {
+        const s = this.state;
+        if (s.phase !== 'event' || !Number.isInteger(index))
+            return;
+        const ev = events[s.day - 1]?.[s.step];
+        const choice = ev?.choices[index];
+        if (!choice)
+            return;
+        const a = choice[2];
+        const before = structuredClone(s);
+        this.apply(a.add);
+        Object.assign(s.flags, a.flags);
+        let follow = '';
+        if (s.day === 6 && s.step === 0 && s.flags.punishment && s.flags.arrests) {
+            this.apply({ trust: -5 });
+            follow = 'Аресты напомнили жителям о наказанном подростке. Недоверие растёт.';
+        }
+        if (s.day === 5 && s.step === 0 && s.flags.info === 'hidden') {
+            this.apply({ trust: -4 });
+            follow = 'Тайна пустого поезда стала предметом подозрений.';
+        }
+        if (s.day === 7 && s.step === 0 && s.flags.tunnel === 'open') {
+            this.apply({ morale: 3 });
+            follow = 'Разведанные обходы делают путь менее страшным.';
+        }
+        s.last = { text: a.text, deltas: this.statDeltas(before), follow: follow || a.follow };
+        s.phase = 'aftermath';
+        this.log(ev.title + ' — ' + choice[0] + '.');
+        this.notify();
+    }
+    next() {
+        const s = this.state;
+        if (s.phase === 'aftermath') {
+            if (s.step === 0) {
+                s.step = 1;
+                s.phase = 'event';
+                this.notify();
+            }
+            else
+                this.advanceDay();
+        }
+        else if (s.phase === 'dawn') {
+            s.phase = 'event';
+            this.notify();
+        }
+    }
+    advanceDay() {
+        const s = this.state;
+        if (s.day > 7)
+            return;
+        const before = structuredClone(s);
+        const [search, filtration, generation, clinic] = s.workers;
+        const foodIncome = Math.max(0, Math.round(search * 1.3 + (s.flags.tunnel === 'open' ? 2 : 0)));
+        const waterIncome = Math.max(0, Math.round(filtration * 1.5));
+        const powerIncome = Math.max(0, Math.round(generation * 1.55 + (s.flags.engineer ? 1 : 0)));
+        const eat = Math.ceil(s.pop / 11), drink = Math.ceil(s.pop / 10), burn = Math.ceil(s.pop / 19) + 2;
+        this.apply({ food: foodIncome - eat, water: waterIncome - drink, power: powerIncome - burn, morale: -1 });
+        const lines = [`Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`, `На содержание станции потрачено ${eat} ед. еды, ${drink} ед. воды и ${burn} ед. энергии.`];
+        let extra = 'Станция готовится к новому дню.';
+        if (s.food === 0) {
+            this.apply({ morale: -9, trust: -7, pop: -2 });
+            extra = 'Голод унёс две жизни. На кухне почти пусто.';
+            this.log('Голод: двое жителей погибли.', true);
+        }
+        if (s.water === 0) {
+            this.apply({ morale: -9, trust: -7, pop: -2 });
+            extra = 'Недостаток воды унёс две жизни.';
+            this.log('Недостаток воды: погибли двое жителей.', true);
+        }
+        if (s.power === 0) {
+            this.apply({ morale: -7, trust: -5 });
+            extra = 'Станция погрузилась во тьму. Фильтрация и медицинские приборы под угрозой.';
+            this.log('Аварийное отключение электричества.', true);
+        }
+        if (s.day >= 4 && s.day <= 6 && clinic < 2) {
+            this.apply({ pop: -2, morale: -4 });
+            extra = 'Недостаток медиков: болезнь унесла две жизни.';
+            this.log('Медпункт не справляется с нагрузкой.', true);
+        }
+        if (s.flags.labor === 'committee')
+            this.apply({ trust: 1 });
+        if (s.flags.engineer)
+            this.apply({ power: 1 });
+        if (s.flags.investigation && s.day === 6) {
+            this.apply({ guards: 3, trust: 2 });
+            lines.push('Расследование помогло вернуть часть дисциплины.');
+        }
+        s.day++;
+        s.step = 0;
+        s.phase = s.day > 7 ? 'end' : 'dawn';
+        s.report = { text: lines.join(' '), extra, deltas: this.statDeltas(before) };
+        this.log(s.phase === 'end' ? 'Семь дней после катастрофы завершились.' : 'Начался день ' + s.day + '.');
+        this.notify();
+    }
+    restart() { this.state = freshState(); this.notify(); }
+}
+
+window.__lsState={GameModel,MAX_WORKERS,RESOURCE_META,WORK_DEFS};
+})();
+(function(){
+const events=window.__lsEvents;const {MAX_WORKERS,RESOURCE_META,WORK_DEFS}=window.__lsState;
+const icons = {
+    food: '<path d="M4 20V9m0 0L2 6m2 3 3-3M8 20V8m0 0L6 5m2 3 3-3M12 20V6m0 0L10 3m2 3 3-3M16 20v-9m0 0-2-3m2 3 3-3"/>',
+    water: '<path d="M12 2C8 8 5 11.6 5 15a7 7 0 0 0 14 0c0-3.4-3-7-7-13z"/><path d="M8 16a4 4 0 0 0 4 4"/>',
+    power: '<path d="m13 2-9 12h7l-1 8 10-12h-7l0-8z"/>',
+    meds: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    pop: '<circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 4a6 6 0 0 1 4 6"/>',
+    trust: '<path d="m2 11 5-5 4 2 3-2 8 5-7 8-5-3-2 1-6-6z"/><path d="m9 11 4 3 3-2M7 6 4 4M19 8l2-3"/>',
+    morale: '<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6z"/>',
+    guards: '<path d="M12 2 3.5 6v5c0 5.5 3.6 9.2 8.5 11 4.9-1.8 8.5-5.5 8.5-11V6L12 2z"/><path d="m8 12 3 3 5-6"/>',
+    people: '<circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2"/><path d="M2 20v-2a6 6 0 0 1 12 0v2m1-7a5 5 0 0 1 7 5v2"/>',
+    tools: '<path d="m4 18 9-9m-1-5 3-2 6 6-2 3-2-2-3 3-6-6z"/><path d="m7 12-5 5 5 5 5-5"/>',
+    journal: '<path d="M5 3h13a2 2 0 0 1 2 2v16H6a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2z"/><path d="M3 18a3 3 0 0 1 3-3h14M8 7h8m-8 4h6"/>',
+    scale: '<path d="M12 3v18M4 7h16M8 7 4 15H2l-2-2 4-6m12 0 4 8h2l2-2-4-6M7 21h10"/>',
+    radio: '<path d="M3 21h18M12 21V7m-4 8 4-8 4 8M6 6a9 9 0 0 1 12 0M3 3a14 14 0 0 1 18 0"/><circle cx="12" cy="7" r="1"/>',
+    event: '<path d="M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h4"/><path d="m17 16 1.5 1.5L21 15"/>',
+    settings: '<path d="M9.7 2h4.6l.7 2.6 2 .9 2.4-1.1 3.2 3.2-1.1 2.4.9 2 .6 2.7-3.2 3.2-2.4-1.1-2 .9-.7 2.3H9.7L9 17.7l-2-.9-2.4 1.1-3.2-3.2L2.5 12l-.9-2 1.1-2.4 3.2-3.2 2.4 1.1 2-.9z" transform="translate(0 0) scale(.94) translate(1 1)"/><circle cx="12" cy="12" r="3"/>',
+    x: '<path d="M5 5 19 19M19 5 5 19"/>',
+    alert: '<path d="M12 2 2 21h20L12 2zM12 9v5m0 3v.5"/>',
+};
+const metricIcons = { food: 'food', water: 'water', power: 'power', meds: 'meds', pop: 'pop', trust: 'trust', morale: 'morale', guards: 'guards' };
+const workIcons = ['tools', 'water', 'power', 'meds'];
+const metricHelp = {
+    food: 'Запасы еды пополняют поисковые группы. Каждый день жители расходуют пайки. Голод приводит к потере людей и доверия.',
+    water: 'Фильтрационные смены добывают питьевую воду. Без неё община не продержится долго.',
+    power: 'Генераторы дают свет и питание оборудованию. Отключение ухудшает обстановку на станции.',
+    meds: 'Лекарства нужны в медицинских и гуманитарных кризисах. Медицинские смены уменьшают потери от болезней.',
+    pop: 'Количество людей, остающихся на станции. Их нужно кормить, обеспечивать водой и защищать.',
+    trust: 'Доверие жителей к руководству. На него влияют честность, справедливость и принятые решения.',
+    morale: 'Моральное состояние общины: уверенность в будущем и способность пережить тяжёлую неделю.',
+    guards: 'Безопасность и порядок в убежище. Высокая безопасность не всегда означает высокое доверие.',
+};
+const metricKeys = Object.keys(RESOURCE_META);
+const $ = (id) => { const x = document.getElementById(id); if (!x)
+    throw new Error('Missing UI element: ' + id); return x; };
+const e = (value) => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] ?? c));
+const clamp = (n, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
+const ico = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${icons[key] ?? icons.event}</svg>`;
+const btn = (label, action, cls = 'primary-action') => `<button class="${cls}" data-action="${action}">${e(label)}</button>`;
+const basePanel = (panel) => {
+    if (panel.startsWith('metric-')) {
+        const metric = panel.slice(7);
+        return { name: RESOURCE_META[metric]?.[1] || 'Показатель', kicker: 'ОБЩАЯ СВОДКА / РЕСУРС', icon: metricIcons[metric] || 'event' };
+    }
+    const nonMetricPanels = {
+        story: { name: 'Решения совета', kicker: 'ЗАСЕДАНИЕ · СОБЫТИЯ', icon: 'event' },
+        workers: { name: 'Рабочие смены', kicker: 'СЛУЖБЫ · РАСПРЕДЕЛЕНИЕ', icon: 'tools' },
+        residents: { name: 'Наша община', kicker: 'НАСЕЛЕНИЕ · ОБСТАНОВКА', icon: 'people' },
+        journal: { name: 'Хроника станции', kicker: 'АРХИВ · ПАМЯТЬ ОБЩИНЫ', icon: 'journal' },
+        governance: { name: 'Порядок и власть', kicker: 'ПОЛИТИКА · ПРИНЯТЫЕ РЕШЕНИЯ', icon: 'scale' },
+        radio: { name: 'За пределами станции', kicker: 'СВЯЗЬ · ДРУГИЕ УБЕЖИЩА', icon: 'radio' },
+        settings: { name: 'Параметры игры', kicker: 'СИСТЕМА · УПРАВЛЕНИЕ', icon: 'settings' },
+    };
+    return nonMetricPanels[panel];
+};
+function resources(s) {
+    $('resources').innerHTML = metricKeys.map(k => {
+        const max = k === 'pop' ? 140 : k === 'meds' ? 35 : 100;
+        const danger = (['food', 'water', 'power'].includes(k) && s[k] < 15) || (k === 'meds' && s[k] < 3) || (['trust', 'morale', 'guards'].includes(k) && s[k] < 25);
+        return `<button class="resource ${danger ? 'low' : ''}" data-panel="metric-${k}" aria-label="${e(RESOURCE_META[k][1])}: ${s[k]}. Подробнее" title="${e(RESOURCE_META[k][1])}"><span class="resource-icon">${ico(metricIcons[k])}</span><span class="resource-content"><span class="resource-name">${e(RESOURCE_META[k][1])}</span><strong class="resource-number">${s[k]}</strong></span><span class="resource-meter"><span class="resource-fill" style="display:block;width:${clamp(100 * s[k] / max)}%"></span></span></button>`;
+    }).join('');
+}
+function story(s) {
+    if (s.phase === 'end') {
+        const verdict = s.trust >= 65 && s.morale >= 45 ? 'Община сохранила единство' : s.guards >= 65 && s.trust < 40 ? 'Порядок ценой свободы' : s.food < 10 || s.water < 10 ? 'Хрупкое выживание' : 'Неделя противоречий';
+        const ending = s.flags.ending === 'evacuate' ? 'Вы готовите отправление за пределы станции.' : s.flags.ending === 'stay' ? 'Вы решили превратить станцию в постоянный дом.' : 'Судьба станции будет решена общим голосованием.';
+        return `<span class="eyebrow">ЭПИЛОГ · 7 ДНЕЙ</span><h3 class="story-title">${verdict}</h3><p class="story-text">Первая неделя после катастрофы закончилась. ${ending}\n\nНа станции осталось ${s.pop} жителей. Они помнят не только успехи, но и решения, которые давались тяжелее всего.</p><div class="endstats"><div><b>${s.pop}</b><small>человек</small></div><div><b>${s.trust}/100</b><small>доверие</small></div><div><b>${s.morale}/100</b><small>дух</small></div><div><b>${s.guards}/100</b><small>безопасность</small></div></div><div class="summary">${s.flags.government === 'council' ? 'Создан избранный совет.' : s.flags.government === 'assembly' ? 'Власть перешла собранию.' : 'Чрезвычайная власть сохранена.'} ${s.flags.refugees === 'all' ? 'Беженцы стали частью общины.' : s.flags.refugees === 'none' ? 'Отказ первым беженцам остался болезненной памятью.' : 'Первый поезд навсегда разделил несколько семей.'}</div>${btn('↻ Начать новую кампанию', 'restart')}`;
+    }
+    if (s.phase === 'dawn') {
+        const r = s.report;
+        if (!r)
+            return '<p class="subtle">Сводка недоступна.</p>';
+        return `<span class="eyebrow">НОВОЕ УТРО · ДЕНЬ ${s.day} / 7</span><div class="character"><div class="portrait">${ico('people')}</div><div><span class="role">Диспетчерская служба</span><div class="who">Сводка ночной смены</div></div></div><h3 class="story-title">Ночь пережили</h3><p class="story-text">${e(r.text)}</p><span class="eyebrow">ИТОГИ РАБОТЫ</span><div class="deltas">${r.deltas || '<span>Без изменений</span>'}</div><div class="summary">${e(r.extra)}</div>${btn('Начать день ' + s.day + ' →', 'continue')}`;
+    }
+    const ev = events[s.day - 1]?.[s.step];
+    if (!ev)
+        return '<p class="subtle">Нет новых обращений.</p>';
+    const headline = `<span class="eyebrow">${s.step === 0 ? 'СЛУЧАЙ НА СТАНЦИИ' : 'РЕШЕНИЕ СОВЕТА'} · ДЕНЬ ${s.day} / 7</span><div class="character"><div class="portrait">${ico('people')}</div><div><span class="role">${e(ev.role)}</span><div class="who">${e(ev.who)}</div></div></div>`;
+    if (s.phase === 'aftermath')
+        return headline + `<h3 class="story-title">Решение принято</h3><div class="result-box">${e(s.last?.text || '')}</div><span class="eyebrow">ПОСЛЕДСТВИЯ</span><div class="deltas">${s.last?.deltas || '<span>Показатели не изменились</span>'}</div><div class="summary">${e(s.last?.follow || 'Событие осталось в памяти жителей. Его последствия могут проявиться позднее.')}</div>${btn(s.step === 1 ? 'Завершить день →' : 'Следующее событие →', 'continue')}`;
+    const desc = typeof ev.desc === 'function' ? ev.desc(s) : ev.desc;
+    return headline + `<h3 class="story-title">${e(ev.title)}</h3><p class="story-text">${e(desc)}</p><span class="eyebrow">ВАШЕ РЕШЕНИЕ</span><div class="choices">${ev.choices.map((c, i) => `<button class="choice" data-choice="${i}"><span class="choice-index">0${i + 1}</span><span class="choice-body"><strong>${e(c[0])}</strong><small>${e(c[1])}</small></span></button>`).join('')}</div>`;
+}
+function workers(s) {
+    const used = s.workers.reduce((a, b) => a + b, 0);
+    return `<div class="summary">Распределение смен определяет ежедневную добычу еды, воды и электричества. Медики помогают в борьбе с болезнями. Изменения вступают в силу при завершении дня.</div><div class="worker-grid">${WORK_DEFS.map((w, i) => `<div class="worker"><div class="worker-left"><span class="worker-symbol">${ico(workIcons[i])}</span><div><strong>${e(w[1])}</strong><small>${e(w[2])}</small></div></div><div class="worker-control"><button class="tiny" data-work="${i}" data-amt="-1" aria-label="Убрать работника: ${e(w[1])}" ${s.workers[i] === 0 || s.phase === 'end' ? 'disabled' : ''}>−</button><b>${s.workers[i]}</b><button class="tiny" data-work="${i}" data-amt="1" aria-label="Добавить работника: ${e(w[1])}" ${used >= MAX_WORKERS || s.phase === 'end' ? 'disabled' : ''}>+</button></div></div>`).join('')}</div><div class="worker-footer"><span>Свободно: <strong>${MAX_WORKERS - used}</strong></span><span>На сменах: <strong>${used} / ${MAX_WORKERS}</strong></span></div>`;
+}
+function journal(s) {
+    return `<div class="summary">Действия руководства остаются в истории станции. Жители могут вернуться к прошлым решениям даже через несколько дней.</div><div class="journal-list">${s.journal.map(a => `<div class="entry ${a.bad ? 'bad' : ''}"><b>ДЕНЬ ${a.day}</b>${e(a.text)}</div>`).join('')}</div>`;
+}
+function residents(s) {
+    return `<span class="eyebrow">ЛЮДИ · ОБЩЕЕ СОСТОЯНИЕ</span><div class="overview-grid"><div class="overview-card"><small>ЖИТЕЛИ В УБЕЖИЩЕ</small><strong>${s.pop}</strong><p>Люди, которых нужно обеспечить всем необходимым.</p></div><div class="overview-card"><small>ДОВЕРИЕ К СОВЕТУ</small><strong>${s.trust}/100</strong><p>Оценка действий руководства.</p></div><div class="overview-card"><small>МОРАЛЬНЫЙ ДУХ</small><strong>${s.morale}/100</strong><p>Вера общины в возможность выжить.</p></div><div class="overview-card"><small>ОБЩЕСТВЕННЫЙ ПОРЯДОК</small><strong>${s.guards}/100</strong><p>Способность предотвращать угрозы и конфликты.</p></div></div><div class="summary"><strong>На подходе: личные истории.</strong> Позже у жителей появятся отношения, память и самостоятельные действия. Сейчас изменения общества происходят через сюжетные события и показатели.</div>`;
+}
+function governance(s) {
+    const government = s.flags.government === 'council' ? 'Избранный совет' : s.flags.government === 'assembly' ? 'Общее собрание' : s.flags.government === 'emergency' ? 'Чрезвычайные полномочия' : 'Временное руководство';
+    const policy = s.flags.labor === 'committee' ? 'Рабочий комитет создан' : s.flags.labor ? 'Решение о труде принято' : 'Вопрос труда открыт';
+    return `<span class="eyebrow">ПОЛИТИЧЕСКАЯ ОБСТАНОВКА</span><div class="overview-grid"><div class="overview-card"><small>ФОРМА ВЛАСТИ</small><strong style="font-size:20px">${e(government)}</strong><p>Меняется по ходу сюжетных решений.</p></div><div class="overview-card"><small>ТРУДОВЫЕ ОТНОШЕНИЯ</small><strong style="font-size:20px">${e(policy)}</strong><p>Позиция работников может влиять на доверие.</p></div></div><div class="summary"><strong>В этой версии</strong> новые законы вводятся через решения в сюжетных событиях, а не отдельными свободными указами. Историю принятых решений можно увидеть в хронике.</div>${btn('Перейти к решениям совета', 'open-story', 'secondary-action')}`;
+}
+function radio() {
+    return `<div class="notice-lock">${ico('radio')}<strong>СИГНАЛ НЕ ОБНАРУЖЕН</strong><p>Дальняя связь пока молчит. На позднем этапе игры здесь появятся другие уцелевшие станции, переговоры и обмен ресурсами.</p></div><div class="summary">Пока вся игра разворачивается на станции «Северная». Доступ к соседним станциям — запланированная механика, сейчас она не действует.</div>`;
+}
+function settings() {
+    return `<div class="setting-row"><div><strong>Полноэкранный режим</strong><small>Освободить больше места для сцены.</small></div>${btn('Развернуть', 'fullscreen', 'secondary-action')}</div><div class="setting-row"><div><strong>Новая кампания</strong><small>Начать семь дней заново. Текущее сохранение будет заменено.</small></div>${btn('Новая игра', 'restart', 'secondary-action')}</div><p class="subtle">Игра сохраняется автоматически на этом устройстве. Для работы пиксельной сцены требуется загрузка Phaser; события доступны и при ошибке загрузки сцены.</p>`;
+}
+function metric(s, k) {
+    const max = k === 'pop' ? 140 : k === 'meds' ? 35 : 100;
+    const detail = k === 'food' ? `Смена поисковиков: ${s.workers[0]} человек. Приблизительный доход: ${Math.round(s.workers[0] * 1.3)} ед. за день. Потребление: ${Math.ceil(s.pop / 11)} ед.` :
+        k === 'water' ? `На фильтрации: ${s.workers[1]} человек. Приблизительный доход: ${Math.round(s.workers[1] * 1.5)} ед. за день. Потребление: ${Math.ceil(s.pop / 10)} ед.` :
+            k === 'power' ? `В электростанции: ${s.workers[2]} человек. Доход от генераторов: ${Math.round(s.workers[2] * 1.55)} ед. за день. Потребление: ${Math.ceil(s.pop / 19) + 2} ед.` :
+                k === 'meds' ? `Медики на смене: ${s.workers[3]} человек. Лекарства используются при сюжетных событиях.` :
+                    'На показатель влияют сюжетные решения и ежедневные события.';
+    return `<div class="stat-detail"><div class="stat-detail-icon">${ico(metricIcons[k])}</div><div><small>ТЕКУЩЕЕ ЗНАЧЕНИЕ</small><strong class="stat-detail-value">${s[k]}<small style="display:inline;font-size:14px;color:#a7b4b1"> / ${max}</small></strong></div></div><div class="stat-bar"><div style="width:${clamp(100 * s[k] / max)}%"></div></div><p class="story-text">${e(metricHelp[k])}</p><div class="summary">${e(detail)}</div>${['food', 'water', 'power', 'meds'].includes(k) ? btn('Открыть рабочие смены', 'open-workers', 'secondary-action') : btn('Община и показатели', 'open-residents', 'secondary-action')}`;
+}
+function panelHtml(panel, s) {
+    if (panel.startsWith('metric-'))
+        return metric(s, panel.slice(7));
+    switch (panel) {
+        case 'story': return story(s);
+        case 'workers': return workers(s);
+        case 'residents': return residents(s);
+        case 'journal': return journal(s);
+        case 'governance': return governance(s);
+        case 'radio': return radio();
+        case 'settings': return settings();
+        default: return '';
+    }
+}
+function teaser(s) {
+    const ev = events[s.day - 1]?.[s.step];
+    let kicker = 'НОВОЕ ОБРАЩЕНИЕ', title = ev?.title || 'Совет станции', sub = 'Совет ожидает вашего решения', symbol = '!';
+    if (s.phase === 'aftermath') {
+        kicker = 'ПРИНЯТО РЕШЕНИЕ';
+        title = 'Последствия выбора';
+        sub = s.step === 1 ? 'Завершить текущий день' : 'Перейти к следующему событию';
+        symbol = '✓';
+    }
+    else if (s.phase === 'dawn') {
+        kicker = 'НОВОЕ УТРО';
+        title = `Сводка дня ${s.day}`;
+        sub = 'Рабочие смены завершены';
+        symbol = '↗';
+    }
+    else if (s.phase === 'end') {
+        kicker = 'КАМПАНИЯ ЗАВЕРШЕНА';
+        title = 'Эпилог станции';
+        sub = 'Первые семь дней позади';
+        symbol = '★';
+    }
+    $('teaserKicker').textContent = kicker;
+    $('teaserTitle').textContent = title;
+    $('teaserSub').textContent = sub;
+    $('teaserBadge').textContent = symbol;
+}
+function initUI(model) {
+    let active = null;
+    let focusOrigin = null;
+    const layer = $('modalLayer'), body = $('modalBody'), card = layer.querySelector('.modal-card');
+    for (const placeholder of document.querySelectorAll('[data-icon]'))
+        placeholder.innerHTML = ico(placeholder.dataset.icon || 'event');
+    const redraw = () => {
+        const s = model.state;
+        resources(s);
+        teaser(s);
+        $('dayNumber').innerHTML = String(Math.min(7, s.day)).padStart(2, '0') + '<span>/07</span>';
+        $('saveText').textContent = 'ДАННЫЕ СОХРАНЕНЫ';
+        $('sceneCaption').textContent = s.flags.government === 'emergency' ? 'На станции действует чрезвычайный порядок' : s.flags.refugees === 'all' ? 'Беженцы осваиваются на платформе' : 'Связь с поверхностью отсутствует';
+        document.querySelectorAll('[data-panel]').forEach(button => {
+            button.classList.toggle('selected', button.dataset.panel === active);
+            if (button.matches('.tool-button'))
+                button.setAttribute('aria-pressed', String(button.dataset.panel === active));
+        });
+        if (active) {
+            const y = body.scrollTop;
+            body.innerHTML = panelHtml(active, s);
+            body.scrollTop = y;
+        }
+    };
+    function open(panel) {
+        if (!active)
+            focusOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        active = panel;
+        layer.hidden = false;
+        const def = basePanel(panel);
+        $('modalTitle').textContent = def.name;
+        $('modalEyebrow').textContent = def.kicker;
+        $('modalIcon').innerHTML = ico(def.icon);
+        body.scrollTop = 0;
+        redraw();
+        card.focus({ preventScroll: true });
+    }
+    function close() { if (!active)
+        return; active = null; layer.hidden = true; redraw(); focusOrigin?.focus({ preventScroll: true }); focusOrigin = null; }
+    function restart() { if (!window.confirm('Начать новую кампанию? Текущее прохождение будет удалено.'))
+        return; model.restart(); close(); }
+    async function fullscreen() {
+        try {
+            if (!document.fullscreenElement)
+                await document.documentElement.requestFullscreen();
+            else
+                await document.exitFullscreen();
+        }
+        catch {
+            window.alert('Полноэкранный режим недоступен в этом браузере.');
+        }
+    }
+    document.addEventListener('click', ev => {
+        const t = ev.target;
+        if (!(t instanceof Element))
+            return;
+        if (t.closest('[data-close="modal"]') || t.closest('#closeModal')) {
+            close();
+            return;
+        }
+        const ch = t.closest('[data-choice]');
+        if (ch) {
+            model.decide(Number(ch.dataset.choice));
+            return;
+        }
+        const wb = t.closest('[data-work]');
+        if (wb) {
+            model.adjustWorkers(Number(wb.dataset.work), Number(wb.dataset.amt));
+            return;
+        }
+        const action = t.closest('[data-action]')?.dataset.action;
+        if (action) {
+            if (action === 'continue')
+                model.next();
+            else if (action === 'restart')
+                restart();
+            else if (action === 'fullscreen')
+                void fullscreen();
+            else if (action === 'open-workers')
+                open('workers');
+            else if (action === 'open-residents')
+                open('residents');
+            else if (action === 'open-story')
+                open('story');
+            return;
+        }
+        const p = t.closest('[data-panel]')?.dataset.panel;
+        if (p)
+            open(p);
+    });
+    document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') {
+            close();
+            return;
+        }
+        if (ev.ctrlKey || ev.metaKey || ev.altKey || active)
+            return;
+        if (ev.key.toLowerCase() === 'e')
+            open('story');
+        if (ev.key.toLowerCase() === 'm')
+            open('workers');
+        if (ev.key.toLowerCase() === 'j')
+            open('journal');
+    });
+    model.subscribe(redraw);
+}
+
+window.__lsUI=initUI;
+})();
+
+const lsModel=new window.__lsState.GameModel();
+window.__lsUI(lsModel);
+function mountScene(){
+  if(!window.Phaser || window.__lsSceneStarted)return;
+  window.__lsSceneStarted=true;
+  (function(){
+
+const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
+const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const colorCache = new Map();
+function parseColor(color) {
+    const cached = colorCache.get(color);
+    if (cached)
+        return cached;
+    const hex = color.replace('#', '');
+    const out = [Number.parseInt(hex.slice(0, 6), 16), hex.length === 8 ? Number.parseInt(hex.slice(6), 16) / 255 : 1];
+    colorCache.set(color, out);
+    return out;
+}
+class MetroScene extends Phaser.Scene {
+    model;
+    background;
+    backgroundPeople;
+    lamps;
+    train;
+    foreground;
+    dust;
+    hud;
+    hudText;
+    paint;
+    timeSeconds = 0;
+    status = '';
+    particles = Array.from({ length: 40 }, (_, i) => ({ x: (i * 113) % 640, y: (i * 71) % 360, r: (i % 3) + 1, s: (i % 4 + 1) * .1 }));
+    constructor(model) {
+        super({ key: 'MetroStation' });
+        this.model = model;
+    }
+    create() {
+        this.background = this.add.graphics().setDepth(0);
+        this.lamps = this.add.graphics().setDepth(.7);
+        this.backgroundPeople = this.add.graphics().setDepth(1.5);
+        this.train = this.add.graphics().setDepth(2);
+        this.foreground = this.add.graphics().setDepth(3);
+        this.dust = this.add.graphics().setDepth(4);
+        this.hud = this.add.graphics().setDepth(5);
+        this.hudText = this.add.text(25, 17, '', { fontFamily: 'monospace', fontSize: '11px', fontStyle: 'bold', color: '#dfcba8' }).setDepth(6);
+        this.paint = this.background;
+        this.station();
+    }
+    R(x, y, w, h, color) {
+        const [rgb, alpha] = parseColor(color);
+        this.paint.fillStyle(rgb, alpha).fillRect(Math.round(x), Math.round(y), Math.max(0, Math.ceil(w)), Math.max(0, Math.ceil(h)));
+    }
+    T(content, x, y, color = '#c6bc9f', size = 10) {
+        // Called during static station construction; these texts stay below the arriving train.
+        this.add.text(x, y - size, content, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color }).setDepth(1);
+    }
+    pixelPerson(x, foot, seed, mode = 0, scale = 1) {
+        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + ry * scale, w * scale, h * scale, color);
+        const step = Math.sin(this.timeSeconds * 4 + seed) * 2;
+        const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
+        const coat = coats[seed % coats.length], skin = ['#daa98e', '#c89278', '#edbca0', '#8b655a'][seed % 4], hair = ['#2c2934', '#4b3933', '#6b5648', '#94917b'][seed % 4];
+        R(-4, -29, 8, 8, hair);
+        R(-4, -24, 8, 8, skin);
+        R(-6, -17, 12, 12, coat);
+        R(-6, -15, 3, 11, coat);
+        R(4, -15, 3, 11, coat);
+        R(-5, -5, 4, 6 + (mode ? step : 0), '#303c48');
+        R(1, -5, 4, 6 - (mode ? step : 0), '#303c48');
+        R(-2, -20, 2, 2, '#392f2a');
+        if (seed % 7 === 0)
+            R(5, -10, 4, 8, '#80684c');
+    }
+    update(_time, delta) {
+        this.timeSeconds += Math.min(delta / 1000, .05);
+        const time = this.timeSeconds;
+        const phase = time % 34;
+        let trainX = -615, opened = 0, status = 'ПОЕЗД В ТОННЕЛЕ';
+        if (phase < 7) {
+            trainX = -615 + ease(phase / 7) * 634;
+            status = 'ПРИБЫТИЕ СОСТАВА';
+        }
+        else if (phase < 26) {
+            trainX = 19;
+            status = phase < 10 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 22 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ';
+            opened = ease((phase - 7) / 2) * Math.min(1, (26 - phase) / 3);
+        }
+        else {
+            trainX = 19 + ease((phase - 26) / 8) * 690;
+            status = 'ОТПРАВЛЕНИЕ СОСТАВА';
+        }
+        if (status !== this.status) {
+            this.status = status;
+            const el = document.getElementById('trainStatus');
+            if (el)
+                el.textContent = status;
+        }
+        this.paint = this.lamps;
+        this.paint.clear();
+        for (let x = 55; x < 640; x += 170)
+            this.R(x - 17, 50, 34, 2, Math.sin(time * 1.6 + x) < -.9 ? '#5c6561' : '#e6d5a3');
+        this.paint = this.backgroundPeople;
+        this.paint.clear();
+        for (let i = 0; i < 8; i++) {
+            const xx = 76 + i * 73 + Math.sin(time * .2 + i) * 4;
+            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? 1 : 0, .76);
+        }
+        this.paint = this.train;
+        this.paint.clear();
+        this.trainRender(trainX, opened, phase >= 7 && phase <= 26);
+        this.paint = this.foreground;
+        this.paint.clear();
+        for (let i = 0; i < 12; i++) {
+            const xx = ((i * 57 + 26 + (time * (i % 2 ? 1.9 : -1.8))) % 680 + 680) % 680 - 20;
+            const sy = 264 + (i % 3) * 3;
+            this.pixelPerson(xx, sy, i + 2, 1, 1);
+        }
+        if (opened > .5) {
+            for (let i = 0; i < 5; i++) {
+                const d = [123, 317, 511][i % 3], p = ease((phase - 10 - i * .48) / 3.2);
+                if (phase > 9 && phase < 18)
+                    this.pixelPerson(d + (i % 2 ? -1 : 1) * p * (22 + i * 13), 260 + (i % 2) * 3, 20 + i, 1, 1 - p * .1);
+            }
+            for (let i = 0; i < 5; i++) {
+                const d = [123, 317, 511][i % 3], p = ease((phase - 16 - i * .35) / 4.1);
+                if (phase > 15 && phase < 24) {
+                    const start = d + (i % 2 ? -1 : 1) * (28 + i * 13);
+                    this.pixelPerson(start + (d - start) * p, 263 + (i % 3) * 2, 33 + i, 1, 1 - p * .15);
+                }
+            }
+        }
+        this.paint = this.hud;
+        this.paint.clear();
+        this.R(12, 12, 173, 24, '#0a1a25');
+        this.R(14, 14, 169, 20, '#243a41');
+        const s = this.model.state;
+        this.hudText.setText(`ДЕНЬ ${String(Math.min(7, s.day)).padStart(2, '0')}   ЖИТЕЛИ ${s.pop}`);
+        this.paint = this.dust;
+        this.paint.clear();
+        for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i], py = (p.y + time * p.s * 12) % 360;
+            this.R(p.x, py, p.r, p.r, i % 2 ? '#afa17f66' : '#afa17f44');
+        }
+    }
+    station() {
+        this.R(0, 0, 640, 360, '#111c26');
+        this.R(0, 0, 640, 42, '#0b1521');
+        for (let i = 0; i < 640; i += 32) {
+            this.R(i, 38, 30, 3, '#293e4a');
+            this.R(i + 4, 43, 22, 1, '#6a7169');
+        }
+        ;
+        this.R(0, 44, 640, 213, '#2b3941');
+        for (let y = 54; y < 250; y += 20)
+            for (let x = (y / 20 | 0) % 2 ? 0 : -20; x < 640; x += 43) {
+                this.R(x, y, 41, 18, ((x + y) % 7 === 0) ? '#314751' : '#31414a');
+                this.R(x + 1, y + 1, 39, 16, ((x + y) % 7 === 0) ? '#344651' : '#354650');
+            }
+        for (let i = 0; i < 5; i++) {
+            let x = 4 + i * 142;
+            this.R(x, 49, 14, 204, '#1b2a33');
+            this.R(x + 3, 52, 7, 202, '#4c5c5b');
+            this.R(x - 3, 245, 19, 10, '#17212a');
+            this.R(x - 4, 60, 20, 5, '#344854');
+        }
+        // tunnel advertisements
+        this.R(144, 96, 77, 68, '#1b2c33');
+        this.R(150, 102, 65, 56, '#82695f');
+        this.R(154, 107, 57, 48, '#dbc7a0');
+        this.R(154, 142, 57, 13, '#5d757a');
+        this.T('ВМЕСТЕ', 160, 123, '#5a6263', 10);
+        this.T('ВЫЖИВЕМ', 158, 136, '#8b5c50', 7);
+        this.R(410, 76, 145, 57, '#101b26');
+        this.R(414, 81, 137, 48, '#28444a');
+        this.R(417, 84, 131, 42, '#15333b');
+        this.T('СЕВЕРНАЯ', 433, 106, '#e7c994', 17);
+        this.T('ПЛАТФОРМА  1', 432, 118, '#9fb6b4', 7);
+        // overhead cables, broken lights
+        this.R(0, 36, 640, 3, '#10151e');
+        this.R(0, 55, 640, 1, '#8d8060');
+        for (let x = 55; x < 640; x += 170) {
+            this.R(x - 3, 39, 6, 7, '#282e31');
+            this.R(x - 22, 46, 44, 4, '#b9ba9b');
+            this.R(x - 17, 50, 34, 2, (Math.sin(this.timeSeconds * 1.6 + x) < -.9) ? '#5c6561' : '#e6d5a3');
+            this.R(x - 26, 54, 54, 4, '#c4ad6c22');
+        }
+        this.R(0, 247, 640, 26, '#4a4b49');
+        this.R(0, 247, 640, 4, '#c5a573');
+        for (let x = 0; x < 640; x += 31)
+            this.R(x, 263, 29, 2, '#303c3d');
+        this.R(0, 273, 640, 8, '#242f39');
+        for (let x = 0; x < 640; x += 24) {
+            this.R(x, 280, 22, 3, '#b4a287');
+        }
+        this.R(0, 285, 640, 75, '#141b27');
+        for (let x = 0; x < 640; x += 45) {
+            this.R(x, 287, 31, 68, '#1c2931');
+            this.R(x + 2, 296, 27, 4, '#37434a');
+            this.R(x + 2, 337, 27, 3, '#3c4749');
+        }
+        this.R(0, 306, 640, 3, '#64706c');
+        this.R(0, 337, 640, 4, '#57645e');
+        for (let x = 0; x < 640; x += 50) {
+            this.R(x, 301, 11, 9, '#2f3535');
+            this.R(x + 4, 332, 9, 7, '#262d31');
+        }
+        // boarding sign platform edge
+        for (let x = 0; x < 640; x += 40)
+            this.R(x, 266, 22, 5, '#c2aa76');
+        // camp foreground after train
+        this.R(12, 223, 70, 8, '#4e665f');
+        this.R(8, 216, 80, 7, '#27333d');
+        this.R(25, 195, 36, 20, '#655d4c');
+        this.R(29, 199, 28, 14, '#9c785f');
+        this.R(22, 210, 44, 6, '#4a554e');
+        this.R(82, 229, 23, 23, '#596158');
+        this.R(88, 234, 11, 10, '#344541');
+        this.R(554, 216, 47, 32, '#505a4c');
+        this.R(559, 222, 37, 17, '#6a7a64');
+        this.R(553, 246, 48, 6, '#292f33');
+    }
+    trainRender(trainX, opened, lights) {
+        let x = Math.round(trainX), y = 139;
+        const width = 590;
+        this.R(x - 5, y + 8, width + 7, 113, '#171e28');
+        this.R(x, y + 5, width, 101, '#9aa39f');
+        this.R(x + 5, y + 10, width - 10, 87, '#bdc0b3');
+        this.R(x + 2, y + 77, width - 4, 12, '#995d55');
+        this.R(x + 2, y + 88, width - 4, 5, '#e0b174');
+        this.R(x, y + 98, width, 10, '#303d42');
+        this.R(x, y + 108, width, 5, '#1a222b');
+        this.R(x + 16, y, 560, 10, '#697a79');
+        this.R(x + 25, y - 4, 520, 5, '#2e4043');
+        for (let i = 0; i < 3; i++) {
+            let a = x + i * 195;
+            this.R(a + 23, y + 20, 142, 47, '#445862');
+            this.R(a + 26, y + 23, 136, 41, '#182f3a');
+            for (let k = 0; k < 3; k++) {
+                this.R(a + 31 + k * 42, y + 24, 2, 39, '#637b80');
+                this.R(a + 32 + k * 42, y + 25, 34, 37, (i + k) % 3 === 0 ? '#52615c' : '#24414e');
+                if (lights) {
+                    this.R(a + 32 + k * 42, y + 25, 34, 3, '#9d9672');
+                }
+            }
+            this.R(a + 172, y + 12, 2, 83, '#687b78');
+        }
+        // passengers visible through windows
+        if (opened) {
+            for (let i = 0; i < 5; i++)
+                this.pixelPerson(x + 35 + i * 107, y + 69, 12 + i, 0, .65);
+        }
+        const doors = [104, 298, 492];
+        doors.forEach((d, j) => {
+            let dx = x + d;
+            this.R(dx - 24, y + 14, 49, 83, '#6f817e');
+            this.R(dx - 22, y + 16, 45, 78, '#252e31');
+            this.R(dx - 19, y + 18, 39, 71, '#a8a99d');
+            const gap = Math.round(opened * 18);
+            this.R(dx - 18 - gap, y + 18, 19, 72, '#aeb3a9');
+            this.R(dx + 1 + gap, y + 18, 19, 72, '#b0b5a9');
+            this.R(dx - 13 - gap, y + 22, 12, 43, '#284755');
+            this.R(dx + 4 + gap, y + 22, 12, 43, '#284755');
+            this.R(dx - 12 - gap, y + 24, 10, 3, '#9fb0a9');
+            this.R(dx + 5 + gap, y + 24, 10, 3, '#9fb0a9');
+            this.R(dx - 22, y + 92, 46, 3, '#ddd5b3');
+            if (opened > 0.65) {
+                this.R(dx - 17, y + 20, 34, 67, '#223039');
+                this.R(dx - 14, y + 25, 29, 4, '#d7c48d');
+            }
+            this.R(dx - 23, y + 6, 45, 5, '#d2d1bc');
+        });
+        this.R(x + 4, y + 25, 10, 40, '#2c4751');
+        this.R(x + width - 17, y + 25, 10, 40, '#2c4751');
+        this.R(x + width - 9, y + 45, 6, 16, '#efd99b');
+        this.R(x + 4, y + 45, 5, 17, '#ca6e58');
+        for (let i = 0; i < 6; i++) {
+            let xx = x + 29 + i * 95;
+            this.R(xx, y + 110, 28, 6, '#121923');
+            this.R(xx + 5, y + 114, 8, 7, '#1a2228');
+            this.R(xx + 20, y + 114, 8, 7, '#1a2228');
+        }
+    }
+}
+
+window.__lsMetroScene=MetroScene;
+})();
+
+  const root=document.getElementById('scene');
+  try{
+    new Phaser.Game({
+      type:Phaser.AUTO,parent:'scene',width:640,height:360,
+      backgroundColor:'#111c26',pixelArt:true,roundPixels:true,
+      scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:640,height:360},
+      scene:[new window.__lsMetroScene(lsModel)]
+    });
+  }catch(e){console.error('Phaser scene failed',e);root.innerHTML='<div class="engine-error">Не удалось запустить анимацию станции.</div>';}
+}
+const phaserLoader=document.getElementById('phaserLoader');
+if(window.Phaser)mountScene();
+phaserLoader?.addEventListener('load',mountScene);
+phaserLoader?.addEventListener('error',()=>{document.getElementById('scene').innerHTML='<div class="engine-error">Сцена недоступна: библиотека Phaser не загрузилась. Управление станцией работает.</div>';});
+
+</script>
+</body></html>
