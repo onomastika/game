@@ -1,4 +1,4 @@
-import { doorwayPassengers, trainMotion } from './motion.js';
+import { doorwayPassengers, doorwayVisibility, trainMotion } from './motion.js';
 const coats = ['#c68e71', '#829aa6', '#a3a17d', '#8c7b99', '#9b6f66', '#85a59d', '#ddad78', '#637681'];
 const skins = ['#daa98e', '#c89278', '#edbca0', '#8b655a'];
 const hairs = ['#2c2934', '#4b3933', '#6b5648', '#94917b'];
@@ -51,22 +51,22 @@ export class MetroScene extends Phaser.Scene {
         this.R(14, 14, 169, 1, '#61706a');
         this.reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
     }
-    R(x, y, w, h, color) {
+    R(x, y, w, h, color, opacity = 1) {
         const [rgb, alpha] = parseColor(color);
-        this.paint.fillStyle(rgb, alpha).fillRect(Math.round(x), Math.round(y), Math.max(0, Math.ceil(w)), Math.max(0, Math.ceil(h)));
+        this.paint.fillStyle(rgb, alpha * opacity).fillRect(Math.round(x), Math.round(y), Math.max(0, Math.ceil(w)), Math.max(0, Math.ceil(h)));
     }
     T(content, x, y, color = '#c6bc9f', size = 10) {
         // Called during static station construction; these texts stay below the arriving train.
         this.add.text(x, y - size, content, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color }).setDepth(1);
     }
-    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true) {
+    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true, opacity = 1) {
         const walking = mode !== 0;
         const stride = walking ? Math.sin(this.timeSeconds * 6 + seed) : 0;
         const lift = walking ? Math.abs(stride) * 1.45 : 0;
-        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color);
+        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color, opacity);
         const coat = coats[seed % coats.length], skin = skins[seed % skins.length], hair = hairs[seed % hairs.length];
         if (shadow)
-            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688');
+            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688', opacity);
         R(-4, -29, 8, 8, hair);
         R(-4, -24, 8, 8, skin);
         R(-6, -17, 12, 12, coat);
@@ -102,7 +102,6 @@ export class MetroScene extends Phaser.Scene {
         const time = reduced ? 0 : this.timeSeconds;
         const motion = trainMotion(time, reduced);
         const { phase, x, open, stopped, status } = motion;
-        const moving = reduced ? 0 : 1;
         this.wasReducedMotion = reduced;
         this.rendered = true;
         if (status !== this.status) {
@@ -114,17 +113,17 @@ export class MetroScene extends Phaser.Scene {
         this.paint = this.lamps;
         this.paint.clear();
         for (let lamp = 55; lamp < 640; lamp += 170) {
-            // Soft, low contrast power fluctuations rather than abrupt strobing.
-            const dim = !reduced && Math.sin(time * .8 + lamp) < -.84;
-            this.R(lamp - 17, 50, 34, 2, dim ? '#a3a58b' : '#f0d9a3');
-            if (!dim)
-                this.R(lamp - 25, 52, 50, 3, '#e8ca8a22');
+            // Continuous low-contrast light response instead of binary flicker.
+            const glow = reduced ? 1 : .78 + .22 * Math.sin(time * .8 + lamp);
+            this.R(lamp - 17, 50, 34, 2, '#a3a58b');
+            this.R(lamp - 17, 50, 34, 2, '#f0d9a3', glow);
+            this.R(lamp - 25, 52, 50, 3, '#e8ca8a33', glow);
         }
         this.paint = this.backgroundPeople;
         this.paint.clear();
         for (let i = 0; i < 8; i++) {
             const xx = 76 + i * 73 + Math.sin(time * .2 + i) * 4;
-            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? moving : 0, .76, i % 2 ? 1 : -1);
+            this.pixelPerson(xx, 246, i + 15, 0, .76, i % 2 ? 1 : -1);
         }
         this.paint = this.train;
         this.paint.clear();
@@ -140,8 +139,11 @@ export class MetroScene extends Phaser.Scene {
             crowd.push(...doorwayPassengers(phase));
         // Feet are the depth key: nearer travelers occlude farther ones correctly.
         crowd.sort((a, b) => a.foot - b.foot);
-        for (const p of crowd)
-            this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction);
+        for (const p of crowd) {
+            const visibility = doorwayVisibility(p.foot);
+            if (visibility > 0)
+                this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction, p.foot >= 247, visibility);
+        }
         this.paint = this.dust;
         this.paint.clear();
         for (let i = 0; i < this.particles.length; i++) {
@@ -262,7 +264,7 @@ export class MetroScene extends Phaser.Scene {
             this.R(a + 172, y + 12, 2, 83, '#687b78');
         }
         // passengers visible through windows
-        if (lights) {
+        {
             for (let i = 0; i < 5; i++)
                 this.pixelPerson(x + 43 + i * 105, y + 68, 12 + i, 0, .62, 1, false);
         }

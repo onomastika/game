@@ -1,3 +1,4 @@
+import { RESOURCE_META } from '../core/catalog.js';
 // Order is part of the simulation: keep effects sequential so the core applies
 // its resource caps after each policy, exactly as in the original campaign.
 const RULES = [
@@ -38,12 +39,24 @@ export function previewPolicyEffects(state) {
     return effects;
 }
 export function applyPolicies(s, apply, lines) {
+    const summaries = [];
     for (const rule of RULES) {
         const effect = effectFor(rule, s);
         if (!effect)
             continue;
+        // Measure this policy separately so caps never appear as earned resources.
+        const before = Object.keys(effect.delta).map(metric => ({
+            metric, value: s[metric], requested: effect.delta[metric] ?? 0,
+        }));
         apply(effect.delta);
-        if (effect.report)
-            lines.push(effect.report);
+        const changes = before.map(({ metric, value, requested }) => {
+            const actual = s[metric] - value;
+            const amount = actual > 0 ? `+${actual}` : String(actual);
+            const limit = requested > 0 && actual < requested ? ' (предел)' : '';
+            return `${RESOURCE_META[metric][1].toLowerCase()} ${amount}${limit}`;
+        });
+        summaries.push(`${effect.title}: ${changes.join(', ')}`);
     }
+    if (summaries.length)
+        lines.push(`${summaries.join('; ')}.`);
 }

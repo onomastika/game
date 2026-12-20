@@ -47,6 +47,89 @@
 .modal-card .story-title:focus{outline:none}
 .modal-card button,.resource,.rail-button,.tool-button,.story-teaser,.settings-button{touch-action:manipulation}
 @media (pointer:coarse){.modal-card .tiny,.modal-card .close-modal{min-width:44px;min-height:44px}}
+
+/* P2: readable compact HUD and a single scroll surface for landscape panels.
+   Insets are mapped to the logical game axes, including the rotated portrait shell. */
+:root{
+  --game-inset-top:env(safe-area-inset-top,0px);
+  --game-inset-right:env(safe-area-inset-right,0px);
+  --game-inset-bottom:env(safe-area-inset-bottom,0px);
+  --game-inset-left:env(safe-area-inset-left,0px);
+}
+@media (orientation:portrait){
+  :root{
+    --game-inset-top:env(safe-area-inset-right,0px);
+    --game-inset-right:env(safe-area-inset-bottom,0px);
+    --game-inset-bottom:env(safe-area-inset-left,0px);
+    --game-inset-left:env(safe-area-inset-top,0px);
+  }
+}
+.game-shell{padding-block:var(--game-inset-top) var(--game-inset-bottom)}
+.topbar,.commandbar{
+  padding-left:max(8px,var(--game-inset-left));
+  padding-right:max(8px,var(--game-inset-right));
+}
+.station-head{left:max(8px,var(--game-inset-left));right:max(8px,var(--game-inset-right))}
+.scene-rail,.stage-caption{left:max(8px,var(--game-inset-left))}
+.story-teaser{right:max(8px,var(--game-inset-right))}
+.resource-name-compact{display:none}
+.resource-number,.day-counter strong,.worker-control b{font-variant-numeric:tabular-nums}
+.modal-layer{
+  padding:max(4px,var(--game-inset-top)) max(8px,var(--game-inset-right))
+          max(4px,var(--game-inset-bottom)) max(8px,var(--game-inset-left));
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+}
+.modal-card{min-height:0;max-height:min(100%,var(--modal-max-height),760px)}
+.modal-body{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-anchor:none}
+.choice-body,.worker-left>div,.overview-card,.setting-row>div{min-width:0;overflow-wrap:anywhere}
+.choice strong,.worker-left strong{font-size:13px;line-height:1.4}
+.choice small,.worker-left small,.overview-card p,.setting-row small{font-size:12px;line-height:1.45}
+.modal-body .summary{font-size:12px;line-height:1.55}
+.primary-action,.secondary-action{min-height:44px}
+@media (max-width:1190px) and (orientation:landscape), (max-height:1190px) and (orientation:portrait){
+  .resource-name{display:none}
+  .resource-name-compact{display:block;font-size:10px;line-height:1.1;white-space:nowrap}
+}
+@media (max-width:850px) and (orientation:landscape), (max-height:850px) and (orientation:portrait){
+  :root{--header-h:56px;--bottom-h:60px}
+  .topbar{gap:4px}
+  .identity{min-width:0}
+  .resource{height:48px;gap:0;padding:4px 2px}
+  .resource-content{width:100%;flex:none;text-align:center}
+  .resource-name-compact{font-size:10px}
+  .resource-number{font-size:20px;line-height:1.15}
+  .day-counter{width:38px}
+  .command-left{display:none}
+  .tools{flex:1 1 0;min-width:0;gap:4px;justify-content:stretch}
+  .tool-button{flex:1 1 0;min-width:44px;width:auto;height:48px;padding:2px}
+  .tool-label{font-size:9px;letter-spacing:0}
+  .settings-button,.rail-button,.close-modal{width:44px;height:44px}
+  .view-label{margin-left:48px}
+  .story-teaser{min-height:44px;min-width:0;width:min(315px,52%);max-width:none}
+  .teaser-body strong{font-size:16px}
+  .teaser-body small,.teaser-body>span{font-size:10px;letter-spacing:0}
+  .modal-card{width:min(680px,100%);max-height:100%}
+  .modal-head{min-height:54px;padding-block:5px}
+  .modal-body{padding:12px 14px 16px}
+  .choice{min-height:48px;padding:10px 12px}
+  .worker-control{flex:none}
+  .worker-control .tiny{width:44px;height:44px}
+  .worker-control b{min-width:25px}
+  .worker-footer{flex-wrap:wrap}
+}
+@media (max-width:670px) and (orientation:landscape), (max-height:670px) and (orientation:portrait){
+  .identity{display:none}
+  .resources{gap:3px}
+  .tool-label{font-size:9px}
+  .stage-caption{display:none}
+}
+@media (max-width:480px) and (orientation:landscape), (max-height:480px) and (orientation:portrait){
+  .resource-name-compact{font-size:9px}
+  .tool-button{gap:2px}
+  .tool-label{font-size:8px}
+  .modal-body{padding-inline:10px}
+  .worker-left .worker-symbol{display:none}
+}
 </style>
 </head>
 <body>
@@ -258,6 +341,7 @@ function settleEconomy(s, apply, log) {
     const consumedFood = Math.min(eat, s.food + foodIncome);
     const consumedWater = Math.min(drink, s.water + waterIncome);
     const consumedPower = Math.min(burn, s.power + powerIncome);
+    const initialStocks = { food: s.food, water: s.water, power: s.power };
     apply({ food: foodIncome - eat, water: waterIncome - drink, power: powerIncome - burn, morale: -1 });
     const lines = [
         `Поисковики принесли ${foodIncome} ед. еды, фильтровальщики — ${waterIncome} ед. воды, генераторы дали ${powerIncome} ед. энергии.`,
@@ -272,6 +356,27 @@ function settleEconomy(s, apply, log) {
         shortages.push(`энергия: ${burn - consumedPower}`);
     if (shortages.length)
         lines.push(`Не хватило ресурсов (ед.): ${shortages.join('; ')}.`);
+    // Distinguish unmet demand from an exactly exhausted reserve, and explain
+    // production lost to storage limits after consumption (existing net clamp).
+    const exhausted = [];
+    const overflow = [];
+    for (const [key, label, available, demand] of [
+        ['food', 'еда', s.food, eat],
+        ['water', 'вода', s.water, drink],
+        ['power', 'энергия', s.power, burn],
+    ]) {
+        const income = key === 'food' ? foodIncome : key === 'water' ? waterIncome : powerIncome;
+        const consumed = key === 'food' ? consumedFood : key === 'water' ? consumedWater : consumedPower;
+        if (available === 0 && consumed === demand)
+            exhausted.push(label);
+        const lost = Math.max(0, initialStocks[key] + income - demand - (0, rules_js_1.metricMax)(key));
+        if (lost > 0)
+            overflow.push(`${label}: ${lost}`);
+    }
+    if (exhausted.length)
+        lines.push(`Потребности покрыты, но запас исчерпан: ${exhausted.join('; ')}.`);
+    if (overflow.length)
+        lines.push(`Не поместилось в хранилища (ед.): ${overflow.join('; ')}.`);
     // Multiple shortages used to overwrite each other's report. Accumulate them
     // in the same order the penalties are applied and reflect actual losses.
     const crises = [];
@@ -489,8 +594,17 @@ function load() {
     catch {
         return { state: (0, initial_js_1.freshState)(), status: 'unavailable' };
     }
-    if (raw === null)
-        return { state: (0, initial_js_1.freshState)(), status: 'unsaved' };
+    if (raw === null) {
+        // A missing primary can still have a recoverable checkpoint. Do not
+        // report a recovered state as saved or mutate storage during load.
+        try {
+            const checkpoint = parseSaved(localStorage.getItem(exports.CHECKPOINT_KEY));
+            return checkpoint ? { state: checkpoint, status: 'invalid' } : { state: (0, initial_js_1.freshState)(), status: 'unsaved' };
+        }
+        catch {
+            return { state: (0, initial_js_1.freshState)(), status: 'unavailable' };
+        }
+    }
     const state = parseSaved(raw);
     if (state)
         return { state, status: 'loaded' };
@@ -558,6 +672,7 @@ Object.defineProperty(exports, "MetroScene", { enumerable: true, get: function (
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.previewPolicyEffects = previewPolicyEffects;
 exports.applyPolicies = applyPolicies;
+const catalog_js_1 = require("../core/catalog.js");
 // Order is part of the simulation: keep effects sequential so the core applies
 // its resource caps after each policy, exactly as in the original campaign.
 const RULES = [
@@ -598,14 +713,26 @@ function previewPolicyEffects(state) {
     return effects;
 }
 function applyPolicies(s, apply, lines) {
+    const summaries = [];
     for (const rule of RULES) {
         const effect = effectFor(rule, s);
         if (!effect)
             continue;
+        // Measure this policy separately so caps never appear as earned resources.
+        const before = Object.keys(effect.delta).map(metric => ({
+            metric, value: s[metric], requested: effect.delta[metric] ?? 0,
+        }));
         apply(effect.delta);
-        if (effect.report)
-            lines.push(effect.report);
+        const changes = before.map(({ metric, value, requested }) => {
+            const actual = s[metric] - value;
+            const amount = actual > 0 ? `+${actual}` : String(actual);
+            const limit = requested > 0 && actual < requested ? ' (предел)' : '';
+            return `${catalog_js_1.RESOURCE_META[metric][1].toLowerCase()} ${amount}${limit}`;
+        });
+        summaries.push(`${effect.title}: ${changes.join(', ')}`);
     }
+    if (summaries.length)
+        lines.push(`${summaries.join('; ')}.`);
 }
 
 },
@@ -706,26 +833,26 @@ exports.events = [
                 choice('Лечить только тяжёлых', 'Беречь медицинские запасы', outcome('Врач сортирует пациентов по тяжести. Это спасает лекарства, но родственники отвергнутых возмущены.', { meds: -2, trust: -4 }, { medical: 'triage' })),
                 choice('Запереть больных в вагоне', 'Изолировать больных', outcome('Двери старого состава запирают снаружи. Несколько работников отказываются участвовать.', { guards: 5, trust: -10, morale: -5 }, { medical: 'isolation' }))
             ] },
-        { id: 'empty-train', who: 'Марк Седов', role: 'машинист', title: 'Пришёл пустой поезд', desc: a => a.flags.alliance ? 'Поезд с «Речной» возвращается без пассажиров. На сиденье записка: «Не верьте передачам с поверхности».' : 'На станцию приходит пустой поезд. В кабине разбитое радио, на сиденье — записка: «Не верьте передачам с поверхности».', choices: [
+        { id: 'empty-train', who: 'Марк Седов', role: 'машинист', title: 'Пришёл пустой поезд', desc: a => a.flags.alliance ? 'Марк узнаёт состав с «Речной». Тот самый путь, по которому недавно пришла помощь, теперь приводит пустые вагоны. На сиденье записка: «Не верьте передачам с поверхности».' : a.flags.trade === 'water' ? 'Марк вспоминает недавний обмен с «Речной»: тогда в вагонах были фильтры, теперь перед ним пустой состав. В кабине разбитое радио, на сиденье записка: «Не верьте передачам с поверхности».' : a.flags.trade === 'none' ? 'После отказа от торговли каждый прибывающий состав вызывает споры. Этот приходит пустым. В кабине разбитое радио, на сиденье записка: «Не верьте передачам с поверхности».' : 'На станцию приходит пустой поезд. В кабине разбитое радио, на сиденье — записка: «Не верьте передачам с поверхности».', choices: [
                 choice('Показать записку всем', 'Открыто обсудить угрозу', outcome('Жители собираются у информационного стенда. Начинаются споры о том, что происходит наверху.', { trust: 5, morale: -5 }, { info: 'public' })),
                 choice('Спрятать записку', 'Отложить тревожный разговор', outcome('Свидетели исчезновения записки начинают задавать вопросы. Ты просишь Марка молчать.', { morale: 2, trust: -2 }, { info: 'hidden' })),
                 choice('Отправить наблюдателей', 'Проверить сведения', outcome('Два добровольца уходят по тоннелю. Один возвращается с картой заблокированных линий.', { food: -5, trust: 2, guards: -3 }, { info: 'scout' }))
             ] }
     ],
     [
-        { id: 'escape-rumors', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Слухи о побеге', desc: a => `Станция гудит слухами. ${a.flags.info === 'hidden' ? 'Кто-то видел, как ты спрятал записку из пустого поезда. ' : 'Люди обсуждают рассказы о поверхности. '}Часть жителей предлагает уйти по тоннелю, другие требуют закрыть все выходы.`, choices: [
+        { id: 'escape-rumors', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Слухи о побеге', desc: a => `Ирина слышит спор у края платформы. ${a.flags.info === 'hidden' ? 'Кто-то видел, как ты спрятал записку из пустого поезда. ' : a.flags.info === 'public' ? 'Слова с записки, вывешенной на стенде, теперь повторяют даже дети. ' : a.flags.info === 'scout' ? 'Карта, принесённая наблюдателем, стала предметом спора: заблокированные линии не оставляют простых маршрутов. ' : 'Люди обсуждают рассказы о поверхности. '}Часть жителей предлагает уйти по тоннелю, другие требуют закрыть все выходы.`, choices: [
                 choice('Разрешить добровольцам уйти', 'Уважить право уйти', outcome('Пятеро жителей собирают вещи и уходят. Их друзья долго смотрят в темноту тоннеля.', { pop: -5, trust: 4, morale: -3 }, { exit: 'allowed' })),
                 choice('Провести открытые слушания', 'Дать людям голос', outcome('Спор затягивается до полуночи. Впервые многие открыто критикуют твои решения.', { trust: 7, guards: -7 }, { exit: 'debate' })),
                 choice('Закрыть тоннели и ввести пропуска', 'Ограничить свободу перемещения', outcome('У перехода появляется охранный пост. Станция становится тише, но не спокойнее.', { guards: 12, trust: -9 }, { exit: 'locked' }))
             ] },
-        { id: 'backup-line', who: 'Андрей Ким', role: 'главный инженер', title: 'Резервная линия', desc: a => a.flags.engineer ? 'Андрей помнит твой ранний приказ на ремонт и предлагает подключить аварийную ветку питания. Это рискованно, но осуществимо.' : 'Ночью снова гаснет свет. Андрей утверждает, что можно запустить заброшенную ветку питания, но для этого потребуются люди и ресурсы.', choices: [
+        { id: 'backup-line', who: 'Андрей Ким', role: 'главный инженер', title: 'Резервная линия', desc: a => a.flags.engineer ? 'Андрей помнит твой ранний приказ на ремонт и предлагает подключить аварийную ветку питания. Это рискованно, но осуществимо.' : a.flags.rationPower ? 'Андрей показывает график экономии: станция уже привыкла к полумраку, но инженер предлагает другой выход — заброшенную ветку питания. Для запуска нужны люди и ресурсы.' : a.flags.neglectPower ? 'Ночью снова гаснет свет. Андрей напоминает об отложенном ремонте без упрёка: сейчас важнее решить, стоит ли тратить ресурсы на заброшенную ветку питания.' : 'Ночью снова гаснет свет. Андрей утверждает, что можно запустить заброшенную ветку питания, но для этого потребуются люди и ресурсы.', choices: [
                 choice('Запустить аварийное питание', 'Рискнуть запасами ради питания', outcome('В лампах появляется ровный свет. На платформе раздаются аплодисменты — впервые за неделю.', { water: -8, power: 20, morale: 6 }, { backup: true })),
                 choice('Сохранить воду и экономить', 'Сохранить воду', outcome('Генераторы переводят на строгий график. Ночью снова включают свечи.', { power: 7, morale: -4 }, { backup: false })),
                 choice('Передать решение инженерам', 'Доверить решение специалистам', outcome('Совет техников принимает план, а жители видят, что решения могут приниматься без твоего единоличного приказа.', { food: -4, power: 12, trust: 5 }, { backup: 'committee' }))
             ] }
     ],
     [
-        { id: 'shift-disruption', who: 'Павел Орлов', role: 'представитель рабочих', title: 'Срыв смены', desc: a => a.flags.labor === 'committee' ? 'Выбранный комитет обнаружил ошибки в учёте запасов. Виновные спорят, кто должен отвечать. Рабочие готовы вмешаться.' : 'Рабочие отказываются выходить на очередную смену. На станции говорят, что кто-то намеренно портит оборудование.', choices: [
+        { id: 'shift-disruption', who: 'Павел Орлов', role: 'представитель рабочих', title: 'Срыв смены', desc: a => a.flags.labor === 'committee' ? 'Выбранный комитет обнаружил ошибки в учёте запасов. Виновные спорят, кто должен отвечать. Рабочие готовы вмешаться.' : a.flags.labor === 'equal' ? 'Рабочие отказываются выходить на смену. Павел напоминает о решении сохранить равные пайки: теперь он требует выяснить, кто отвечает за оборудование, которое, по слухам, намеренно портят.' : a.flags.labor === 'privilege' ? 'Дополнительные пайки не положили конец спорам. Рабочие отказываются выходить на смену, а разговоры о порче оборудования вновь сталкивают их с остальными жителями.' : 'Рабочие отказываются выходить на очередную смену. На станции говорят, что кто-то намеренно портит оборудование.', choices: [
                 choice('Начать независимое расследование', 'Искать доказательства', outcome('Расследование не даёт немедленного ответа, но люди видят справедливую процедуру.', { food: -4, trust: 7, guards: -2 }, { investigation: true })),
                 choice('Арестовать подозреваемых', 'Действовать при нехватке улик', outcome('Охрана уводит троих. Доказательств мало. В техническом отсеке становится напряжённо тихо.', { guards: 9, trust: -8 }, { arrests: true })),
                 choice('Уступить требованиям рабочих', 'Прекратить спор уступками', outcome('Рабочие возвращаются. Часть людей считает, что давление оказалось эффективнее закона.', { food: -7, power: 10, trust: -3 }, { appeasement: true }))
@@ -742,7 +869,7 @@ exports.events = [
                 choice('Остаться и укреплять станцию', 'Укрепить постоянное убежище', outcome('Жители разворачивают мастерскую и укрепляют шлюз. Вы делаете выбор в пользу собственного дома.', { food: -7, guards: 9, morale: 2 }, { ending: 'stay' })),
                 choice('Поставить вопрос на голосование', 'Не решать за всех', outcome('На стене вывешивают два варианта. Возле импровизированных урн выстраиваются очереди.', { trust: 8, morale: -3 }, { ending: 'vote' }))
             ] },
-        { id: 'government', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Какой будет наша станция?', desc: a => `Последний день первой недели. ${a.flags.labor === 'committee' ? 'Комитет рабочих требует права участвовать в управлении. ' : 'Среди жителей растёт спор о праве принимать решения. '}${a.flags.ending === 'evacuate' ? 'Перед подготовкой эвакуации нужно определить, кто отвечает за общий план. ' : a.flags.ending === 'stay' ? 'Раз уж станция станет домом, нужна власть, с которой жители готовы жить дальше. ' : 'Голосование о будущем станции поднимает и вопрос о власти. '}Люди просят определить, как станцией будут управлять дальше.`, choices: [
+        { id: 'government', who: 'Ирина Морозова', role: 'дежурная по платформе', title: 'Какой будет наша станция?', desc: a => `Последний день первой недели. ${a.flags.labor === 'committee' ? 'Комитет рабочих требует права участвовать в управлении. ' : 'Среди жителей растёт спор о праве принимать решения. '}${a.flags.investigation ? 'Жители вспоминают независимое расследование и спрашивают, кто будет проверять саму власть. ' : a.flags.arrests ? 'После арестов особенно остро звучит вопрос о пределах полномочий охраны. ' : a.flags.appeasement ? 'Недавние уступки рабочим заставляют спорить о том, кто вправе требовать пересмотра решений. ' : ''}${a.flags.ending === 'evacuate' ? 'Перед подготовкой эвакуации нужно определить, кто отвечает за общий план. ' : a.flags.ending === 'stay' ? 'Раз уж станция станет домом, нужна власть, с которой жители готовы жить дальше. ' : 'Голосование о будущем станции поднимает и вопрос о власти. '}Ирина ждёт ответа: кто будет принимать решения после этой недели?`, choices: [
                 choice('Создать избранный совет', 'Избрать представителей', outcome('На стену прикрепляют список кандидатов. Даже твои противники получают право голоса.', { trust: 10, guards: -4 }, { government: 'council' })),
                 choice('Сохранить чрезвычайные полномочия', 'Продлить единоличное руководство', outcome('Ты объявляешь, что до конца кризиса власть останется единой. Часть людей аплодирует, часть молчит.', { guards: 10, trust: -8 }, { government: 'emergency' })),
                 choice('Передать власть собранию жителей', 'Передать решения общему сходу', outcome('На платформе начинается первый открытый сход. Никто не знает, сработает ли эта форма правления.', { morale: 6, trust: 6, guards: -8 }, { government: 'assembly' }))
@@ -1189,13 +1316,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.resources = resources;
 const read_model_js_1 = require("../core/read-model.js");
 const common_js_1 = require("./common.js");
+const compactNames = { food: 'Еда', water: 'Вода', power: 'Энергия', meds: 'Лек.', pop: 'Жители', trust: 'Доверие', morale: 'Дух', guards: 'Защита' };
 const renderedResources = new WeakMap();
 function resources(s) {
     const root = (0, common_js_1.$)('resources');
     const markup = common_js_1.metricKeys.map(k => {
         const max = (0, read_model_js_1.metricMax)(k);
         const danger = (['food', 'water', 'power'].includes(k) && s[k] < 15) || (k === 'meds' && s[k] < 3) || (['trust', 'morale', 'guards'].includes(k) && s[k] < 25);
-        return `<button class="resource ${danger ? 'low' : ''}" data-panel="metric-${k}" aria-label="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}: ${s[k]}. Подробнее" title="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}"><span class="resource-icon">${(0, common_js_1.ico)(common_js_1.metricIcons[k])}</span><span class="resource-content"><span class="resource-name">${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}</span><strong class="resource-number">${s[k]}</strong></span><span class="resource-meter"><span class="resource-fill" style="display:block;width:${(0, common_js_1.clamp)(100 * s[k] / max)}%"></span></span></button>`;
+        return `<button class="resource ${danger ? 'low' : ''}" data-panel="metric-${k}" aria-label="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}: ${s[k]}. Подробнее" title="${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}"><span class="resource-icon">${(0, common_js_1.ico)(common_js_1.metricIcons[k])}</span><span class="resource-content"><span class="resource-name">${(0, common_js_1.e)(read_model_js_1.RESOURCE_META[k][1])}</span><span class="resource-name-compact" aria-hidden="true">${(0, common_js_1.e)(compactNames[k])}</span><strong class="resource-number">${s[k]}</strong></span><span class="resource-meter"><span class="resource-fill" style="display:block;width:${(0, common_js_1.clamp)(100 * s[k] / max)}%"></span></span></button>`;
     }).join('');
     if (renderedResources.get(root) !== markup) {
         root.innerHTML = markup;
@@ -1252,6 +1380,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.TRAIN_CYCLE = exports.ease = exports.clamp = void 0;
 exports.trainMotion = trainMotion;
 exports.doorwayPassengers = doorwayPassengers;
+exports.doorwayVisibility = doorwayVisibility;
 // Presentation-only timeline. All times are seconds, coordinates are scene pixels.
 // No simulation state, DOM or Phaser dependency.
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
@@ -1270,28 +1399,51 @@ function trainMotion(time, reducedMotion = false) {
     const open = phase < 9 ? (0, exports.ease)((phase - 7) / 2) : phase >= 23 ? (0, exports.ease)((26 - phase) / 3) : 1;
     return { phase, x: 19, open, stopped: true, status: phase < 9 ? 'ОТКРЫТИЕ ДВЕРЕЙ' : phase < 23 ? 'ПОСАДКА И ВЫСАДКА' : 'ЗАКРЫТИЕ ДВЕРЕЙ' };
 }
-// Passengers traverse the doorway and join/leave through the platform edges;
-// each journey begins and ends fully hidden by train or screen edge.
+// Each route has a lateral platform leg and a separate doorway leg. The
+// latter is aligned to the opening until both feet reach the platform lane.
+const DOORS = [123, 317, 511];
+const CABIN_FOOT = 230;
+const lerp = (a, b, t) => a + (b - a) * t;
 function doorwayPassengers(phase) {
     const travelers = [];
+    // No doorway activity during opening, closing or movement of the train.
+    if (phase < 9 || phase >= 23)
+        return travelers;
     for (let i = 0; i < 5; i++) {
-        const door = [123, 317, 511][i % 3], sign = i % 2 ? -1 : 1;
-        const from = door, to = sign === 1 ? 660 : -20;
-        const begin = 9.2 + i * .53, end = 18 + i * .7;
+        const door = DOORS[i % 3];
+        const direction = door < 320 ? -1 : 1;
+        const edge = direction > 0 ? 660 : -20;
+        // Separate the departing and arriving streams in depth.
+        const outLane = 258 + (i % 2) * 3;
+        const inLane = 267 + (i % 2) * 3;
+        const begin = 9.15 + i * .55, threshold = begin + 1.15, end = threshold + 5.7 + (i % 3) * .35;
         if (phase >= begin && phase < end) {
-            const progress = (0, exports.clamp)((phase - begin) / (end - begin));
-            // The departing passenger emerges across the platform then follows the surface.
-            const foot = 244 + 18 * (0, exports.ease)(progress * 7) + (i % 3) * 2;
-            travelers.push({ x: from + (to - from) * progress, foot, seed: 20 + i, scale: .87 + .09 * (0, exports.ease)(progress * 6), direction: sign, walking: true });
+            const crossing = phase < threshold;
+            const p = (0, exports.ease)(crossing ? (phase - begin) / (threshold - begin) : (phase - threshold) / (end - threshold));
+            travelers.push({
+                x: crossing ? door : lerp(door, edge, p),
+                foot: crossing ? lerp(CABIN_FOOT, outLane, p) : outLane,
+                seed: 20 + i, scale: crossing ? lerp(.82, .93, p) : .93,
+                direction, walking: true
+            });
         }
-        const entry = sign === 1 ? 660 : -20, enter = 14 + i * .45, arrive = 21.1 + i * .36;
+        const enter = 13.5 + i * .42, reach = 20.2 + i * .28, arrive = reach + 1.15;
         if (phase >= enter && phase < arrive) {
-            const progress = (0, exports.clamp)((phase - enter) / (arrive - enter));
-            const foot = 263 + (i % 3) * 2 - 18 * (0, exports.ease)((progress - .80) * 5);
-            travelers.push({ x: entry + (door - entry) * progress, foot, seed: 33 + i, scale: .96 - .09 * (0, exports.ease)((progress - .8) * 5), direction: -sign, walking: true });
+            const crossing = phase >= reach;
+            const p = (0, exports.ease)(crossing ? (phase - reach) / (arrive - reach) : (phase - enter) / (reach - enter));
+            travelers.push({
+                x: crossing ? door : lerp(edge, door, p),
+                foot: crossing ? lerp(inLane, CABIN_FOOT, p) : inLane,
+                seed: 33 + i, scale: crossing ? lerp(.99, .82, p) : .99,
+                direction: -direction, walking: true
+            });
         }
     }
     return travelers;
+}
+// Fade the traveler into/out of the dark cabin, not at a visible screen edge.
+function doorwayVisibility(foot) {
+    return (0, exports.ease)((foot - CABIN_FOOT) / 15);
 }
 
 },
@@ -1352,22 +1504,22 @@ class MetroScene extends Phaser.Scene {
         this.R(14, 14, 169, 1, '#61706a');
         this.reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : undefined;
     }
-    R(x, y, w, h, color) {
+    R(x, y, w, h, color, opacity = 1) {
         const [rgb, alpha] = parseColor(color);
-        this.paint.fillStyle(rgb, alpha).fillRect(Math.round(x), Math.round(y), Math.max(0, Math.ceil(w)), Math.max(0, Math.ceil(h)));
+        this.paint.fillStyle(rgb, alpha * opacity).fillRect(Math.round(x), Math.round(y), Math.max(0, Math.ceil(w)), Math.max(0, Math.ceil(h)));
     }
     T(content, x, y, color = '#c6bc9f', size = 10) {
         // Called during static station construction; these texts stay below the arriving train.
         this.add.text(x, y - size, content, { fontFamily: 'monospace', fontSize: `${size}px`, fontStyle: 'bold', color }).setDepth(1);
     }
-    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true) {
+    pixelPerson(x, foot, seed, mode = 0, scale = 1, direction = 1, shadow = true, opacity = 1) {
         const walking = mode !== 0;
         const stride = walking ? Math.sin(this.timeSeconds * 6 + seed) : 0;
         const lift = walking ? Math.abs(stride) * 1.45 : 0;
-        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color);
+        const R = (rx, ry, w, h, color) => this.R(x + rx * scale, foot + (ry - lift) * scale, w * scale, h * scale, color, opacity);
         const coat = coats[seed % coats.length], skin = skins[seed % skins.length], hair = hairs[seed % hairs.length];
         if (shadow)
-            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688');
+            this.R(x - 7 * scale, foot + 1, 15 * scale, 2 * scale, '#111c2688', opacity);
         R(-4, -29, 8, 8, hair);
         R(-4, -24, 8, 8, skin);
         R(-6, -17, 12, 12, coat);
@@ -1403,7 +1555,6 @@ class MetroScene extends Phaser.Scene {
         const time = reduced ? 0 : this.timeSeconds;
         const motion = (0, motion_js_1.trainMotion)(time, reduced);
         const { phase, x, open, stopped, status } = motion;
-        const moving = reduced ? 0 : 1;
         this.wasReducedMotion = reduced;
         this.rendered = true;
         if (status !== this.status) {
@@ -1415,17 +1566,17 @@ class MetroScene extends Phaser.Scene {
         this.paint = this.lamps;
         this.paint.clear();
         for (let lamp = 55; lamp < 640; lamp += 170) {
-            // Soft, low contrast power fluctuations rather than abrupt strobing.
-            const dim = !reduced && Math.sin(time * .8 + lamp) < -.84;
-            this.R(lamp - 17, 50, 34, 2, dim ? '#a3a58b' : '#f0d9a3');
-            if (!dim)
-                this.R(lamp - 25, 52, 50, 3, '#e8ca8a22');
+            // Continuous low-contrast light response instead of binary flicker.
+            const glow = reduced ? 1 : .78 + .22 * Math.sin(time * .8 + lamp);
+            this.R(lamp - 17, 50, 34, 2, '#a3a58b');
+            this.R(lamp - 17, 50, 34, 2, '#f0d9a3', glow);
+            this.R(lamp - 25, 52, 50, 3, '#e8ca8a33', glow);
         }
         this.paint = this.backgroundPeople;
         this.paint.clear();
         for (let i = 0; i < 8; i++) {
             const xx = 76 + i * 73 + Math.sin(time * .2 + i) * 4;
-            this.pixelPerson(xx, 246, i + 15, i % 3 === 0 ? moving : 0, .76, i % 2 ? 1 : -1);
+            this.pixelPerson(xx, 246, i + 15, 0, .76, i % 2 ? 1 : -1);
         }
         this.paint = this.train;
         this.paint.clear();
@@ -1441,8 +1592,11 @@ class MetroScene extends Phaser.Scene {
             crowd.push(...(0, motion_js_1.doorwayPassengers)(phase));
         // Feet are the depth key: nearer travelers occlude farther ones correctly.
         crowd.sort((a, b) => a.foot - b.foot);
-        for (const p of crowd)
-            this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction);
+        for (const p of crowd) {
+            const visibility = (0, motion_js_1.doorwayVisibility)(p.foot);
+            if (visibility > 0)
+                this.pixelPerson(p.x, p.foot, p.seed, p.walking ? 1 : 0, p.scale, p.direction, p.foot >= 247, visibility);
+        }
         this.paint = this.dust;
         this.paint.clear();
         for (let i = 0; i < this.particles.length; i++) {
@@ -1563,7 +1717,7 @@ class MetroScene extends Phaser.Scene {
             this.R(a + 172, y + 12, 2, 83, '#687b78');
         }
         // passengers visible through windows
-        if (lights) {
+        {
             for (let i = 0; i < 5; i++)
                 this.pixelPerson(x + 43 + i * 105, y + 68, 12 + i, 0, .62, 1, false);
         }

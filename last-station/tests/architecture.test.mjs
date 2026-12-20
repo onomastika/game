@@ -10,7 +10,12 @@ import {forecast} from '../js/economy/rules.js';
 const fixtures=JSON.parse(readFileSync(new URL('./baseline-campaigns.json',import.meta.url),'utf8'));
 test('baseline fixture campaigns preserve original mechanics and ending',()=>{
  for(const {choices,expected} of fixtures){const model=new GameModel(freshState());let i=0;
- while(model.state.phase!=='end'){if(model.state.phase==='event')model.decide(choices[i++]);else model.next();}assert.equal(i,14);assert.deepEqual(model.state,expected);}
+ while(model.state.phase!=='end'){if(model.state.phase==='event')model.decide(choices[i++]);else model.next();}assert.equal(i,14);
+ // P2 intentionally appends explanatory dawn text; preserve all other
+ // baseline fields (including report deltas and crisis text) exactly.
+ const actual=model.state;
+ assert.ok(actual.report.text.startsWith(expected.report.text),'existing dawn report retained');
+ assert.deepEqual({...actual,report:{...actual.report,text:expected.report.text}},expected);}
 });
 test('invalid phase saves are rejected; corrupt HTML is never rendered',()=>{
  assert.equal(decodeSave({...freshState(),day:8,phase:'event'}),null);
