@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121619">
+<title>Metropunk · Редактор персонажа</title>
+<style>
+:root{color-scheme:dark;--bg:#111518;--p:#1b2024;--low:#13181b;--line:#323a3f;--dim:#a3afb6;--ink:#f1f2ec;--gold:#ffbd55;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--gap:18px}
+*{box-sizing:border-box}
+body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;gap:8px;padding:0 12px;min-height:38px;border-radius:7px;font-size:14px;font-weight:550;white-space:nowrap;transition:background-color .12s,border-color .12s}
+button:hover{background:#30383e;color:white}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid #f6d091;outline-offset:3px}
+button:disabled{cursor:default;opacity:.42}
+button:disabled:hover{background:transparent}
+svg{width:18px;height:18px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;display:block}
+.head{background:#171c20;border-bottom:1px solid #2c3337}
+.shell{max-width:1430px;width:100%;margin:auto;padding-inline:max(3vw,env(safe-area-inset-left)) max(3vw,env(safe-area-inset-right))}
+.bar,.row,.modes,.sceneTools,.cluster,.brand,.check,.combo,.styles,.line{display:flex;align-items:center}
+.bar,.row,.sceneTools,.line{justify-content:space-between}
+.bar{height:76px;gap:12px}
+.brand{gap:14px;min-width:0}
+.word{width:176px;height:auto}
+.brand h1{color:#c0c9cb;letter-spacing:.01em;border-left:1px solid #42494e;padding-left:19px;margin-left:4px;font-size:16px;font-weight:500}
+.cluster{gap:10px}
+.primary{background:var(--gold);color:#191810;min-height:42px;font-weight:680;padding:0 18px}
+.primary:hover{background:#ffcf7c;color:#131414}
+.soft{border-color:#3d464c;color:#e5e9e8;min-height:42px}
+main.shell{display:grid;grid-template-columns:minmax(0,1fr) clamp(328px,26.6vw,374px);align-items:start;gap:22px;padding-top:clamp(16px,3.1vh,40px);padding-bottom:22px}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.view{min-width:0}
+.row.tools,.sceneTools{padding:11px 14px;gap:8px}
+.modes{gap:4px}
+.modes button,.switcher button,.sceneTools button{color:#b6c0c7}
+.modes button[aria-pressed=true]{background:#363c3e;color:var(--gold)}
+.switcher{background:var(--low);border-radius:8px;display:flex;gap:2px;padding:3px;border:1px solid #2e363a}
+.switcher button{min-height:32px;padding:0 10px;flex:1}
+.switcher button[aria-pressed=true]{background:#363e43;color:#fff;box-shadow:0 1px 3px #0002}
+#lighting button[aria-pressed=true]{color:var(--gold)}
+#lighting button[data-n="1"][aria-pressed=true]{color:#ff9e7c}
+.stage{position:relative;background:#152022;isolation:isolate}
+#art{width:100%;height:100%;position:absolute}
+#art.compare{cursor:pointer}
+#art:focus-visible{outline-offset:-3px}
+#grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#deded933 1px,transparent 1px),linear-gradient(90deg,#deded933 1px,transparent 1px)}
+#stage{height:clamp(350px,32vw,530px)}
+.sceneTools{padding:8px 15px;min-height:54px;flex-wrap:wrap}
+.sceneTools button{padding:0 10px;min-height:34px;font-size:14px}
+.sceneTools button[aria-pressed=true],#spot[aria-pressed=true],.light{color:var(--gold);background:#ffbd5515}
+.sceneTools .cluster{gap:2px}
+.sceneTools .zoom{gap:0}
+.zoom button{padding:0;min-width:34px;min-height:34px}
+#readout{font:13px var(--mono);color:#c2ccd0;min-width:68px}
+.divider{width:1px;height:18px;display:inline-block;background:#394348;margin:0 8px}
+.caption{margin:22px 0 12px;gap:12px}
+h2{font-size:18px;font-weight:650;letter-spacing:-.02em;margin:0}
+.caption span,small,.hint{font-size:13px;color:var(--dim)}
+.styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.style{background:var(--p);border:1px solid var(--line);border-radius:10px;gap:14px;text-align:left;justify-content:flex-start;padding:13px 16px;position:relative;min-width:0;white-space:normal}
+.style[aria-pressed=true]{background:#292720;border-color:var(--gold);color:var(--gold)}
+.style canvas{flex:none;width:64px;height:56px}
+.copytext{display:flex;flex-direction:column;gap:4px;min-width:0}
+.style strong{font-size:16px;font-weight:630}
+.style small{font-size:13px;color:#aab4ba;font-weight:400}
+.letter{margin-left:auto;font:600 13px var(--mono);color:#afb9bf;border:1px solid #414c51;align-self:flex-start;display:grid;place-items:center;width:22px;height:22px;border-radius:5px;flex-shrink:0}
+.style[aria-pressed=true] .letter{background:var(--gold);color:#202022;border-color:var(--gold)}
+#params{padding:0 21px}
+#params .title{min-height:60px}
+.small{font-size:13px;min-height:33px;color:var(--dim);padding:0 7px;gap:6px}
+.small svg{width:15px;height:15px}
+.group{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:17px}
+#params label,.field>.row,.check{font-size:14px;font-weight:550}
+.field{display:grid;gap:9px}
+.field output{color:var(--gold);font:14px var(--mono)}
+#params .switcher button{padding:0 4px;min-height:34px;font-size:14px}
+#person .switcher button{gap:8px}
+#params #person button{min-height:40px}
+.range{display:block;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,var(--gold) 0 var(--v),#404a51 var(--v) 100%) no-repeat center/100% 4px;width:100%;height:22px;margin:0;cursor:pointer}
+.range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;background:#ffe1a6;border:2px solid #ffc262;border-radius:50%;box-shadow:0 1px 4px #0006}
+.range::-moz-range-thumb{width:14px;height:14px;background:#ffe1a6;border:2px solid #ffc262;border-radius:50%}
+.swatches{display:flex;justify-content:space-between;gap:4px}
+.swatches button{padding:0;border-radius:50%;min-height:0;width:32px;height:32px;background:var(--sw);border:2px solid var(--p);outline:1px solid #ffffff1a}
+.swatches button[aria-pressed=true]{outline:2px solid var(--gold);color:#fff}
+.swatches button:focus-visible{outline:2px solid #fff}
+.swatches button:hover{outline:2px solid #c5c9c9}
+.swatches svg{stroke-width:3;filter:drop-shadow(0 1px 2px #0009)}
+.check{justify-content:space-between;cursor:pointer;gap:10px;min-height:32px}
+.check input{appearance:none;-webkit-appearance:none;background:#4f5a61;border-radius:15px;width:38px;height:22px;margin:0;cursor:pointer;position:relative}
+.check input:checked{background:var(--gold)}
+.check input:before{position:absolute;content:'';border-radius:50%;top:3px;left:3px;background:#f9fafb;width:16px;height:16px}
+.check input:checked:before{left:19px;background:#222426}
+#params .lower{gap:14px}
+body [hidden]{display:none!important}
+.foot{margin-top:15px;display:flex;gap:9px;align-items:flex-start;color:#9daab0;font-size:13px;line-height:1.5}
+.foot svg{color:#98a8b0;width:16px;position:relative;top:1px}
+dialog{color:var(--ink);width:min(450px,92vw);padding:22px;background:#1e2428;border:1px solid #475156;border-radius:14px;box-shadow:0 20px 50px #0007}
+dialog::backdrop{background:#080c10c9}
+dialog h2{font-size:20px}
+dialog p{color:#bfd0d2;font-size:14px;line-height:1.5}
+#exportList{display:grid;gap:9px;margin-top:15px}
+.choice{border:1px solid #394349;justify-content:flex-start;align-items:center;text-align:left;min-height:64px;padding:12px;gap:16px;white-space:normal}
+.choice svg{color:var(--gold);width:22px;height:22px}
+.choice small{font-weight:400}
+#prompt{resize:vertical;border:1px solid #434c51;background:#111619;border-radius:7px;padding:12px;color:#dae1df;line-height:1.45;font:14px/1.5 var(--mono);width:100%;height:205px}
+#clip{margin-top:13px;width:100%}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #6f7d7f;background:#22292e;color:#fff;padding:10px 18px;font-size:14px;border-radius:10px;z-index:10;width:max-content;max-width:90%;box-shadow:0 10px 25px #0005}
+#fileImage{display:block;margin:14px auto;max-width:100%;max-height:45vh;object-fit:contain;image-rendering:pixelated}
+#filelink{color:var(--gold);display:block;text-align:center}
+@media(min-width:1500px){#stage{height:492px}}
+@media(max-width:1140px){.shell{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}main.shell{gap:15px;grid-template-columns:minmax(0,1fr) 307px}#params{padding-inline:16px}.style{gap:7px;padding:11px 8px}.style strong{font-size:14px}.style small{font-size:12px}.letter{width:18px;height:18px;font-size:12px}.modes button{padding-inline:8px}.brand h1{font-size:15px}.styles{gap:8px}.style .letter{position:absolute;right:6px;top:5px;width:auto;height:auto;border:0;background:none!important;color:inherit!important}.style .copytext{padding-top:6px}.sceneTools{padding-inline:9px}}
+@media(max-width:960px){.brand h1{display:none}.row.tools{padding:8px}.modes button{padding:0 8px;gap:5px}.label-wide{display:none}#lighting button{padding-inline:7px}.style .letter{display:none}.style{gap:4px}.style small{font-size:11px}.style strong{font-size:13px}#stage{height:clamp(275px,35vw,345px)}.sceneTools button{padding-inline:6px}.styles{gap:6px}.sceneTools{gap:3px}.foot{font-size:12px}main.shell{grid-template-columns:minmax(0,1fr) 280px}.swatches button{width:28px;height:28px}#params{padding-inline:13px}.divider{margin:0 3px}.sceneTools .zoom button{min-width:29px}#readout{min-width:47px}}
+@media(max-width:760px) and (orientation:portrait), (max-width:699px){.shell{padding-inline:12px}.bar{height:60px}.word{width:135px}.cluster{gap:7px}.head .primary,.head .soft{min-height:36px;gap:5px;padding-inline:10px;font-size:13px}#openCode span{display:none}.head .soft{padding:0;width:36px}main.shell{padding-top:12px;display:block}.caption{margin:15px 2px 9px}.caption h2{font-size:16px}.caption span{font-size:12px}.sceneTools{min-height:44px;padding:4px 7px}.sceneTools button{padding-inline:6px;font-size:12px}#readout{font-size:12px}.modes button{font-size:13px;min-height:34px}.modes svg{display:none}#stage{height:clamp(202px,57vw,350px)}.style{flex-direction:column;gap:7px;text-align:center;padding:10px 4px;min-height:108px}.style .letter{display:grid;top:7px;right:9px}.style .copytext{gap:2px;padding:0}.style strong{font-size:14px}.style small{font-size:12px}.row.tools{padding:6px 7px;gap:3px}.switcher button{height:32px}#params{margin-top:14px;padding:0 15px}#params .title{min-height:48px}.group{gap:14px;padding:12px 0}#params #person button{height:43px}.swatches button{width:34px;height:34px}.foot{margin:9px 3px}.sceneTools .zoom button{min-width:27px}.sceneTools svg{width:16px}.sceneTools .divider{display:none}.sceneTools .cluster{gap:0}}
+@media(max-width:390px){.modes button{font-size:12px;padding-inline:6px}.modes{gap:0}.sceneTools{padding:3px}.sceneTools button{padding:0 5px}#lighting button{padding-inline:5px}.sceneTools span.optional{display:none}}
+@media(orientation:landscape) and (min-width:700px) and (max-height:560px){
+.shell{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.bar{height:45px}.brand h1{display:none}.word{width:138px}
+.head .primary,.head .soft{min-height:33px;font-size:13px;padding-inline:11px}main.shell{padding-block:8px;gap:10px;grid-template-columns:minmax(0,1fr) clamp(245px,32vw,320px)}
+.view{position:sticky;top:4px}.row.tools{padding:3px 7px}.modes button{font-size:13px;min-height:30px}.modes svg{width:16px}#lighting button{min-height:26px}.sceneTools{min-height:35px;padding:1px 5px}#stage{height:clamp(162px,calc(100dvh - 204px),340px)}.sceneTools button{font-size:12px;min-height:30px}.caption,.foot{display:none}.styles{margin-top:6px}.style{padding:3px 8px;gap:8px}.style .copytext{padding-top:0}.style .letter{display:none}.style strong{font-size:13px}.style small{font-size:11px}#params{padding-inline:12px}#params .title{min-height:40px}#params h2{font-size:16px}.group{padding-block:11px;gap:11px}.field{gap:6px}.swatches button{width:26px;height:26px}#params .switcher button{font-size:13px;min-height:30px}#params #person button{min-height:34px}
+}
+@media(max-width:750px) and (orientation:landscape){.modes svg{display:none}}
+
+@media(max-width:760px) and (orientation:portrait) and (min-height:610px){
+.view{display:contents}
+.view>.panel{position:sticky;top:0;z-index:2;box-shadow:0 -6px 0 6px var(--bg)}
+#stage{max-height:32dvh}
+.range,.check{scroll-margin-top:calc(32dvh + 120px)}
+}
+@media(max-width:365px){.sceneTools button{gap:4px}.sceneTools .zoom button{min-width:24px}.sceneTools #readout{min-width:43px}.shell{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header class="head"><div class="shell bar">
+ <div class="brand"><canvas class="word" id="logo" role="img" aria-label="Metropunk"></canvas><h1>Редактор персонажа</h1></div>
+ <div class="cluster"><button class="soft" id="openCode" title="Текст для Instant" aria-label="Текст для Instant"><i data-i="code"></i><span>Для Instant</span></button><button class="primary" id="export"><i data-i="download"></i>Экспорт</button></div>
+</div></header>
+<main class="shell">
+ <section class="view" aria-label="Просмотр">
+ <div class="panel">
+  <div class="row tools">
+    <div class="modes" id="modes" role="group" aria-label="Режим просмотра"></div>
+    <div class="switcher" id="lighting" role="group" aria-label="Свет"></div>
+  </div>
+  <div class="stage" id="stage"><canvas id="art" role="img" aria-label="Пассажир в профиль на платформе"></canvas><div id="grid" hidden></div></div>
+  <div class="sceneTools">
+   <div class="cluster"><button data-toggle="plain" id="plain" aria-label="Прозрачный фон" title="Показать спрайт без станции"><i data-i="checker"></i><span>Без фона</span></button><button data-toggle="grid" id="gridBtn" title="Пиксельная сетка" aria-label="Пиксельная сетка"><i data-i="grid"></i><span class="optional">Сетка</span></button><button id="study" hidden title="Сравнить выбранный стиль с разной высотой головы" aria-label="Тест высоты головы"><i data-i="two"></i>7 · 9 · 11 px</button><button data-toggle="spot" id="spot" hidden aria-label="Найти выбранного пассажира в толпе" title="Выделить пассажира"><i data-i="spot"></i>Найти</button></div>
+   <div class="cluster zoom"><button id="minus" aria-label="Уменьшить"><i data-i="minus"></i></button><button id="readout" title="Вернуть исходный масштаб"></button><button id="plus" aria-label="Увеличить"><i data-i="plus"></i></button><span class="divider"></span><button id="flip" title="Отразить пассажира" aria-label="Отразить пассажира"><i data-i="flip"></i></button></div>
+  </div>
+ </div>
+ <div class="row caption"><h2>Четыре позы · Графика</h2><span>Рост 56 px · масштаб 1:1</span></div>
+ <div class="styles" id="styles" role="group" aria-label="Слоты стилей"></div>
+ <div class="foot"><i data-i="info"></i><span id="tip"></span></div>
+ </section>
+ <section class="panel" id="params">
+  <div class="row title"><h2>Параметры <span id="active" style="color:var(--gold);font-family:var(--mono)"></span></h2><button class="small" id="reset" title="Сбросить только выбранный стиль"><i data-i="undo"></i>Сбросить</button></div>
+  <div class="group">
+    <div class="field"><div class="row">Облик <small>для всех стилей</small></div><div class="switcher" id="person" role="group" aria-label="Облик"></div></div>
+    <div class="field"><div class="row"><label for="head">Высота головы</label><output id="headVal" for="head"></output></div><input class="range" type="range" min="7" max="11" step="1" id="head"></div>
+    <div class="field"><div class="row"><label for="build">Телосложение</label><output id="buildVal" for="build"></output></div><input class="range" type="range" min="-2" max="2" step="1" id="build"></div>
+  </div>
+  <div class="group">
+    <div class="field"><div class="row">Контур</div><div class="switcher" id="edge" role="group" aria-label="Контур"></div></div>
+    <div class="field"><div class="row">Детализация</div><div class="switcher" id="detail" role="group" aria-label="Детализация"></div></div>
+    <div class="field"><div class="row">Палитра</div><div class="switcher" id="grade" role="group" aria-label="Палитра"></div></div>
+  </div>
+  <div class="group lower">
+   <div class="field"><div class="row">Цвет одежды <small id="colorName"></small></div><div class="swatches" id="coat" role="group" aria-label="Цвет одежды"></div></div>
+   <label class="check"><span id="packName">Рюкзак</span><input id="pack" type="checkbox" role="switch"></label>
+  </div>
+ </section>
+</main>
+<dialog id="dlg" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="small" id="close" aria-label="Закрыть"><i data-i="x"></i></button></div><div id="payload"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script id="initial" type="application/json">{"styles":[{"head":7,"build":-1,"edge":0,"detail":2,"grade":0},{"head":9,"build":0,"edge":1,"detail":2,"grade":1},{"head":11,"build":-1,"edge":2,"detail":1,"grade":2}],"idx":2,"person":0,"coat":0,"pack":true,"flip":false}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ man:'<circle cx="12" cy="7" r="3.5"/><path d="M5 20v-2a5 5 0 015-5h4a5 5 0 015 5v2"/>',
+ two:'<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>',
+ crowd:'<circle cx="12" cy="8" r="3"/><path d="M6 20v-2a5 5 0 015-5h2a5 5 0 015 5v2M5 6a3 3 0 000 6m14-6a3 3 0 010 6M2 19v-1a4 4 0 012-4m18 5v-1a4 4 0 00-2-4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ moon:'<path d="M20 14A9 9 0 0110 3a9 9 0 1010 11Z"/>',
+ zoom:'',x:'<path d="M6 6l12 12M18 6L6 18"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+ checker:'<rect x="3" y="3" width="18" height="18" rx="2"/><path fill="currentColor" stroke="none" d="M3 3h9v9H3zm9 9h9v9h-9z"/>',
+ flip:'<path d="M12 2v20M8 6L2 18h6zM16 6l6 12h-6z"/>',
+ code:'<path d="M7 7l-5 5 5 5m10-10l5 5-5 5M14 4l-4 16"/>',
+ download:'<path d="M12 3v11m-5-5l5 5 5-5M4 15v5h16v-5"/>',
+ undo:'<path d="M4 10a8 8 0 117 10M4 4v6h6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
+ minus:'<path d="M5 12h14"/>',plus:'<path d="M5 12h14M12 5v14"/>',check:'<path d="M5 12l4 4L19 6"/>',
+ spot:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+ file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/>'
+};
+function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[id]+'</svg>'}
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+const clamp=(v,a=0,b=255)=>Math.min(b,Math.max(a,v)),round=Math.round;
+function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function rect(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(round(x),round(y),round(w),round(h))}
+function line(g,x,y,u,v,c){
+ x=round(x);y=round(y);u=round(u);v=round(v);
+ let n=Math.max(Math.abs(u-x),Math.abs(v-y),1);g.fillStyle=c;
+ for(let i=0;i<=n;i++)g.fillRect(round(x+(u-x)*i/n),round(y+(v-y)*i/n),1,1)
+}
+function oval(g,x,y,rx,ry,c){for(let t=-ry;t<=ry;t++){let h=round(rx*Math.sqrt(1-t*t/(ry+.2)**2));rect(g,x-h,y+t,2*h+1,1,c)}}
+function polygon(g,c,...pts){
+ const ys=pts.filter((_,i)=>i%2);
+ for(let y=Math.min(...ys);y<Math.max(...ys);y++){
+  let xs=[];
+  for(let i=0,j=pts.length-2;i<pts.length;j=i,i+=2){
+   let a=pts[i+1],b=pts[j+1];
+   if((a<=y&&b>y)||(b<=y&&a>y))xs.push(pts[i]+(y+.5-a)*(pts[j]-pts[i])/(b-a))
+  }
+  xs.sort((a,b)=>a-b);
+  for(let t=0;t<xs.length;t+=2){let a=round(xs[t]),b=round(xs[t+1]);if(b>a)rect(g,a,y,b-a,1,c)}
+ }
+}
+function rgb(hex){let n=parseInt(hex.slice(1),16);return [n>>16,(n>>8)&255,n&255]}
+function color(a){return '#'+a.map(x=>clamp(round(x)).toString(16).padStart(2,'0')).join('')}
+function mix(c,d,p){let b=rgb(d);return color(rgb(c).map((v,i)=>v*(1-p)+p*b[i]))}
+const inks=['#c96834','#5d8992','#838758','#566886','#a4555c','#c0a480','#55575d'];
+const names=['Терракота','Морская волна','Олива','Индиго','Бордо','Песок','Графит'];
+const initialStyles=[
+ {head:7,build:-1,edge:0,detail:2,grade:0},
+ {head:9,build:0,edge:1,detail:2,grade:1},
+ {head:11,build:-1,edge:2,detail:1,grade:2}
+];
+const styleNames=['Реализм','Баланс','Графика'];
+const letters=['А','Б','В'];
+function copy(obj){return JSON.parse(JSON.stringify(obj))}
+function defaults(){return {styles:copy(initialStyles),idx:2,person:0,coat:0,pack:true,flip:false}}
+let state=defaults();
+const builtIn=JSON.parse($('initial').textContent);
+const storeKey='metropunk.chars.1.'+(builtIn?JSON.stringify(builtIn):'default');
+try{
+ const s=JSON.parse(localStorage.getItem(storeKey)||'null')||builtIn;
+ if(s&&Array.isArray(s.styles)&&s.styles.length===3&&s.styles.every(x=>['head','build','edge','detail','grade'].every(k=>Number.isInteger(x[k]))&&x.head>=7&&x.head<=11&&Math.abs(x.build)<=2&&[x.detail,x.grade,x.edge].every(v=>v>=0&&v<=2))&&[0,1,2].includes(s.idx)&&[0,1].includes(s.person)&&Number.isInteger(s.coat)&&inks[s.coat])state=s
+}catch(e){if(builtIn)state=builtIn}
+state.idx=2;
+const selected=()=>state.styles[2];
+let pose=0;
+const poses=["Стоит","Идёт","Сидит","Лежит"];
+let mode=0,lighting=0,zoom=[1,1,1],plain=false,grid=false,spot=false,study=false;
+// Исходная сетка 32 × 56. Одна поза и общая точка опоры для всех вариантов.
+const heads={
+7:[' abbb ','abccc ','abass ','abakf ',' asssf','  sds ','  ds  '],
+8:['  abb  ',' abccb ','abbbba ','abadsf ','aasakf ',' aasssf','  dsds ','   ds  '],
+9:['  abbb  ',' abcccb ','abbbbba ','abbbdsf ','aabasss ','absaeks ',' aassssf','  addss ','   ads  '],
+10:['  abbbb  ',' abccccb ','abbbbbba ','abbbbdss ','ababasfs ','abdasaks ',' aassesff','  adssds ','   dddsf ','    add  '],
+11:['   abbb   ',' abcccccb ','abbbbbbbb ','abbabbbba ','abbbaasfs ','abadaasss ','abdsaskfs ',' aadasessf','  addssds ','   dddssf ','    addd  ']};
+function tint(r,g,b,grade,night){
+ let y=.30*r+.57*g+.13*b,sat=[.56,1,1.24][grade];
+ r=y+(r-y)*sat;g=y+(g-y)*sat;b=y+(b-y)*sat;
+ if(grade===0){r=r*.95+3;g=g*.98+5;b=b*.98+9}
+ if(grade===2){r=r*1.09-7;g=g*1.08-7;b=b*1.08-6}
+ if(night)return [r*.77+y*.14+7,g*.39+y*.06+1,b*.40+9];
+ return [r,g,b]
+}
+function passenger(st,who={},night=0){
+ let {head:H,build,edge,detail:d,grade}=st;
+ const fem=who.fem??state.person===1, bag=who.bag??state.pack, jacket=inks[who.coat??state.coat];
+ const skin=['#edaf7c','#c78358','#a86043','#ffcc99'][who.skin||0],hair=['#392b29','#655040','#87817b','#262330','#996445'][who.hair??(fem?4:0)];
+ const out=canvas(32,56),g=out.getContext('2d'),body=canvas(32,56),b=body.getContext('2d');
+ const ink='#171b27',shadow='#202234',jeans=who.pants|| (fem?'#3e4148':'#475e74');
+ const ramp=c=>[mix(c,ink,.78),mix(c,shadow,.53),mix(c,shadow,.27),c,mix(c,'#ffe2ae',.30),mix(c,'#fff5d3',.59)];
+ const A=ramp(jacket),J=ramp(jeans),D=ramp(fem?'#865137':'#515b51'),L=ramp(skin),T=ramp(hair);
+ const R=(...p)=>rect(b,...p),P=(...p)=>polygon(b,...p),S=(...p)=>line(b,...p);
+ // Дальняя нога, подворот и ботинок.
+ P(J[0],14,27,21,27,21,37,22,42,21,53,16,53,16,43,14,36);
+ P(J[1],16,30,20,30,21,40,19,44,20,51,17,51,17,40);
+ P(J[2],19,31,21,33,21,39,20,41,20,37);
+ R(17,49,4,2,J[2]); R(16,51,5,4,ink);R(17,53,7,3,ink);R(16,54,9,2,ink);
+ R(17,52,4,2,'#553d36');R(20,53,3,1,'#92674c');R(17,54,7,1,'#332836');
+ // Ближняя нога. Ступни сдвинуты, чтобы читалась стойка.
+ const step=who.step||0;
+ P(J[0],10,27,18,28,17,35,15,42,13+step,52,7+step,52,9,41);
+ P(J[2],10,29,17,30,15,39,14,42,12+step,51,8+step,51,10,39);
+ P(J[3],11,31,16,31,14,39,12,41,14,41,12+step,48,10+step,49,11,43,10,42);
+ R(8+step,50,5,2,J[1]);R(8+step,50,5,1,J[3]);
+ if(d>0){S(11,38,15,40,J[1]);S(10,41,13,42,J[2]);S(11,32,14,33,J[1]);S(18,39,20,40,J[0])}
+ if(d>1){S(12,34,12,37,J[4]);S(11,44,10+step,48,J[4]);R(11,41,2,1,J[4]);R(19,41,2,1,J[3]);S(8+step,49,11+step,48,J[1])}
+ R(8+step,52,5,4,ink);R(7+step,53,6,3,ink);R(11+step,54,5,2,ink);
+ R(9+step,52,3,2,'#6e4b3b');R(8+step,53,5,2,'#553c34');R(12+step,54,3,1,'#976d50');if(d)R(8+step,54,3,1,'#87674e');
+ R(14,6,5,6,L[1]);R(17,8,2,4,L[2]);
+ // Пальто и куртка используют общий плечевой пояс.
+ if(fem){
+  P(A[0],11,21,20,22,23,37,20,38,8,38,8,36);
+  P(A[2],11,23,19,23,21,36,11,37,9,36);
+  P(A[3],14,24,19,24,21,36,14,36);
+  S(18,24,20,36,A[1]);S(11,26,10,34,A[3]);R(10,36,10,1,A[1]);
+  if(d){R(18,29,1,1,A[5]);R(19,33,1,1,A[5]);R(21,34,1,2,A[4])}
+ }
+ P(A[0],11,10,18,10,22,15,21,23,22,29,20,31,10,31,9,28,10,22,9,14);
+ P(A[2],12,11,18,11,21,15,20,22,21,29,11,29,10,23,10,13);
+ P(A[3],15,12,19,13,21,16,20,24,21,27,18,29,16,26,17,20);
+ P(A[1],11,15,15,17,17,23,20,25,18,28,12,27,10,22);
+ R(20,16,1,8,A[1]);S(18,12,21,16,A[4]);
+ if(!fem){R(11,29,10,1,A[1]);R(12,30,8,1,A[0]);R(17,29,3,1,A[2])}
+ else {R(11,24,10,1,A[1]);R(18,25,2,1,A[4]);R(19,29,1,3,A[2]);R(12,29,7,2,A[2])}
+ if(d>0){R(18,17,2,1,A[2]);R(19,19,1,3,A[4]);S(17,26,20,23,A[0]);S(17,27,20,24,A[4]);R(19,28,2,1,A[4])}
+ if(d>1){R(19,16,2,1,A[4]);R(18,14,1,3,A[5]);R(21,18,1,3,A[3]);R(12,29,3,1,A[3]);R(13,27,3,1,A[2])}
+ // Воротник, капюшон и плечевые ремни.
+ P(A[1],9,9,13,8,16,10,18,10,19,13,13,14,8,13);
+ S(10,9,14,9,A[4]);S(9,10,13,11,A[3]);S(9,12,15,13,A[2]);
+ if(d)R(17,11,2,1,A[5]);
+ if(bag&&!fem){
+  P(D[0],5,14,8,11,11,12,13,18,11,27,5,27,4,24);
+  P(D[2],6,14,9,13,11,15,10,25,6,25,5,23);
+  R(6,15,3,8,D[3]);R(5,18,5,1,D[0]);R(5,21,5,5,D[1]);R(5,21,5,1,D[4]);R(6,23,3,2,D[2]);
+  S(6,14,9,12,D[4]);S(9,13,13,11,D[0]);R(12,11,5,2,D[0]);R(13,11,3,1,D[3]);S(16,12,18,17,D[0]);R(17,16,1,6,D[1]);S(17,22,11,25,D[0]);
+  if(d){R(7,18,2,2,'#ab8757');R(6,16,3,1,D[4]);R(5,24,1,1,D[4]);R(17,15,1,1,'#b59879')}
+ }
+ // Ближняя рука согнута в локте, кисть рядом с карманом.
+ P(A[0],12,12,16,13,16,19,19,23,18,26,15,27,10,22,10,17);
+ P(A[2],12,13,15,14,15,20,18,23,16,25,11,21,11,15);
+ P(A[3],12,13,15,13,15,19,13,21,11,20,12,16);
+ S(13,21,16,24,A[3]);S(12,13,14,13,A[4]);R(15,14,1,4,A[4]);R(16,20,1,2,A[4]);
+ if(d){S(12,19,14,20,A[1]);S(13,22,15,22,A[4]);R(14,15,1,3,A[4]);R(11,15,1,2,A[2]);S(15,25,18,23,A[1]);R(18,24,1,1,L[3])}
+ if(d>1){R(13,14,2,1,A[5]);R(13,16,1,2,A[4]);R(12,18,2,1,A[2]);R(11,20,2,1,A[4]);R(16,23,1,1,A[4]);R(16,25,2,1,A[0])}
+ if(fem&&bag){
+  S(16,12,10,24,D[0]);S(17,12,11,24,D[3]);R(7,23,7,7,D[0]);R(8,24,5,5,D[3]);R(8,26,5,1,D[1]);R(9,24,4,1,D[4]);R(10,26,1,2,'#e2bd80')
+ }
+ if(who.scarf||fem){
+  let U=ramp(who.scarf||'#e8be76');R(13,9,6,3,U[2]);R(12,9,6,1,U[4]);R(16,11,4,1,U[3]);R(18,12,2,6,U[2]);S(18,12,19,16,U[4])
+ }
+
+ if(who.arm){
+  P(A[0],12,12,15,12,16,17,15,26,14,29,10,29,10,22);
+  P(A[2],12,13,15,13,15,20,14,27,11,27,11,18);
+  R(12,14,2,6,A[3]);R(12,22,2,5,A[3]);R(11,27,4,1,A[1]);R(11,29,3,3,L[2]);R(12,29,2,2,L[3]);
+  if(d){R(13,13,2,1,A[4]);R(14,15,1,4,A[4]);S(11,20,14,21,A[1]);R(13,23,1,3,A[4]);R(12,28,2,1,A[2])}
+  if(who.arm===2){
+   S(12,31,10,35,D[0]);S(13,31,15,35,D[0]);
+   R(8,34,10,9,D[0]);R(9,35,8,7,D[3]);R(9,35,8,1,D[4]);R(10,36,1,6,D[2]);R(12,36,2,1,D[4])
+  }
+ }
+ // Масштабируем торс от шеи к поясу, сохраняя подошвы на нижней строке.
+ g.imageSmoothingEnabled=false;
+ const shift=H-9;
+ for(let y=6+shift;y<56;y++){
+  let sy=y>=30?y:round(6+(y-6-shift)*24/(24-shift));
+  let grow=round((build-(fem?.6:0))*(sy<31?1:sy<51?.66:0));
+  g.drawImage(body,0,sy,32,1,-grow*2, y,32+grow*4,1)
+ }
+ const map=heads[H],w=map[0].length,hx=round(17.5-w/2);
+ const cc={a:T[0],b:T[3],c:T[4],s:L[3],f:L[5],d:fem?L[2]:L[1],e:L[2],k:'#29212a'};
+ if(fem){
+  const x=hx-1;
+  polygon(g,T[0],x+1,2,x+5,2,x+5,H+3,x+1,H+5,x-2,H+4,x,H-1);
+  line(g,x+1,3,x,H+3,T[3]);line(g,x+2,4,x+2,H+2,T[4]);rect(g,x-1,H+2,2,2,T[2])
+ }
+ for(let y=0;y<H;y++)for(let x=0;x<w;x++){let key=map[y][x];if(cc[key])rect(g,hx+x,y,1,1,cc[key])}
+ if(d<1){for(let y=0;y<H;y++)for(let x=0;x<w;x++)if('kef'.includes(map[y][x]))rect(g,hx+x,y,1,1,L[3])}
+ if(d>1&&H>=9){rect(g,hx+w-3,H-3,1,1,L[4]);rect(g,hx+2,1,2,1,T[4]);rect(g,hx+3,H-4,1,1,L[3]);if(!fem){rect(g,hx+w-4,H-2,2,1,L[2]);rect(g,hx+w-3,H-1,1,1,L[1])}}
+ if(who.cap){
+  let B=ramp(who.cap);rect(g,hx+1,0,w-3,2,B[2]);rect(g,hx,1,w-1,2,B[3]);rect(g,hx-1,3,w+1,1,B[0]);rect(g,hx,2,w-2,1,B[4])
+ }
+ const pix=g.getImageData(0,0,32,56),p=pix.data;
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue;
+  let x=(i/4)%32,y=Math.floor(i/128);
+  let border=!p[i-1]||!p[i+7]||!p[i-125]||!p[i+131];
+  let a=border?[0,.32,.89][edge]:0;
+  if(y<H&&x>=17&&y>1)a*=.62;
+  let values=tint(p[i],p[i+1],p[i+2],grade,night);
+  for(let k=0;k<3;k++){
+   let v=values[k]*(1-a)+[15,19,27][k]*a;
+   if(d===0)v=round(v/48)*48+5;else if(d===1)v=round(v/20)*20;
+   p[i+k]=v;
+  }
+ }
+ g.putImageData(pix,0,0);
+ if(who.flip??state.flip){let f=canvas(32,56),ctx=f.getContext('2d');ctx.translate(32,0);ctx.scale(-1,1);ctx.drawImage(out,0,0);return f}
+ return out
+}
+// Пиксельная надпись на путевой стене и логотип.
+const abc={
+ M:[17,27,31,21,17,17,17],E:[31,16,16,30,16,16,31],T:[31,4,4,4,4,4,4],R:[30,17,17,30,20,18,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],U:[17,17,17,17,17,17,14],N:[17,17,25,21,19,17,17],K:[17,18,20,24,20,18,17],
+ А:[14,17,17,31,17,17,17],Б:[31,16,16,30,17,17,30],В:[30,17,17,30,17,17,30],Д:[7,5,5,5,9,31,17],Ё:[10,0,31,16,30,16,31],И:[17,17,19,21,25,17,17],Н:[17,17,17,31,17,17,17],Р:[30,17,17,30,16,16,16],У:[17,17,17,15,1,17,14],Х:[17,17,10,4,10,17,17],Ч:[17,17,17,15,1,1,1],Ш:[21,21,21,21,21,21,31],Ы:[17,17,17,25,21,21,25],
+ '6':[14,16,16,30,17,17,14],'1':[4,12,4,4,4,4,14],'7':[31,1,2,4,8,8,8],'9':[14,17,17,15,1,1,14]
+};
+Object.assign(abc,{О:abc.O,М:abc.M,Е:abc.E,К:abc.K});
+function printPx(g,x,y,str,c,thick=0){
+ for(let ch of str){
+  (abc[ch]||[]).forEach((bits,y0)=>{for(let i=0;i<5;i++)if(bits&16>>i)rect(g,x+i,y+y0,1+thick,1,c)});
+  x+=6+thick
+ }
+}
+function logo(){
+ let el=$('logo');el.width=78;el.height=11;const g=el.getContext('2d');
+ const mark=['11000000011','11100000111','11110001111','11111011111','11011111011','11001110011','11000100011','11000000011','11000000011','00000000000','11111111111'];
+ mark.forEach((r,y)=>[...r].forEach((v,x)=>{if(+v)rect(g,x,y,1,1,'#ffbd55')}));
+ printPx(g,16,2,'METROPUNK','#f3f1e9',1)
+}
+function station(W,H,base,night,m){
+ const bg=canvas(W,H),g=bg.getContext('2d'),cx=Math.floor(W/2);
+ const R=(...args)=>rect(g,...args),L=(...args)=>line(g,...args);
+ let seed=13;
+ function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ let floor=base-(m===2?21:11),ceiling=floor-56;
+ function grad(y,h,...cols){let v=g.createLinearGradient(0,y,0,y+h);cols.forEach((c,i)=>v.addColorStop(i/(cols.length-1),c));R(0,y,W,h,v)}
+ function glow(x,y,w,h,c){
+  g.save();g.translate(x,y);g.scale(w,h);let a=g.createRadialGradient(0,0,0,0,0,1);
+  a.addColorStop(0,c);a.addColorStop(1,'#00000000');R(-1,-1,2,2,a);g.restore()
+ }
+ R(0,0,W,H,'#17282b');
+ // Керамическая плитка, каменный цоколь и пол платформы.
+ for(let y=ceiling;y<floor;y+=6)for(let x=cx-Math.ceil(W/24)*12-6;x<W;x+=12){
+  R(x,y,12,6,'#4f6866');R(x+1,y+1,11,5,['#778985','#80918a','#758887','#82948c','#79908c'][Math.floor(rand()*5)]);
+  R(x+1,y+1,10,1,'#b6bfa52b');R(x+1,y+5,11,1,'#33484726');
+ }
+ grad(ceiling,56,'#131f2bd9','#42646130','#314b491f','#172f35a1');
+ R(0,floor-15,W,15,'#30474c');
+ for(let x=cx-Math.ceil(W/36)*18;x<W;x+=18){
+  R(x+1,floor-14,17,11,rand()>.5?'#435a5a':'#3d5355');
+  L(x+3,floor-12,x+10,floor-5,'#cadad80f')
+ }
+ R(0,floor-25,W,2,'#633f31');R(0,floor-25,W,1,'#d59859');
+ R(0,floor-15,W,1,'#223439');R(0,floor-14,W,1,'#708175');
+ R(0,floor-3,W,3,'#17282d');
+ // Потолок с ребрами, кабелями и линейными светильниками.
+ R(0,0,W,Math.max(0,ceiling+1),'#162428');
+ for(let y=ceiling-4;y>0;y-=9){
+  R(0,y-5,W,4,'#344548');R(0,y-5,W,1,'#556160');R(0,y-1,W,1,'#0f2024');
+  for(let x=0;x<W;x+=19)R(x,y-4,1,3,'#223638')
+ }
+ R(0,ceiling-3,W,3,'#34494a');R(0,ceiling-3,W,1,'#667574');R(0,ceiling-1,W,2,'#102027');
+ for(let x=cx-Math.ceil(W/152)*76;x<W+38;x+=76){
+  R(x-29,ceiling-5,58,5,'#212d33');R(x-26,ceiling-4,52,2,'#bdd2c5');R(x-25,ceiling-4,50,1,'#fffbd1');
+  R(x-26,ceiling-1,52,1,'#81988d');
+  glow(x,ceiling+7,47,60,'#fffdd954');glow(x,ceiling-3,34,6,'#fffec980')
+ }
+ R(0,ceiling+2,W,1,'#071f2366');
+ // Пиксельный фон для проверки контраста, без претензии на обмер станции.
+ let sx=cx-73,ty=ceiling+11;
+ const inscription=(x,y,t)=>{printPx(g,x+1,y+1,t,'#1a2d35');printPx(g,x,y,t,'#f7e8ba')};
+ if(cx>=72&&m!==1){
+  inscription(sx+17,ty,'НОВЫЕ');inscription(sx+5,ty+10,'ЧЕРЁМУШКИ');
+  oval(g,sx+9,ty+3,5,5,'#d57832');printPx(g,sx+7,ty,'6','#fff3ce')
+ }
+ // Схема линии в рамке и щит с направлением выхода.
+ function map(x,y){
+  R(x+1,y+1,19,28,'#13262d88');R(x,y,19,28,'#23373a');R(x+1,y+1,17,26,'#d2cfb2');R(x+2,y+2,15,3,'#506567');R(x+3,y+3,6,1,'#f1ddbc');
+  L(x+3,y+11,x+9,y+17,'#b55e46');L(x+9,y+17,x+9,y+22,'#b55e46');L(x+4,y+20,x+14,y+10,'#41828b');
+  L(x+3,y+15,x+15,y+15,'#c59246');L(x+11,y+8,x+11,y+13,'#59855e');L(x+11,y+13,x+15,y+17,'#59855e');
+  for(let [a,b] of [[9,15],[11,13],[7,15]]){R(x+a-1,y+b-1,3,3,'#635f59');R(x+a,y+b,1,1,'#efeac8')}
+  R(x+3,y+24,12,1,'#8a8980')
+ }
+ if(cx>=65&&m!==1)map(cx+50,ceiling+16);
+ function exitSign(x,y){
+  R(x+3,y-9,1,10,'#15282f');R(x+38,y-9,1,10,'#17262b');R(x,y,43,12,'#111e24');R(x,y,43,1,'#445451');R(x+32,y+2,10,9,'#dfb45c');
+  printPx(g,x+2,y+3,'ВЫХОД','#ebedce');L(x+34,y+6,x+39,y+6,'#233239');L(x+37,y+4,x+39,y+6,'#233239');L(x+37,y+8,x+39,y+6,'#233239')
+ }
+ if(m!==1)exitSign(cx+23,ceiling+1);
+ grad(floor,H-floor,'#2b4145','#5f716e','#879184','#3f5153');
+ for(let x=cx-Math.ceil(W/48)*24;x<W;x+=24){R(x,floor,1,H-floor,'#1b363854');R(x+1,floor,1,H-floor,'#b6c7ad34')}
+ for(let y=floor+4;y<H;y+=7)R(0,y,W,1,'#152c374a');
+ for(let x=0;x<W*1.7;x++)R(rand()*W,floor+rand()*(H-floor),1+rand()*4,1,rand()>.5?'#d5d5b717':'#0415201a');
+ glow(cx,base-2,46,14,'#ffedb940');
+ // Светлый камень на колоннах, гранитный плинтус.
+ function column(x){
+  let y=ceiling-2;R(x-11,y,26,63,'#0d202043');R(x-9,y,19,62,'#283939');
+  for(let i=0;i<17;i++)R(x-8+i,y+1,1,60,['#687976','#939d8d','#c2c0a4','#a9ae97','#aeb29c','#b5b7a0','#b8baa3','#bec1a7','#c8c9ab','#bebea2','#b9b89e','#b6b49a','#a2a892','#8b9685','#7e8c7c','#596d66','#424f4d'][i]);
+  for(let j=0;j<15;j++){let a=x-7+round(rand()*10),u=y+round(rand()*53);L(a,u,a+round(rand()*4),u+round(rand()*4),'#516e6630')}
+  for(let u=y+8;u<floor;u+=13){R(x-8,u,17,1,'#46515555');R(x-7,u+1,13,1,'#f8efd431')}
+  R(x-9,y-6,19,10,'#233436');R(x-9,y+3,19,1,'#617573');R(x-10,y-6,21,3,'#85948a');
+  R(x-9,floor-5,19,9,'#213437');R(x-8,floor-4,15,7,'#465954');R(x-7,floor-4,14,1,'#849084');R(x-10,floor+4,21,1,'#15272e')
+ }
+ for(let dx of [-1,1])for(let x=83;x<cx+14;x+=128)column(cx+x*dx);
+ function bench(x,y,w){
+  R(x-2,y+1,w+6,2,'#101a225e');
+  for(let k of [4,w-8]){R(x+k,y-8,4,10,'#13252b');R(x+k+1,y-7,1,8,'#6f7a70');R(x+k-1,y,7,1,'#253234')}
+  R(x,y-12,w,6,'#372e2b');
+  for(let i=0;i<3;i++){R(x,y-12+i*2,w,1,['#b17d4d','#a36b42','#87573e'][i])}
+  R(x-1,y-6,w+2,2,'#573925');R(x-1,y-6,w+2,1,'#c08d5d');R(x,y-4,w,1,'#16282c');
+  for(let k of [1,w-3]){R(x+k,y-13,2,9,'#303f3d');R(x+k,y-13,1,7,'#919987')}
+ }
+ if(m!==1)bench(cx-61,floor+4,35);
+ for(let n=1;n<=Math.ceil(W/256);n++){bench(cx+108+(n-1)*128,floor+4,43);map(cx-122-(n-1)*128,ceiling+13)}
+ let edge=H-7;
+ R(0,edge-3,W,2,'#d7ad58');R(0,edge-2,W,1,'#af874b');
+ for(let x=0;x<W;x+=3)R(x,edge-3,1,1,'#ffe099');
+ R(0,edge,W,1,'#b2b093');R(0,edge+1,W,3,'#394242');R(0,edge+2,W,1,'#5c6960');R(0,edge+4,W,4,'#0e1c22');
+ for(let x=cx%12;x<W;x+=12)R(x,edge,1,3,'#1b3034');
+ const im=g.getImageData(0,0,W,H),p=im.data;
+ for(let i=0;i<p.length;i+=4){
+  let x=i/4%W,y=Math.floor(i/4/W),dx=Math.abs((x-cx)/cx),dy=(y-H*.55)/H;
+  let k=1.03-.37*dx**2-.44*dy*dy,noise=rand()*6-3;
+  if(night){
+   let a=(p[i]*.3+p[i+1]*.55+p[i+2]*.15),t=Math.pow(Math.max(0,1-Math.abs(x-cx-25)/68),2);
+   let beam=Math.max(0,1-Math.abs(y-ceiling)/70);
+   p[i]=a*(.32+t*beam*1.3)*k+noise+6;p[i+1]=a*(.22+t*beam*.14)*k+noise;p[i+2]=a*(.25-t*beam*.04)*k+noise+7;
+  }else{p[i]=p[i]*k+noise;p[i+1]=p[i+1]*k+noise;p[i+2]=p[i+2]*k+noise+2}
+ }
+ g.putImageData(im,0,0);
+ if(night){for(let x=cx+23;x<W+20;x+=128){R(x-4,ceiling-5,9,3,'#c84929');R(x-3,ceiling-4,7,1,'#ffbb71');glow(x,ceiling-3,30,23,'#f64b1b99')}}
+ return bg
+}
+function posed(st,who={},night=0,p=0){
+ const src=passenger(st,{...who,flip:false},night), c=canvas(64,56),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ if(p===0)g.drawImage(src,16,0);
+ if(p===1){
+  g.drawImage(src,0,0,32,31,16,0,32,31);
+  for(let y=31;y<56;y++){
+   let t=(y-31)/24;
+   g.drawImage(src,15,y,12,1,31+Math.round(t*9),y,12,1);
+   g.drawImage(src,0,y,15,1,16-Math.round(t*8),y,15,1);
+  }
+ }
+ if(p===2){
+  // Same torso, seated with thighs horizontal and shins vertical.
+  g.drawImage(src,0,0,32,31,12,10,32,31);
+  g.save();g.translate(24,47);g.rotate(-Math.PI/2);g.drawImage(src,8,31,14,12,0,0,14,12);g.restore();
+  g.drawImage(src,7,43,19,13,25,43,19,13);
+ }
+ if(p===3){
+  g.save();g.translate(4,56);g.rotate(-Math.PI/2);g.drawImage(src,0,0);g.restore();
+  // Align actual opaque bottom to the platform, not the transparent frame.
+  const pixels=g.getImageData(0,0,64,56).data;let bottom=0;
+  for(let y=0;y<56;y++)for(let x=0;x<64;x++)if(pixels[(y*64+x)*4+3])bottom=y;
+  const tmp=canvas(64,56);tmp.getContext('2d').drawImage(c,0,0);g.clearRect(0,0,64,56);g.drawImage(tmp,0,55-bottom);
+ }
+ if(who.flip??state.flip){let f=canvas(64,56),q=f.getContext('2d');q.translate(64,0);q.scale(-1,1);q.drawImage(c,0,0);return f}return c;
+}
+
+const presets={edge:['Нет','Мягкий','Тёмный'],detail:['Низкая','Средняя','Высокая'],grade:['Матовая','Обычная','Яркая']};
+const figures=['Худощавое','Стройное','Обычное','Крепкое','Крупное'];
+function group(id,labels,fn,ico=[],short=false){
+ $(id).innerHTML=labels.map((s,n)=>'<button type="button" data-n="'+n+'" aria-label="'+s+'" title="'+s+'">'+(ico[n]?icon(ico[n]):'')+(short?'':'<span>'+s+'</span>')+'</button>').join('');
+ $(id).onclick=e=>{let b=e.target.closest('button');if(b){fn(Number(b.dataset.n));refresh()}}
+}
+function mark(id,n){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+function toggle(id,v){$(id).setAttribute('aria-pressed',String(v))}
+group('modes',['Один','Сравнить позы','Толпа · 18'],i=>{mode=i;spot=false;study=false},['man','two','crowd']);
+group('lighting',['Обычный свет','Аварийный свет'],i=>lighting=i,['sun','moon'],true);
+group('person',['Куртка','Пальто'],i=>state.person=i);
+for(let k of ['edge','detail','grade'])group(k,presets[k],i=>selected()[k]=i);
+for(let k of ['head','build'])$(k).oninput=()=>{selected()[k]=Number($(k).value);refresh()};
+$('pack').onchange=()=>{state.pack=$('pack').checked;refresh()};
+$('coat').innerHTML=inks.map((c,i)=>'<button data-n="'+i+'" aria-label="'+names[i]+'" title="'+names[i]+'" style="--sw:'+c+'"></button>').join('');
+$('coat').onclick=e=>{let b=e.target.closest('button');if(b){state.coat=Number(b.dataset.n);refresh()}};
+$('styles').innerHTML=poses.map((name,i)=>'<button class="style" data-n="'+i+'"><canvas width="64" height="56" aria-hidden="true"></canvas><span class="copytext"><strong>'+name+'</strong><small></small></span></button>').join('');
+function choose(i){pose=i;refresh()}
+$('styles').onclick=e=>{let b=e.target.closest('button');if(b)choose(Number(b.dataset.n))};
+$('reset').onclick=()=>{state.styles[state.idx]=copy(initialStyles[state.idx]);refresh();toast('Стиль '+letters[state.idx]+' восстановлен')};
+$('flip').onclick=()=>{state.flip=!state.flip;refresh()};
+$('gridBtn').onclick=()=>{grid=!grid;refresh()};
+$('plain').onclick=()=>{plain=!plain;refresh()};
+$('study').onclick=()=>{study=!study;refresh()};
+$('spot').onclick=()=>{spot=!spot;refresh()};
+$('minus').onclick=()=>{zoom[mode]=Math.max(0,zoom[mode]-1);refresh()};
+$('plus').onclick=()=>{zoom[mode]=Math.min(2,zoom[mode]+1);refresh()};
+$('readout').onclick=()=>{zoom[mode]=1;refresh()};
+let timer;
+function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2300)}
+function refresh(){
+ let s=selected();
+ mark('styles',pose);mark('person',state.person);mark('modes',mode);mark('lighting',lighting);mark('coat',state.coat);
+ for(let k of ['edge','detail','grade'])mark(k,s[k]);
+ for(let k of ['head','build']){let el=$(k);el.value=s[k];el.style.setProperty('--v',((s[k]-Number(el.min))*100/(Number(el.max)-Number(el.min)))+'%')}
+ $('headVal').textContent=s.head+' px';$('buildVal').textContent=figures[s.build+2];$('active').textContent=letters[state.idx];
+ $('pack').checked=state.pack;$('packName').textContent=state.person?'Сумка':'Рюкзак';$('colorName').textContent=names[state.coat];
+ [...$('coat').children].forEach((b,i)=>b.innerHTML=i===state.coat?icon('check'):'');
+ [...$('styles').children].forEach((b,i)=>{
+  let ctx=b.querySelector('canvas').getContext('2d');ctx.clearRect(0,0,64,56);ctx.drawImage(posed(selected(),{},0,i),0,0);
+  b.querySelector('small').textContent=''
+ });
+ toggle('flip',state.flip);toggle('plain',plain);toggle('gridBtn',grid);toggle('spot',spot);
+ $('spot').hidden=mode!==2;$('gridBtn').hidden=mode!==0;$('study').hidden=true;toggle('study',study);
+ $('grid').hidden=!grid||mode!==0;$('minus').disabled=zoom[mode]===0;$('plus').disabled=zoom[mode]===2;
+ $('tip').textContent=[
+ 'Один персонаж в стиле «Графика». Выбери позу под сценой.',
+ 'Четыре позы одного персонажа. Нажми на фигуру для выбора позы.',
+ 'Здесь 18 вариаций одной позы. Попробуй отыскать своего пассажира, затем нажми «Найти».'
+ ][mode];
+ $('art').classList.toggle('compare',mode===1);
+ $('art').setAttribute('aria-label',['Пассажир в профиль','Три варианта одной фигуры','Группа из 18 пассажиров'][mode]+(plain?' на прозрачном фоне':' на платформе'));
+ try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}
+ repaint()
+}
+let cacheKey='',cache=null,slots=[];
+const groupLayout=[
+ // положение по ширине, глубина, рост, одежда, пол, направление, волосы, тон кожи, ширина, аксессуары
+ [4,-7,54,3,0,0,1,0,1,1],[10,7,51,5,1,0,3,1,-1,0],[15,-9,57,4,0,1,2,3,1,2],
+ [21,3,56,2,0,1,3,1,-1,1],[24,-12,51,6,1,0,0,0,0,0],[30,9,54,1,1,0,1,3,0,1],
+ [38,-6,59,3,0,1,0,0,1,0],[42,5,52,4,1,1,2,3,1,2],[47,-10,54,6,0,0,3,2,-1,1],
+ [54,1,56,-1],[61,-9,53,2,1,0,1,3,-1,0],[66,7,57,1,0,1,2,1,2,2],
+ [70,-8,55,3,1,1,3,0,0,1],[75,5,51,0,1,0,4,1,-1,0],[79,-8,58,6,0,0,3,2,1,1],
+ [86,9,54,5,0,1,1,0,0,2],[91,-8,52,4,1,0,0,3,-1,1],[96,1,59,3,0,1,2,1,0,0]
+];
+function makeScene(W,H,m,neutral,night,focus=false){
+ const c=canvas(W,H),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const cx=Math.floor(W/2),base=m===2?Math.min(H-22,Math.floor(H*.55)+39):Math.min(H-(m===1?13:9),Math.floor(H/2)+31);
+ let key=[W,H,base,night,m].join('-');
+ if(neutral){
+  for(let y=0;y<H;y+=5)for(let x=0;x<W;x+=5)rect(g,x,y,5,5,((x+y)%10)?'#344049':'#2a353d')
+ }else{
+  if(cacheKey!==key){cacheKey=key;cache=station(W,H,base,night,m)}
+  g.drawImage(cache,0,0)
+ }
+ let people=[];
+ function add(x,y,h,st,who={},isMain=false){
+  x=round(x);y=round(y);let w=round(h*32/56);
+  people.push({x,y,h,w,st,who,isMain})
+ }
+ if(m===0)add(cx,base,56,selected(),{},true);
+ if(m===1){slots=[0,1,2,3].map(i=>round(W*(i+.5)/4));slots.forEach((x,i)=>add(x,base,56,selected(),{pose:i},i===pose))}
+ if(m===2){
+  groupLayout.forEach(([q,dy,h,k,fem,flip,hair,skin,build,item],i)=>{
+   const x=round(q*(W-14)/100+7);
+   if(k===-1)add(x,base,56,selected(),{},true);
+   else add(x,base+dy,h,{...selected(),build:clamp(selected().build+build,-2,2)},
+   {coat:k,fem:!!fem,bag:item===1,flip:!!flip,hair,skin,cap:item===2?['#884338','#5e596c','#aa8049'][i%3]:null,
+    arm:[0,3,7,10,11,14,15,17].includes(i)?([7,15].includes(i)?2:1):0,step:[-1,0,1,2][i%4],scarf:i%4===2?'#97543d':null,pants:['#47576b','#38404f','#4e4b43','#555962'][i%4]})
+  });
+  people.sort((a,b)=>a.y-b.y)
+ }
+ if(!neutral)for(let o of people){
+  oval(g,o.x-1,o.y,13,2,'#0f192041');oval(g,o.x,o.y,10,1,'#0d111a73');
+  oval(g,o.x+2,o.y,6,0,'#16161866')
+ }
+ people.forEach(({x,y,h,w,st,who,isMain},i)=>{
+  let sprite=posed(st,who,night,who.pose??(isMain?pose:0));w=round(h*64/56);
+  if(focus&&!isMain)g.globalAlpha=.32;
+  g.drawImage(sprite,x-round(w/2),y-h,w,h);g.globalAlpha=1;
+  if(m===1){
+   rect(g,x-6,y+1,13,11,isMain?'#ffbd55':'#17242a');printPx(g,x-(study&&i===2?5:2),y+3,String(i+1),isMain?'#191d21':'#e5e7d9')
+  }
+  if(m===2&&isMain&&focus)for(let j=0;j<4;j++)rect(g,x-3+j,y-h-7+j,7-2*j,1,'#ffcc54')
+ });
+ return c
+}
+function repaint(){
+ let el=$('stage'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+ let z=zoom[mode],ratio=w/h;
+ let H=mode===2?Math.max([197,149,116][z],Math.ceil([398,332,282][z]/ratio)):[129,96,76][z];
+ let W=round(H*ratio);
+ if(mode===1&&W<256){W=256;H=round(W/ratio)}
+ let scene=makeScene(W,H,mode,plain,lighting,spot);
+ let dest=$('art');dest.width=W;dest.height=H;dest.getContext('2d').drawImage(scene,0,0);
+ $('readout').textContent=(w/W).toFixed(1).replace('.',',')+'×';
+ $('readout').setAttribute('aria-label','Масштаб '+$('readout').textContent+'. Вернуть исходный масштаб');
+ $('grid').style.backgroundSize=(100/W)+'% '+(100/H)+'%'
+}
+$('art').onclick=e=>{
+ if(mode!==1)return;
+ const r=$('art').getBoundingClientRect(),x=(e.clientX-r.left)*$('art').width/r.width;
+ let distances=slots.map(c=>Math.abs(x-c));let i=distances.indexOf(Math.min(...distances));choose(i)
+};
+function show(title,html){
+ $('dialogTitle').textContent=title;$('payload').innerHTML=html;
+ if(!$('dlg').open)$('dlg').showModal()
+}
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&e.clientX>0){let r=$('dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dlg').close()}});
+function recipe(){
+ let s=selected();
+ return 'Metropunk. Помоги доработать приложенный автономный HTML-редактор. Сохрани пиксельную сетку 32 × 56, рост 56 px (1,75 м), вид сбоку, без сглаживания. Выбран стиль '+letters[state.idx]+' «'+styleNames[state.idx]+'». Голова '+s.head+' px, телосложение '+figures[s.build+2].toLowerCase()+', контур '+presets.edge[s.edge].toLowerCase()+', детализация '+presets.detail[s.detail].toLowerCase()+', палитра '+presets.grade[s.grade].toLowerCase()+'. '+(state.person?'Пальто':'Куртка')+', '+inks[state.coat]+', '+(state.pack?(state.person?'сумка':'рюкзак'):'без сумки')+', профиль '+(state.flip?'влево':'вправо')+'.\n\nПараметры выбранного стиля\n'+JSON.stringify({style:s,person:state.person,coat:state.coat,pack:state.pack,flip:state.flip})+'\n\nПредложи одно точечное изменение, которое улучшит читаемость силуэта в толпе. Покажи только изменяемый фрагмент JavaScript и место замены. Не подключай внешние библиотеки или генерацию изображений.'
+}
+$('openCode').onclick=()=>{
+ show('Для Instant','<p>Скопируй текст и приложи HTML с текущими настройками из меню «Экспорт». Последнюю фразу можно заменить своей задачей.</p><textarea id="prompt" spellcheck="false" aria-label="Запрос для чата"></textarea><button class="primary" id="clip">'+icon('copy')+'Скопировать текст</button>');
+ $('prompt').value=recipe();$('clip').onclick=async()=>{
+  let t=$('prompt');let ok=false;
+  try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}
+  $('clip').textContent=ok?'Скопировано':'Текст выделен. Выбери «Скопировать»'
+ }
+};
+function png(c,name){
+ let url=c.toDataURL('image/png');let filename='Metropunk_'+name+'.png';
+ show('PNG готов','<p>Размер '+c.width+' × '+c.height+' px. Если файл не скачался, удерживай картинку для сохранения или нажми на ссылку.</p><img id="fileImage" alt="Результат экспорта"><a id="filelink">Скачать PNG</a>');
+ $('fileImage').src=url;$('fileImage').style.width=(c.width<110?c.width*4:Math.min(406,c.width))+'px';
+ let a=$('filelink');a.href=url;a.download=filename;
+ c.toBlob(blob=>{if(!blob||!a.isConnected)return;let u=URL.createObjectURL(blob);a.href=u;a.click();setTimeout(()=>{a.href=url;URL.revokeObjectURL(u)},30000)},'image/png')
+}
+function offline(){
+ const doc=document.documentElement.cloneNode(true);
+ doc.querySelectorAll('script:not(#initial)').forEach(el=>{if(el.src||!el.textContent.includes('function passenger('))el.remove()});
+ doc.querySelectorAll('link,iframe').forEach(el=>el.remove());
+ doc.querySelector('#initial').textContent=JSON.stringify(state);
+ doc.querySelector('#dlg').removeAttribute('open');doc.querySelector('#payload').replaceChildren();
+ doc.querySelector('#toast').hidden=true;
+ const b=new Blob(['<!DOCTYPE html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(b);
+ show('Редактор HTML','<p>В копии сохранены облик и параметры персонажа. Открой скачанный файл в браузере.</p><a id="filelink">Скачать HTML</a>');
+ const a=$('filelink');a.href=url;a.download='Metropunk_Character.html';a.click();
+ $('dlg').addEventListener('close',()=>setTimeout(()=>URL.revokeObjectURL(url),15000),{once:true})
+}
+$('export').onclick=()=>{
+ let list=[['man','Спрайт PNG','Одна фигура на прозрачном фоне · 64 × 56 px'],['two','Четыре позы PNG','Четыре кадра по 64 × 56 px · без промежутков'],['crowd','Сцена PNG','Текущий вид в увеличении 4×, без сетки'],['file','Редактор HTML','Автономная копия с четырьмя позами']];
+ show('Экспорт','<div id="exportList">'+list.map(([id,a,b],i)=>'<button class="choice" data-n="'+i+'">'+icon(id)+'<span class="copytext"><b>'+a+'</b><small>'+b+'</small></span></button>').join('')+'</div><p>Для спрайтов сохраняются исходные цвета. Аварийное освещение видно только на снимке сцены.</p>');
+ $('exportList').onclick=e=>{
+  let b=e.target.closest('button');if(!b)return;
+  switch(Number(b.dataset.n)){
+   case 0:png(posed(selected(),{},0,pose),'Pose_'+pose);break;
+   case 1:{let c=canvas(256,56),g=c.getContext('2d');poses.forEach((s,i)=>g.drawImage(posed(selected(),{},0,i),i*64,0));png(c,'Poses');break}
+   case 2:{let a=$('art'),c=canvas(a.width*4,a.height*4),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(a,0,0,c.width,c.height);png(c,'Scene');break}
+   case 3:offline();break
+  }
+ }
+};
+logo();refresh();
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(repaint).observe($('stage'));
+else window.addEventListener('resize',repaint)
+</script>
+</body></html>
