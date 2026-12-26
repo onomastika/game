@@ -1,0 +1,17 @@
+{
+  "name": "metropunk-engine",
+  "version": "0.3.3",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "tsc && node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.5",
+    "phaser": "^3.90.0",
+    "typescript": "^5.8.3"
+  }
+}
