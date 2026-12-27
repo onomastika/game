@@ -1,0 +1,72 @@
+[
+  {
+    "side": "left",
+    "who": "vera",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "left",
+    "who": "oleg",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "left",
+    "who": "nina",
+    "variants": 112,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "left",
+    "who": "lev",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "left",
+    "who": "ira",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "right",
+    "who": "vera",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "right",
+    "who": "oleg",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "right",
+    "who": "nina",
+    "variants": 112,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "right",
+    "who": "lev",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  },
+  {
+    "side": "right",
+    "who": "ira",
+    "variants": 48,
+    "centerHits": 8,
+    "interrupted": true
+  }
+]
