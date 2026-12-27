@@ -1,6 +1,6 @@
 # Possession P1.1 — Integration 0.9.6 (candidate)
 
-Base: main at 201239ad161fbd5b8ea80f8030930ac59c26da12 (L7.6 rest poses). Exact base index blob b7d01ec953567c4a6992f2762e422a5bec3a9bcc. No new engine, no second simulation, no new asset files or external requests. The flat Canvas view is preserved and is not redrawn while the first-person overlay is open; existing Phaser update and story clock continue.
+Updated candidate P1.1 + U2 on main e6ee4eb24691b7d369f2ddde6d7c57d0e6861d27 (L7.7c). Exact base index blob 0549f32261b9525d13f8bb26313b4c92060fc602. No new engine, no second simulation, no new asset files or external requests. The flat Canvas view is preserved and is not redrawn while the first-person overlay is open; existing Phaser update and story clock continue.
 
 ## How to use
 
@@ -11,7 +11,7 @@ Base: main at 201239ad161fbd5b8ea80f8030930ac59c26da12 (L7.6 rest poses). Exact 
 
 ## Integration decisions
 
-- Existing five IDs: vera / oleg / nina / lev / ira. Uses the loaded T6.3f banks and L7.6 pose atlas (no duplicate PNGs). Pose eye heights are approximate, not new canonical character measurements.
+- Existing five IDs: vera / oleg / nina / lev / ira. Uses the loaded T6.3f banks and L7.7c pose atlas (shared rest cell anchors; microgesture overlay remains strategic-only pending U3) (no duplicate PNGs). Pose eye heights are approximate, not new canonical character measurements.
 - Camera observes platform, approach stair and vestibule; these first-person faces are a simplified projection of the current game's platform width/depth, pillars, benches, native stair paths and vestibule extent. It is not a final textured 3D reproduction. Train interiors and other zones explicitly show an unsupported-zone message; no fabricated substitute.
 - Manual control is restricted to an idle living survivor on the platform **after the camp handoff**, with time running. Job, supply visit, shelter move, recipient of a delivery, pending conflict and dead/end state block acquisition. Existing AI does not assign a new job or supply/shelter task to the actively possessed resident. Control uses the original platform clearance and checks current resident occupancy. Other residents retain their existing path logic; reciprocal avoidance of a manually controlled moving actor has not been redesigned.
 - The authoritative camp position is updated inside yo() by the existing Phaser update loop, not by the camera. No teleport on release. Lease revoked on pause, focus loss, disconnect/expiry (450 ms), mode change, actor change, story reset or invalidation. No global movement key capture. Time acceleration affects the story clock; manual walking uses bounded real frame time. Main game pose and sprite direction remain authoritative.
@@ -22,4 +22,8 @@ Base: main at 201239ad161fbd5b8ea80f8030930ac59c26da12 (L7.6 rest poses). Exact 
 
 Run `node tests/possession-smoke.cjs` from here. The test evaluates the **actual game model** with Phaser startup disabled, not a replacement simulator; asserts leasing, movement via original navigation, release continuity, stale lease/paused revocation, occupancy, automatic work exclusion and geometry alignment. JS syntax verified.
 
-Pending before merge: real Chromium/phone acceptance (browser binary unavailable locally), visibility/depth painter artifacts, actual target device FPS, repeated enter/exit in the real game, portrait touch, stair/vestibule view and service worker update. Do not label this production-complete until visual acceptance. Manual traversal of stairs/vestibules/train is intentionally not implemented in this pass; it requires authoritative 3D traversal support rather than camera-side movement.
+Pending before merge: real Chromium/phone acceptance (Chromium launcher present but executable missing; Playwright binary also missing), visibility/depth painter artifacts, actual target device FPS, repeated enter/exit in the real game, portrait touch, stair/vestibule view and service worker update. Do not label this production-complete until visual acceptance. Manual traversal of stairs/vestibules/train is intentionally not implemented in this pass; it requires authoritative 3D traversal support rather than camera-side movement.
+
+## Unified Geometry U2
+
+Platform, 80 columns and 9 benches now share a frozen canonical geometry registry, consumed by the original renderer, model navigation and first-person mesh. See metropunk/audits/unified-world/u2/REPORT.md. This is static source geometry, not runtime world editing.

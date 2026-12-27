@@ -1,0 +1,353 @@
+{
+  "atlas": {
+    "extracted": 308,
+    "unique": 308,
+    "feetChecks": 228,
+    "width": 1024,
+    "height": 1100,
+    "rgbaBytes": 4505600,
+    "pngBytes": 300123
+  },
+  "walkCells": 640,
+  "renderedCells": 308,
+  "idle": [
+    {
+      "side": "left",
+      "minute": 360,
+      "counts": {
+        "nina": 5,
+        "oleg": 3,
+        "vera": 5,
+        "ira": 3
+      },
+      "activeMinutes": 96,
+      "overlapMinutes": 1,
+      "starts": [
+        {
+          "minute": 15,
+          "who": "nina",
+          "code": 4
+        },
+        {
+          "minute": 26,
+          "who": "oleg",
+          "code": 2
+        },
+        {
+          "minute": 46,
+          "who": "vera",
+          "code": 2
+        },
+        {
+          "minute": 88,
+          "who": "nina",
+          "code": 1
+        },
+        {
+          "minute": 94,
+          "who": "ira",
+          "code": 2
+        },
+        {
+          "minute": 108,
+          "who": "vera",
+          "code": 1
+        },
+        {
+          "minute": 129,
+          "who": "oleg",
+          "code": 1
+        },
+        {
+          "minute": 160,
+          "who": "nina",
+          "code": 7
+        },
+        {
+          "minute": 182,
+          "who": "vera",
+          "code": 2
+        },
+        {
+          "minute": 213,
+          "who": "ira",
+          "code": 1
+        },
+        {
+          "minute": 230,
+          "who": "nina",
+          "code": 1
+        },
+        {
+          "minute": 252,
+          "who": "vera",
+          "code": 1
+        },
+        {
+          "minute": 298,
+          "who": "oleg",
+          "code": 2
+        },
+        {
+          "minute": 310,
+          "who": "nina",
+          "code": 4
+        },
+        {
+          "minute": 325,
+          "who": "vera",
+          "code": 2
+        },
+        {
+          "minute": 352,
+          "who": "ira",
+          "code": 2
+        }
+      ],
+      "seen": {
+        "nina": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10
+        ],
+        "oleg": [
+          2,
+          1
+        ],
+        "vera": [
+          2,
+          1
+        ],
+        "ira": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "minute": 360,
+      "counts": {
+        "nina": 5,
+        "oleg": 5,
+        "ira": 3,
+        "vera": 3
+      },
+      "activeMinutes": 96,
+      "overlapMinutes": 3,
+      "starts": [
+        {
+          "minute": 15,
+          "who": "nina",
+          "code": 4
+        },
+        {
+          "minute": 26,
+          "who": "oleg",
+          "code": 2
+        },
+        {
+          "minute": 94,
+          "who": "ira",
+          "code": 2
+        },
+        {
+          "minute": 101,
+          "who": "nina",
+          "code": 1
+        },
+        {
+          "minute": 106,
+          "who": "vera",
+          "code": 2
+        },
+        {
+          "minute": 121,
+          "who": "oleg",
+          "code": 1
+        },
+        {
+          "minute": 157,
+          "who": "oleg",
+          "code": 2
+        },
+        {
+          "minute": 168,
+          "who": "nina",
+          "code": 7
+        },
+        {
+          "minute": 223,
+          "who": "ira",
+          "code": 1
+        },
+        {
+          "minute": 230,
+          "who": "oleg",
+          "code": 1
+        },
+        {
+          "minute": 237,
+          "who": "vera",
+          "code": 1
+        },
+        {
+          "minute": 250,
+          "who": "nina",
+          "code": 1
+        },
+        {
+          "minute": 307,
+          "who": "oleg",
+          "code": 2
+        },
+        {
+          "minute": 326,
+          "who": "nina",
+          "code": 4
+        },
+        {
+          "minute": 332,
+          "who": "ira",
+          "code": 2
+        },
+        {
+          "minute": 350,
+          "who": "vera",
+          "code": 2
+        }
+      ],
+      "seen": {
+        "nina": [
+          4,
+          5,
+          6,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10
+        ],
+        "oleg": [
+          2,
+          1
+        ],
+        "ira": [
+          2,
+          1
+        ],
+        "vera": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "full": [
+    {
+      "side": "left",
+      "minute": 1440,
+      "observations": 2817,
+      "events": 65,
+      "eligible": [
+        "nina",
+        "oleg",
+        "ira",
+        "vera"
+      ],
+      "gestured": [
+        "nina",
+        "oleg",
+        "ira",
+        "vera"
+      ],
+      "conflicts": 0
+    },
+    {
+      "side": "right",
+      "minute": 1440,
+      "observations": 2585,
+      "events": 55,
+      "eligible": [
+        "nina",
+        "oleg",
+        "ira",
+        "vera"
+      ],
+      "gestured": [
+        "nina",
+        "oleg",
+        "ira",
+        "vera"
+      ],
+      "conflicts": 0
+    }
+  ],
+  "pauseAndZoom": [
+    {
+      "side": "left",
+      "combos": 24,
+      "unchanged": true
+    },
+    {
+      "side": "right",
+      "combos": 24,
+      "unchanged": true
+    }
+  ],
+  "dispatch": [
+    {
+      "side": "left",
+      "immediate": true
+    },
+    {
+      "side": "right",
+      "immediate": true
+    }
+  ],
+  "special": [
+    {
+      "side": "left",
+      "directions": 16,
+      "specialDirection": 2,
+      "otherDirections": "generic",
+      "fastSpeed": "neutral"
+    },
+    {
+      "side": "right",
+      "directions": 16,
+      "specialDirection": 2,
+      "otherDirections": "generic",
+      "fastSpeed": "neutral"
+    }
+  ],
+  "skip": [
+    {
+      "side": "left",
+      "oneOrZero": true
+    },
+    {
+      "side": "right",
+      "oneOrZero": true
+    }
+  ],
+  "fallback": [
+    {
+      "side": "left",
+      "missingAtlas": "base"
+    },
+    {
+      "side": "right",
+      "missingAtlas": "base"
+    }
+  ]
+}

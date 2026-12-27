@@ -4,10 +4,10 @@ const s=html.match(/<script type="text\/plain" id="metroEngine">([\s\S]*?)<\/scr
 const source=html.match(/<script id="possession-p11-core">([\s\S]*?)<\/script>/)[1];
 const tail='ml();})();';
 assert.equal(s.split(tail).length,2);
-const exposed=s.replace(tail,'Ao();En();globalThis.testWorld={yo,He,Zt,xn,Es,Ae,bn,be};})();');
-const sandbox={console,performance,Math,Date,Map,Set,Number,Array,Object,URL,TextEncoder,TextDecoder,Uint8Array,ArrayBuffer};
+const exposed=s.replace(tail,'Ao();En();globalThis.testWorld={yo,He,Zt,xn,Es,Ae,bn,be,worldGeometry};})();');
+const sandbox={console,performance,Math,Date,Map,Set,Number,Array,Object,URL,TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,atob,matchMedia:()=>({matches:false})};
 vm.createContext(sandbox);vm.runInContext(exposed,sandbox,{timeout:5000});
-const {yo,He,Zt,xn,Es,Ae,bn,be}=sandbox.testWorld;
+const {yo,He,Zt,xn,Es,Ae,bn,be,worldGeometry}=sandbox.testWorld;
 const ids=He.map(p=>p.id);
 const homes=[{x:65,y:3.65},{x:66,y:3.65},{x:67,y:3.65},{x:69,y:3.65},{x:70,y:3.65}];
 const world=()=>yo(ids,true,homes,0,1,false,0,true,true,true);
@@ -39,7 +39,7 @@ assert.equal(w.people[0].job,null);assert.ok(w.people.slice(1).some(p=>p.job));a
 const unpossessed=world();unpossessed.setAuto(true);unpossessed.advance(1440);assert.ok(unpossessed.minute>0);
 console.log('PASS: actual v0.9.6 model lease, movement, continuity, pause/expiry, occupancy, AI exclusion, autonomous advance');
 vm.runInContext(source,sandbox);
-const geo=sandbox.MetroPunkPossession.buildStationScene(Zt,xn,Es,Ae);
+const geo=sandbox.MetroPunkPossession.buildStationScene(worldGeometry,Es,Ae);
 assert.equal(geo.scene.mapMarkers.length,Zt.columns.length);assert.ok(geo.scene.faces.length>1000);
 assert.ok(geo.scene.bounds[0]<0&&geo.scene.bounds[2]>164);
 assert.equal(geo.canInspect({x:3,y:2.05,z:1.5},{x:5,y:2.05,z:1.5}),false);
