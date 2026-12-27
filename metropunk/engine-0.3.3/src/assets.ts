@@ -1,3 +1,4 @@
+import rest from '../assets/rest.png'
 import birch from '../assets/birch.webp'
 import street from '../assets/street.webp'
 import soil from '../assets/soil.webp'
@@ -18,4 +19,4 @@ import stone8 from '../assets/stone8.png'
 import stone9 from '../assets/stone9.png'
 import stone10 from '../assets/stone10.png'
 import stone11 from '../assets/stone11.png'
-export const data={birch,street,soil,room3,room4,room5,guest,person,stone0,stone1,stone2,stone3,stone4,stone5,stone6,stone7,stone8,stone9,stone10,stone11}
+export const data={rest,birch,street,soil,room3,room4,room5,guest,person,stone0,stone1,stone2,stone3,stone4,stone5,stone6,stone7,stone8,stone9,stone10,stone11}
