@@ -1,0 +1,5 @@
+RGBA 11709
+timeline 48000 patches 396 anchor+index bytes 7364
+fallback OK
+OK 10/10, 1280 walk cells, 5 modes, changed/missing atlas, reordered actors, bad row/origin, no banks
+Compile rejection on changed f11.png confirmed. Runtime data identical to F1.6.

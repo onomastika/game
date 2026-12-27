@@ -1,0 +1,12 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MetroPunk · F1.7</title>
+<style>*{box-sizing:border-box}body{background:#0c161e;color:#eeeade;max-width:1020px;margin:26px auto;padding:0 14px;font:15px system-ui}small{color:#92dac5;letter-spacing:2px}h1{font-size:23px;margin:6px 0 16px}nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}button,select{cursor:pointer;background:#1a303e;border:1px solid #425563;color:inherit;padding:8px 10px;border-radius:6px;font:inherit}.on{background:#ffd08a;color:#142430}label{padding:5px}#scene{width:100%;aspect-ratio:16/9;background:#10191f}canvas{image-rendering:pixelated}p{color:#adc2cb;line-height:1.5}output{color:#a5e4cf}</style>
+<small>METROPUNK　/　F1.7　·　P2</small><h1>Пассажиры на платформе</h1>
+<nav><button id="half">½×</button><button id="one">1×</button><button id="two">2×</button><select id="mode"><option>Десять лиц</option><option>Движение P2</option><option>Исходная сцена P2</option></select><button id="pause">Пауза</button><button id="step">+20 мс</button></nav>
+<div id="scene"></div>
+<nav><select id="who" aria-label="Персонаж"></select><select id="voice"><option>По очереди</option><option>Говорит выбранный</option><option>Тишина</option></select><select id="mood"><option>Нейтрально</option><option>Улыбка</option><option>Недовольство</option><option>Тревога</option><option>Усталость</option></select><label><input id="skip" type="checkbox">Без мимики</label><label><input id="reduce" type="checkbox">Меньше движения</label></nav>
+<output id="status">Загрузка…</output><p id="trainStatus"></p><p>На 1× поставьте показ на паузу и переключайте «Без мимики». При 2× камера следует за выбранным пассажиром. Эмоции видны анфас. Реплики и значения на табло заданы для проверки. В режиме движения используются траектории P2.</p>
+<script>PHASER_JS</script><script>
+(async()=>{try{
+BUNDLE
+}catch(e){document.getElementById('status').textContent=String(e);console.error(e)}})()
+</script></html>

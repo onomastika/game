@@ -1,0 +1,301 @@
+[
+  {
+    "id": "01",
+    "name": "R03",
+    "bank": "legacy",
+    "row": 0,
+    "origin": [
+      40,
+      110
+    ],
+    "motion": {
+      "hz": 8,
+      "step": 10,
+      "vx": 56.568542494923804,
+      "vy": 32.65986323710905,
+      "x": 528,
+      "y": 287,
+      "offset": 0
+    }
+  },
+  {
+    "id": "02",
+    "name": "Бабушка",
+    "bank": "legacy",
+    "row": 1,
+    "origin": [
+      40,
+      110
+    ],
+    "motion": {
+      "hz": 6.4,
+      "step": 6.5,
+      "vx": -29.41564209736038,
+      "vy": 16.983128883296704,
+      "x": 984,
+      "y": 551,
+      "offset": 2
+    }
+  },
+  {
+    "id": "03",
+    "name": "Мира",
+    "bank": "legacy",
+    "row": 2,
+    "origin": [
+      40,
+      110
+    ],
+    "motion": {
+      "hz": 10,
+      "step": 8.25,
+      "vx": 58.33630944789017,
+      "vy": 33.680483963268706,
+      "x": 876,
+      "y": 375,
+      "offset": 4
+    }
+  },
+  {
+    "id": "04",
+    "name": "Мужчина с портфелем",
+    "bank": "f11",
+    "row": 0,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 8,
+      "step": 7,
+      "vx": 56,
+      "vy": 0,
+      "x": 672,
+      "y": 364,
+      "offset": 3
+    },
+    "template": 0,
+    "headRow": 0,
+    "widths": [
+      15,
+      16,
+      17,
+      16,
+      15
+    ],
+    "height": 18,
+    "shiftX": 0,
+    "shiftY": 0,
+    "cover": "skirt",
+    "checkSkirt": false,
+    "lean": 2
+  },
+  {
+    "id": "05",
+    "name": "Мужчина в хаки",
+    "bank": "db",
+    "row": 0,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 7,
+      "step": 5,
+      "vx": -35,
+      "vy": 0,
+      "x": 1212,
+      "y": 727,
+      "offset": 6
+    },
+    "template": 0,
+    "headRow": 0,
+    "widths": [
+      18,
+      18,
+      18,
+      18,
+      17
+    ],
+    "height": 17,
+    "shiftX": 0,
+    "shiftY": 0,
+    "cover": "coat",
+    "checkSkirt": false,
+    "lean": null
+  },
+  {
+    "id": "06",
+    "name": "Девушка в охре",
+    "bank": "f11",
+    "row": 1,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 9,
+      "step": 6,
+      "vx": 54,
+      "vy": 0,
+      "x": 348,
+      "y": 144,
+      "offset": 1
+    },
+    "template": 1,
+    "headRow": 1,
+    "widths": [
+      16,
+      20,
+      21,
+      20,
+      16
+    ],
+    "height": 18,
+    "shiftX": 2,
+    "shiftY": 2,
+    "cover": "skirt",
+    "checkSkirt": true,
+    "lean": 2
+  },
+  {
+    "id": "07",
+    "name": "Пассажир с тростью",
+    "bank": "db",
+    "row": 1,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 6,
+      "step": 3,
+      "vx": -18,
+      "vy": 0,
+      "x": 804,
+      "y": 507,
+      "offset": 5
+    },
+    "template": 1,
+    "headRow": 1,
+    "widths": [
+      17,
+      18,
+      18,
+      18,
+      17
+    ],
+    "height": 17,
+    "shiftX": 0,
+    "shiftY": 2,
+    "cover": "coat",
+    "checkSkirt": false,
+    "lean": null
+  },
+  {
+    "id": "08",
+    "name": "Женщина в плаще",
+    "bank": "db",
+    "row": 2,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 9,
+      "step": 5,
+      "vx": 45,
+      "vy": 0,
+      "x": 216,
+      "y": 133,
+      "offset": 7
+    },
+    "template": 2,
+    "headRow": 2,
+    "widths": [
+      17,
+      17,
+      18,
+      18,
+      17
+    ],
+    "height": 16,
+    "shiftX": 0,
+    "shiftY": 0,
+    "cover": "coat",
+    "checkSkirt": true,
+    "lean": null
+  },
+  {
+    "id": "09",
+    "name": "Подросток · C",
+    "bank": "f11",
+    "row": 2,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "hz": 10,
+      "step": 5,
+      "vx": -50,
+      "vy": 0,
+      "x": 1140,
+      "y": 606,
+      "offset": 3
+    },
+    "template": 2,
+    "headRow": 2,
+    "widths": [
+      16,
+      17,
+      18,
+      17,
+      16
+    ],
+    "height": 16,
+    "shiftX": 0,
+    "shiftY": 0,
+    "cover": "skirt",
+    "checkSkirt": false,
+    "lean": 4
+  },
+  {
+    "id": "10",
+    "name": "Парень в пуховике",
+    "bank": "new10",
+    "row": 0,
+    "origin": [
+      40,
+      116
+    ],
+    "motion": {
+      "x": 740,
+      "y": 320,
+      "hz": 8.4,
+      "step": 6.2,
+      "vx": 38,
+      "vy": 23,
+      "offset": 0
+    },
+    "template": 0,
+    "headRow": 0,
+    "widths": [
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "height": 19,
+    "shiftX": 0,
+    "shiftY": 2,
+    "cover": "skirt",
+    "checkSkirt": false,
+    "lean": 4,
+    "palette": {
+      "leg": "62788a",
+      "shoe": "fff3de"
+    }
+  }
+]
