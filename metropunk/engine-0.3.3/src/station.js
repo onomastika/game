@@ -1,7 +1,8 @@
 import {service} from './service'
 import {canvas,clamp,mix} from './drawing'
 import {sprites} from './sprites'
-import {residents,advanceWalker,paintPerson} from './characters'
+import {residents as baseResidents,advanceWalker,paintPerson} from './characters'
+import {layout,paintRest} from './rest'
 import {paintTrain} from './trains'
 import {basis,pan,projection,modes,rad,fromShift} from './camera'
 import {data} from './assets'
@@ -58,6 +59,8 @@ function travel8(x){
 }
 let wallStudy=false,ceiling=1,open8=false,modern=true,boardMs=0;let tier=2;let idx=2,dir=-1,selected=0,hits=[],zoom=.92,cx=0,cy=5,cz=63,all=false
 let opts={people:true,camp:false,stone:true,near:true,far:true,soil:true,street:true,exits:true,city:true,road:true,cars:true}
+const casts=[false,true].flatMap(camp=>[false,true].map(stone=>layout(baseResidents,camp,stone)))
+const cast=()=>casts[2*Number(opts.camp)+Number(opts.stone)]
 // Approved XZ 1.5, metres. Widths displayed rounded only.
 const stops=[[-103.52,-14,150],[-97.825,5,145],[-82,5,55],[0,5,40],[82,5,55],[96.155,5,145],[100.18,-14,150]]
 const display=$('scene'),el=canvas(1600,904),g=el.getContext('2d'),map=$('map'),mg=map.getContext('2d')
@@ -378,6 +381,7 @@ function draw(el,pass,pad=0,py=0){
  const pad=C*rx+Math.abs(S)*32*ry+40
  return X(x,y)<-pad||X(x,y)>W/zoom+pad
  }
+ const residents=cast()
  const [hx,hy]=residents[selected],crowd=opts.people,furnished=opts.camp
  const bg=g.createLinearGradient(0,0,0,2*H);bg.addColorStop(0,'#101c26');bg.addColorStop(1,'#1c2a32');if(tier!==0&&pass!==4)r(0,0,W*2,H*2,bg)
  g.imageSmoothingEnabled=zoom<.95
@@ -2016,9 +2020,9 @@ function draw(el,pass,pad=0,py=0){
  for(let [x,y,col] of [[-141,1.05,'#557777'],[-141,2.46,'#a36145'],[127,1.15,'#56758a'],[128,2.55,'#60775a']]){
  prop(x,y,62,26,20,b=>{
  for(let i of [-28,28])for(let j of [-10,10])b(i,j,0,2,2,13,'#373837')
- b(0,0,10,63,26,3,'#4b443b');b(0,0,13,61,25,5,'#d1c7ac');b(-22,0,18,13,20,3,'#eee3c7')
- b(8,0,14,44,26,6,col);b(-11,0,18,5,26,3,mix(col,'#fbeac9',.35));b(24,0,20,2,26,1,'#d7c99d')
- for(let i of [-12,11])b(-31,i,10,2,2,16,'#4a4541')})}
+ b(0,0,10,63,26,3,'#4b443b');b(0,0,13,61,25,5,'#d1c7ac');b(-22*dir,0,18,13,20,3,'#eee3c7')
+ b(8*dir,0,14,44,26,6,col);b(-11*dir,0,18,5,26,3,mix(col,'#fbeac9',.35));b(24*dir,0,20,2,26,1,'#d7c99d')
+ for(let i of [-12,11])b(-31*dir,i,10,2,2,16,'#4a4541')})}
  for(let [x,y] of [[-88,1.7],[80,1.75],[186,6.4]]){
  prop(x,y,5,53,56,b=>{b(0,0,5,2,51,49,'#648689');for(let j of [-26,0,26])b(0,j,0,2,2,57,'#39494b');b(0,0,54,3,54,2,'#b5b097');b(0,0,38,3,49,2,'#e1cfac')})}
  for(let [x,y] of [[-220,3.55],[211,4.55],[-138,8.7],[134,7.58]]){
@@ -2036,8 +2040,13 @@ function draw(el,pass,pad=0,py=0){
  b(11,4,26,6,6,6,'#d6cba6');b(22,-4,26,9,8,2,'#42382d');b(22,-4,28,6,6,10,'#ffd27b');b(22,-4,38,9,8,2,'#594632')
  }) }
  hits=[]
- residents.forEach(([x,y,h,f],i)=>{
+ residents.forEach(([x,y,h,f,rest],i)=>{
  if(!crowd||!on(x,y))return
+ if(rest){
+   hits.push([X(x,y),Y(x,y)-rest.lift*c,h,i,rest.width])
+   enqueue(x,y+(rest.pose>=7 && rest.pose<=10 ? .22 : .01),rest.width,12,()=>paintRest({g,tr,X,Y},images.rest,x,y,rest,dir,c))
+   return
+ }
  hits.push([X(x,y),Y(x,y),h,i])
  enqueue(x,y,14,9,()=>paintPerson({g,tr,X,Y},i===0?images.person:i===1?images.guest:sprites[(i-2)%13],x,y,h,f))})
  layers.sort(order).forEach(l=>l.paint())
@@ -2049,7 +2058,7 @@ function draw(el,pass,pad=0,py=0){
  if(opts.exits&&(idx!==0||walking&&route.y>5))nearEntrances()
  if(idx===2&&opts.exits&&tier===2&&!open8){town(false,true,-16);town(false,true,22)}
  if(!crowd||!on(hx,hy,72))return
- g.setTransform(zoom,0,0,zoom,0,0);const tx=X(hx,hy)*2,ty=Y(hx,hy)*2
+ g.setTransform(zoom,0,0,zoom,0,0);const tx=X(hx,hy)*2,ty=(Y(hx,hy)-(residents[selected][4]?.lift||0)*c)*2
  g.beginPath();g.ellipse(tx,ty,24,6+10*s,0,0,7);g.strokeStyle='#172028';g.lineWidth=6;g.stroke();g.lineWidth=3;g.strokeStyle='#ffcf71';g.stroke()
  let v=ty-2*residents[selected][2]-7
  g.beginPath();g.moveTo(tx,v);g.lineTo(tx-10,v-14);g.lineTo(tx+10,v-14);g.closePath();g.strokeStyle='#182331';g.stroke();g.fillStyle='#ffcf71';g.fill()
@@ -2129,7 +2138,7 @@ for(let [s,v,k] of ends){
  for(let q of [-1,1])mk('jump','Вход '+((s<0?5:7)+(q>0?1:0)),()=>{opts.exits=true;dir=q;go(k+q*9.35,24,235,1.1)})
  mk('jump',s<0?'К1 · насквозь':'К2 · насквозь',()=>{opts.exits=true;tier=2;idx=2;dir=s;go(k,5,140,.43)})
 }
-function pick(i){if(tier===1)return;selected=(i+residents.length)%residents.length;let [x,y]=residents[selected];opts.people=true;go(x/32,y,29,2.3)}
+function pick(i){const residents=cast();if(tier===1)return;selected=(i+residents.length)%residents.length;let [x,y]=residents[selected];opts.people=true;go(x/32,y,29,2)}
 $('person').onclick=()=>pick(selected);$('prev').onclick=()=>pick(selected-1);$('next').onclick=()=>pick(selected+1)
 $('full').onclick=()=>{all=true;opts.exits=true;update()}
 $('pos').oninput=()=>go(+$('pos').value,tier===1&& !opts.road?-11:5,tier===1?253:Math.abs(+$('pos').value)>90?125:40,Math.max(.36,zoom))
@@ -2214,7 +2223,7 @@ display.onpointerup=e=>{
  if(tier===0&&all){factor(3,u,v);return}
  if(all){let [C,B,S,D,c]=current;let xx=clamp((x-project(0,5))/(zoom*C*32),-120.17,116.83);go(xx,tier===1?(opts.road?5:-12):5,tier===1?253:Math.abs(xx)>90?120:40,.72);return}
  let min=Infinity,id=-1
- for(let [a,b,h,i] of hits){let dist=Math.hypot((a*scale-x)/Math.max(10,14*zoom),((b-h/2)*scale-y)/Math.max(11,h*zoom*.55));if(dist<1.3&&dist<min){min=dist;id=i}}
+ for(let [a,b,h,i,w=28] of hits){let dist=Math.hypot((a*scale-x)/Math.max(10,w*.5*zoom),((b-h/2)*scale-y)/Math.max(11,h*zoom*.55));if(dist<1.3&&dist<min){min=dist;id=i}}
  if(id>=0&&(tier!==0||atPoint(u,v)===2))pick(id)
 }
 window.onkeydown=e=>{if(e.target?.type==="range"||e.ctrlKey||e.metaKey||e.altKey)return
