@@ -1,0 +1,3639 @@
+{
+  "format": "metropunk-b4-static-v1",
+  "parser": {
+    "node": "v24.24.0",
+    "acorn": "8.19.0"
+  },
+  "sourceEngineSha256": {
+    "ancestor": "86c11976f7eb422dcc2edcf4851888c639a921b3417f7affb81b6cdc28c574f1",
+    "edge": "cc0ef2cfa9bec355040c4584d224fa4d6fd9aa0d9e64123f3c1acc32134a197d",
+    "u7": "1d841dcdd36a5f9d58735ee94bdb2bcd18f9ad6d031a7c14455d2e381cfb1d38"
+  },
+  "normalization": "Same 29 B3 image placeholders; offsets and lengths are UTF-16 code units within normalized engine, not HTML bytes. Fingerprint = first 16 SHA-256 hex digits of span.",
+  "identicalImageUris": 29,
+  "u7Core": {
+    "sha256": "e68d831043472ca52069bb4355c833281422e2284bb512ed6f3e53c18a3e5ffe",
+    "bytes": 30027,
+    "functions": [
+      {
+        "name": "assertAdapter",
+        "offset": 313,
+        "length": 214,
+        "fingerprint": "784150e566ed78fd"
+      },
+      {
+        "name": "prepareScene",
+        "offset": 564,
+        "length": 1970,
+        "fingerprint": "7290550bfb787fcb"
+      },
+      {
+        "name": "readActors",
+        "offset": 2535,
+        "length": 755,
+        "fingerprint": "29605dded067459c"
+      },
+      {
+        "name": "mountPossession",
+        "offset": 3553,
+        "length": 20855,
+        "fingerprint": "09910a938992631a"
+      },
+      {
+        "name": "report",
+        "offset": 6388,
+        "length": 53,
+        "fingerprint": "0260fa1767a0156f"
+      },
+      {
+        "name": "release",
+        "offset": 6444,
+        "length": 320,
+        "fingerprint": "0474f5a5acd27c17"
+      },
+      {
+        "name": "loadLook",
+        "offset": 6767,
+        "length": 131,
+        "fingerprint": "84840f842319dea2"
+      },
+      {
+        "name": "resetLook",
+        "offset": 6901,
+        "length": 204,
+        "fingerprint": "52d1ea4dd4782034"
+      },
+      {
+        "name": "select",
+        "offset": 7108,
+        "length": 185,
+        "fingerprint": "8a7073dda3496c96"
+      },
+      {
+        "name": "setManual",
+        "offset": 7296,
+        "length": 451,
+        "fingerprint": "1ae177ef6d6a3b90"
+      },
+      {
+        "name": "sync",
+        "offset": 7750,
+        "length": 673,
+        "fingerprint": "277238b0b4d20fdd"
+      },
+      {
+        "name": "sendDrive",
+        "offset": 8426,
+        "length": 451,
+        "fingerprint": "756873f9fdfa4fab"
+      },
+      {
+        "name": "updateFocus",
+        "offset": 8880,
+        "length": 1378,
+        "fingerprint": "ce09ded9259e6fbb"
+      },
+      {
+        "name": "inspect",
+        "offset": 10261,
+        "length": 93,
+        "fingerprint": "31f087b9f8b43adc"
+      },
+      {
+        "name": "polygon",
+        "offset": 12926,
+        "length": 152,
+        "fingerprint": "c96e82e384af9edb"
+      },
+      {
+        "name": "drawPlan",
+        "offset": 13081,
+        "length": 1090,
+        "fingerprint": "8149ebf89cabd1fb"
+      },
+      {
+        "name": "drawFirst",
+        "offset": 14217,
+        "length": 7911,
+        "fingerprint": "a43f440671c258ec"
+      },
+      {
+        "name": "depth",
+        "offset": 14425,
+        "length": 66,
+        "fingerprint": "af80cbcf1024b0ba"
+      },
+      {
+        "name": "project",
+        "offset": 14496,
+        "length": 138,
+        "fingerprint": "07442b6dc5a525d1"
+      },
+      {
+        "name": "quad",
+        "offset": 14827,
+        "length": 444,
+        "fingerprint": "14a9e803fcc0a53b"
+      },
+      {
+        "name": "trainPanel",
+        "offset": 18692,
+        "length": 1326,
+        "fingerprint": "6365056c91128853"
+      },
+      {
+        "name": "point",
+        "offset": 20366,
+        "length": 252,
+        "fingerprint": "a7a88d3f1fbbe847"
+      },
+      {
+        "name": "render",
+        "offset": 22131,
+        "length": 1371,
+        "fingerprint": "46876ae2665711f1"
+      },
+      {
+        "name": "frame",
+        "offset": 23505,
+        "length": 213,
+        "fingerprint": "753293c29c11eb06"
+      },
+      {
+        "name": "pause",
+        "offset": 23721,
+        "length": 116,
+        "fingerprint": "cc8d553f01b11b02"
+      },
+      {
+        "name": "resume",
+        "offset": 23840,
+        "length": 178,
+        "fingerprint": "8d919cafbc50711c"
+      },
+      {
+        "name": "dispose",
+        "offset": 24021,
+        "length": 103,
+        "fingerprint": "027eecf26fb13400"
+      },
+      {
+        "name": "buildStationScene",
+        "offset": 24568,
+        "length": 4737,
+        "fingerprint": "b72e46b730e3a967"
+      },
+      {
+        "name": "room",
+        "offset": 27312,
+        "length": 277,
+        "fingerprint": "e8e6b9510cfe9d56"
+      },
+      {
+        "name": "side",
+        "offset": 27594,
+        "length": 234,
+        "fingerprint": "82ae3802bbefe9d6"
+      },
+      {
+        "name": "canInspect",
+        "offset": 28781,
+        "length": 483,
+        "fingerprint": "9b30aa5d1a60cda4"
+      }
+    ]
+  },
+  "counts": {
+    "unchanged": 222,
+    "u7-only": 62,
+    "both-different": 4,
+    "edge-only": 13
+  },
+  "ambiguousNestedNames": [
+    {
+      "version": "ancestor",
+      "names": [
+        "_",
+        "Q",
+        "et",
+        "lt",
+        "nt",
+        "tt",
+        "ut",
+        "ft",
+        "st"
+      ]
+    },
+    {
+      "version": "edge",
+      "names": [
+        "_",
+        "Q",
+        "et",
+        "lt",
+        "nt",
+        "tt",
+        "ut",
+        "ft",
+        "st"
+      ]
+    },
+    {
+      "version": "u7",
+      "names": [
+        "_",
+        "Q",
+        "et",
+        "lt",
+        "nt",
+        "tt",
+        "ut",
+        "ft",
+        "st"
+      ]
+    }
+  ],
+  "changedAndSelected": [
+    {
+      "symbol": "$s",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1528107,
+        "length": 78,
+        "fingerprint": "72d8fcd7dd8368cf"
+      },
+      "edge": {
+        "offset": 1528107,
+        "length": 78,
+        "fingerprint": "72d8fcd7dd8368cf"
+      },
+      "u7": {
+        "offset": 1533116,
+        "length": 81,
+        "fingerprint": "2245d5d51c069219"
+      }
+    },
+    {
+      "symbol": "An",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1498513,
+        "length": 475,
+        "fingerprint": "86473773fb6f0721"
+      },
+      "edge": {
+        "offset": 1498513,
+        "length": 475,
+        "fingerprint": "86473773fb6f0721"
+      },
+      "u7": {
+        "offset": 1501826,
+        "length": 475,
+        "fingerprint": "86473773fb6f0721"
+      }
+    },
+    {
+      "symbol": "Cr",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1483984,
+        "length": 89,
+        "fingerprint": "8b7dbdc739c94738"
+      },
+      "edge": {
+        "offset": 1483984,
+        "length": 89,
+        "fingerprint": "8b7dbdc739c94738"
+      },
+      "u7": {
+        "offset": 1483984,
+        "length": 124,
+        "fingerprint": "b8c208fd5ccba7e9"
+      }
+    },
+    {
+      "symbol": "En",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1511981,
+        "length": 309,
+        "fingerprint": "6ea7244239d23957"
+      },
+      "edge": {
+        "offset": 1511981,
+        "length": 309,
+        "fingerprint": "6ea7244239d23957"
+      },
+      "u7": {
+        "offset": 1515294,
+        "length": 309,
+        "fingerprint": "6ea7244239d23957"
+      }
+    },
+    {
+      "symbol": "En/Ei",
+      "kind": "initializer-assignment",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1512257,
+        "length": 23,
+        "fingerprint": "086b250fc03697ab"
+      },
+      "edge": {
+        "offset": 1512257,
+        "length": 23,
+        "fingerprint": "086b250fc03697ab"
+      },
+      "u7": {
+        "offset": 1515570,
+        "length": 23,
+        "fingerprint": "086b250fc03697ab"
+      }
+    },
+    {
+      "symbol": "Er",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1484800,
+        "length": 157,
+        "fingerprint": "3f610cd7bb9ce5f0"
+      },
+      "edge": {
+        "offset": 1484800,
+        "length": 157,
+        "fingerprint": "3f610cd7bb9ce5f0"
+      },
+      "u7": {
+        "offset": 1484853,
+        "length": 157,
+        "fingerprint": "3f610cd7bb9ce5f0"
+      }
+    },
+    {
+      "symbol": "Fn",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1528220,
+        "length": 161,
+        "fingerprint": "2fd4ca85d21a053f"
+      },
+      "edge": {
+        "offset": 1528220,
+        "length": 161,
+        "fingerprint": "2fd4ca85d21a053f"
+      },
+      "u7": {
+        "offset": 1533232,
+        "length": 161,
+        "fingerprint": "2fd4ca85d21a053f"
+      }
+    },
+    {
+      "symbol": "Go",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1635958,
+        "length": 717,
+        "fingerprint": "2bfc7f066299a3b0"
+      },
+      "edge": {
+        "offset": 1640142,
+        "length": 717,
+        "fingerprint": "2bfc7f066299a3b0"
+      },
+      "u7": {
+        "offset": 1651348,
+        "length": 739,
+        "fingerprint": "86348e86f6507130"
+      }
+    },
+    {
+      "symbol": "Ho",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1664948,
+        "length": 176,
+        "fingerprint": "a39ec207367f93a8"
+      },
+      "edge": {
+        "offset": 1669132,
+        "length": 176,
+        "fingerprint": "a39ec207367f93a8"
+      },
+      "u7": {
+        "offset": 1684775,
+        "length": 176,
+        "fingerprint": "a39ec207367f93a8"
+      }
+    },
+    {
+      "symbol": "Jn",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1563625,
+        "length": 315,
+        "fingerprint": "02664de01eaa3a04"
+      },
+      "edge": {
+        "offset": 1563625,
+        "length": 315,
+        "fingerprint": "02664de01eaa3a04"
+      },
+      "u7": {
+        "offset": 1578135,
+        "length": 315,
+        "fingerprint": "02664de01eaa3a04"
+      }
+    },
+    {
+      "symbol": "Jr",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1512291,
+        "length": 616,
+        "fingerprint": "9e0ee2c2af9c6863"
+      },
+      "edge": {
+        "offset": 1512291,
+        "length": 616,
+        "fingerprint": "9e0ee2c2af9c6863"
+      },
+      "u7": {
+        "offset": 1515604,
+        "length": 655,
+        "fingerprint": "86b464ee8e489de9"
+      }
+    },
+    {
+      "symbol": "MICRO_ART",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1642151,
+        "length": 8084,
+        "fingerprint": "9278d7ee7eac8aa2"
+      },
+      "edge": {
+        "offset": 1646335,
+        "length": 8084,
+        "fingerprint": "9278d7ee7eac8aa2"
+      },
+      "u7": {
+        "offset": 1657808,
+        "length": 8084,
+        "fingerprint": "9278d7ee7eac8aa2"
+      }
+    },
+    {
+      "symbol": "Mn",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1513383,
+        "length": 436,
+        "fingerprint": "1fda80fbe76ca19a"
+      },
+      "edge": {
+        "offset": 1513383,
+        "length": 436,
+        "fingerprint": "1fda80fbe76ca19a"
+      },
+      "u7": {
+        "offset": 1516735,
+        "length": 436,
+        "fingerprint": "1fda80fbe76ca19a"
+      }
+    },
+    {
+      "symbol": "Ms",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1528381,
+        "length": 65,
+        "fingerprint": "2fbfd060b7e531dc"
+      },
+      "edge": {
+        "offset": 1528381,
+        "length": 65,
+        "fingerprint": "2fbfd060b7e531dc"
+      },
+      "u7": {
+        "offset": 1533393,
+        "length": 65,
+        "fingerprint": "2fbfd060b7e531dc"
+      }
+    },
+    {
+      "symbol": "Ni",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1563940,
+        "length": 320,
+        "fingerprint": "97bbcad398286fad"
+      },
+      "edge": {
+        "offset": 1563940,
+        "length": 320,
+        "fingerprint": "97bbcad398286fad"
+      },
+      "u7": {
+        "offset": 1578450,
+        "length": 320,
+        "fingerprint": "97bbcad398286fad"
+      }
+    },
+    {
+      "symbol": "Oo",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1558803,
+        "length": 325,
+        "fingerprint": "86ca31938f12c165"
+      },
+      "edge": {
+        "offset": 1558803,
+        "length": 325,
+        "fingerprint": "86ca31938f12c165"
+      },
+      "u7": {
+        "offset": 1567158,
+        "length": 343,
+        "fingerprint": "070d2afeee75ac9a"
+      }
+    },
+    {
+      "symbol": "Qr",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1507812,
+        "length": 3854,
+        "fingerprint": "a61a2d1253f60da5"
+      },
+      "edge": {
+        "offset": 1507812,
+        "length": 3854,
+        "fingerprint": "a61a2d1253f60da5"
+      },
+      "u7": {
+        "offset": 1511125,
+        "length": 3854,
+        "fingerprint": "a61a2d1253f60da5"
+      }
+    },
+    {
+      "symbol": "RESIDENT_CHAIR_HEIGHT",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1669462,
+        "length": 27,
+        "fingerprint": "f6e59e501cf31b06"
+      }
+    },
+    {
+      "symbol": "RESIDENT_EYE_ROW",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1669302,
+        "length": 73,
+        "fingerprint": "94a28d5d877ee9e6"
+      }
+    },
+    {
+      "symbol": "RESIDENT_METRES_PER_PIXEL",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1669383,
+        "length": 30,
+        "fingerprint": "f8703e5e34b06dd0"
+      }
+    },
+    {
+      "symbol": "RESIDENT_REST_EYES",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1669578,
+        "length": 544,
+        "fingerprint": "6ff054f5d7a4e715"
+      }
+    },
+    {
+      "symbol": "RESIDENT_UPRIGHT_Z",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1669414,
+        "length": 40,
+        "fingerprint": "1a3f3e1b46cd32c9"
+      }
+    },
+    {
+      "symbol": "Sr",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1484337,
+        "length": 447,
+        "fingerprint": "f088322bc3b2c6d6"
+      },
+      "edge": {
+        "offset": 1484337,
+        "length": 447,
+        "fingerprint": "f088322bc3b2c6d6"
+      },
+      "u7": {
+        "offset": 1484437,
+        "length": 400,
+        "fingerprint": "3c0f951c87218faf"
+      }
+    },
+    {
+      "symbol": "Th",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1524093,
+        "length": 1009,
+        "fingerprint": "76fa85b2a4d83216"
+      },
+      "edge": {
+        "offset": 1524093,
+        "length": 1009,
+        "fingerprint": "76fa85b2a4d83216"
+      },
+      "u7": {
+        "offset": 1527445,
+        "length": 1115,
+        "fingerprint": "c0dc36a6d611fb5e"
+      }
+    },
+    {
+      "symbol": "Tr",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1483702,
+        "length": 282,
+        "fingerprint": "f65a5d53052b967f"
+      },
+      "edge": {
+        "offset": 1483702,
+        "length": 282,
+        "fingerprint": "f65a5d53052b967f"
+      },
+      "u7": {
+        "offset": 1483702,
+        "length": 282,
+        "fingerprint": "f65a5d53052b967f"
+      }
+    },
+    {
+      "symbol": "Un",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1533761,
+        "length": 196,
+        "fingerprint": "e369c9f8ed9cf16f"
+      },
+      "edge": {
+        "offset": 1533761,
+        "length": 196,
+        "fingerprint": "e369c9f8ed9cf16f"
+      },
+      "u7": {
+        "offset": 1538773,
+        "length": 226,
+        "fingerprint": "07b285867365659c"
+      }
+    },
+    {
+      "symbol": "Vo",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1672386,
+        "length": 11975,
+        "fingerprint": "5da8eaac3db32918"
+      },
+      "edge": {
+        "offset": 1676570,
+        "length": 11975,
+        "fingerprint": "5da8eaac3db32918"
+      },
+      "u7": {
+        "offset": 1692213,
+        "length": 11975,
+        "fingerprint": "5da8eaac3db32918"
+      }
+    },
+    {
+      "symbol": "Vo/Fi",
+      "kind": "initializer-assignment",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1672501,
+        "length": 20,
+        "fingerprint": "79628e1a716d5157"
+      },
+      "edge": {
+        "offset": 1676685,
+        "length": 20,
+        "fingerprint": "79628e1a716d5157"
+      },
+      "u7": {
+        "offset": 1692328,
+        "length": 20,
+        "fingerprint": "79628e1a716d5157"
+      }
+    },
+    {
+      "symbol": "Wo",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1637595,
+        "length": 1330,
+        "fingerprint": "f1632b54bdf70e09"
+      },
+      "edge": {
+        "offset": 1641779,
+        "length": 1330,
+        "fingerprint": "f1632b54bdf70e09"
+      },
+      "u7": {
+        "offset": 1653252,
+        "length": 1330,
+        "fingerprint": "f1632b54bdf70e09"
+      }
+    },
+    {
+      "symbol": "Xr",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1496904,
+        "length": 1029,
+        "fingerprint": "aef60b20101533d3"
+      },
+      "edge": {
+        "offset": 1496904,
+        "length": 1029,
+        "fingerprint": "aef60b20101533d3"
+      },
+      "u7": {
+        "offset": 1500217,
+        "length": 1029,
+        "fingerprint": "aef60b20101533d3"
+      }
+    },
+    {
+      "symbol": "Ye",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1523665,
+        "length": 214,
+        "fingerprint": "b0c59dbeb66b3799"
+      },
+      "edge": {
+        "offset": 1523665,
+        "length": 214,
+        "fingerprint": "b0c59dbeb66b3799"
+      },
+      "u7": {
+        "offset": 1527017,
+        "length": 214,
+        "fingerprint": "b0c59dbeb66b3799"
+      }
+    },
+    {
+      "symbol": "Ys",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1525102,
+        "length": 204,
+        "fingerprint": "f26be0e038228a90"
+      },
+      "edge": {
+        "offset": 1525102,
+        "length": 204,
+        "fingerprint": "f26be0e038228a90"
+      },
+      "u7": {
+        "offset": 1528560,
+        "length": 204,
+        "fingerprint": "f26be0e038228a90"
+      }
+    },
+    {
+      "symbol": "_t",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1630710,
+        "length": 44,
+        "fingerprint": "982784c4469964df"
+      },
+      "edge": {
+        "offset": 1634894,
+        "length": 44,
+        "fingerprint": "982784c4469964df"
+      },
+      "u7": {
+        "offset": 1646100,
+        "length": 44,
+        "fingerprint": "982784c4469964df"
+      }
+    },
+    {
+      "symbol": "activeRest",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1653579,
+        "length": 128,
+        "fingerprint": "e946cb816a7cdf66"
+      },
+      "edge": {
+        "offset": 1657763,
+        "length": 128,
+        "fingerprint": "e946cb816a7cdf66"
+      },
+      "u7": {
+        "offset": 1673342,
+        "length": 128,
+        "fingerprint": "e946cb816a7cdf66"
+      }
+    },
+    {
+      "symbol": "cachedStation",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567896,
+        "length": 18,
+        "fingerprint": "5d299301ee409491"
+      }
+    },
+    {
+      "symbol": "cl",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1664071,
+        "length": 593,
+        "fingerprint": "ffdafabcbd828136"
+      },
+      "edge": {
+        "offset": 1668255,
+        "length": 593,
+        "fingerprint": "ffdafabcbd828136"
+      },
+      "u7": {
+        "offset": 1683854,
+        "length": 637,
+        "fingerprint": "a25350d24096a41c"
+      }
+    },
+    {
+      "symbol": "closePossession",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1571454,
+        "length": 447,
+        "fingerprint": "9c4ed9d696d016d2"
+      }
+    },
+    {
+      "symbol": "di",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1523879,
+        "length": 214,
+        "fingerprint": "e6f5950d6248a26e"
+      },
+      "edge": {
+        "offset": 1523879,
+        "length": 214,
+        "fingerprint": "e6f5950d6248a26e"
+      },
+      "u7": {
+        "offset": 1527231,
+        "length": 214,
+        "fingerprint": "e6f5950d6248a26e"
+      }
+    },
+    {
+      "symbol": "en",
+      "kind": "function",
+      "status": "both-different",
+      "ancestor": {
+        "offset": 1564260,
+        "length": 66214,
+        "fingerprint": "8ad4b6d5ca1d3e7f"
+      },
+      "edge": {
+        "offset": 1564260,
+        "length": 70398,
+        "fingerprint": "73e0c37d462665e3"
+      },
+      "u7": {
+        "offset": 1578770,
+        "length": 67094,
+        "fingerprint": "fa2db568227e152d"
+      }
+    },
+    {
+      "symbol": "en/D",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1568936,
+        "length": 883,
+        "fingerprint": "27716b63b672d46e"
+      },
+      "edge": {
+        "offset": 1568930,
+        "length": 901,
+        "fingerprint": "3154f8bc08e5cf36"
+      },
+      "u7": {
+        "offset": 1583446,
+        "length": 883,
+        "fingerprint": "27716b63b672d46e"
+      }
+    },
+    {
+      "symbol": "en/H",
+      "kind": "nested-function",
+      "status": "both-different",
+      "ancestor": {
+        "offset": 1580069,
+        "length": 2162,
+        "fingerprint": "d149e04e62b1a21a"
+      },
+      "edge": {
+        "offset": 1583734,
+        "length": 2661,
+        "fingerprint": "172a3b8ab39f9643"
+      },
+      "u7": {
+        "offset": 1594748,
+        "length": 2541,
+        "fingerprint": "f4ddbce9258df6c4"
+      }
+    },
+    {
+      "symbol": "en/Jt",
+      "kind": "nested-function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1623501,
+        "length": 1191,
+        "fingerprint": "58292f52d5d6a702"
+      },
+      "edge": {
+        "offset": 1627736,
+        "length": 1191,
+        "fingerprint": "58292f52d5d6a702"
+      },
+      "u7": {
+        "offset": 1638606,
+        "length": 1230,
+        "fingerprint": "00b7956359145e41"
+      }
+    },
+    {
+      "symbol": "en/P",
+      "kind": "nested-function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1569833,
+        "length": 666,
+        "fingerprint": "3fdcc143939e7655"
+      },
+      "edge": {
+        "offset": 1569845,
+        "length": 666,
+        "fingerprint": "3fdcc143939e7655"
+      },
+      "u7": {
+        "offset": 1584343,
+        "length": 744,
+        "fingerprint": "0d3e358a928b4ceb"
+      }
+    },
+    {
+      "symbol": "en/R",
+      "kind": "nested-function",
+      "status": "both-different",
+      "ancestor": {
+        "offset": 1571442,
+        "length": 886,
+        "fingerprint": "49e991b0069b2687"
+      },
+      "edge": {
+        "offset": 1571402,
+        "length": 743,
+        "fingerprint": "26ada0cbd0765966"
+      },
+      "u7": {
+        "offset": 1586030,
+        "length": 977,
+        "fingerprint": "e80ee765fc939eb2"
+      }
+    },
+    {
+      "symbol": "en/U",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1570499,
+        "length": 943,
+        "fingerprint": "b71326f30d7ff2f0"
+      },
+      "edge": {
+        "offset": 1570511,
+        "length": 891,
+        "fingerprint": "ea7c7409f8d7e791"
+      },
+      "u7": {
+        "offset": 1585087,
+        "length": 943,
+        "fingerprint": "b71326f30d7ff2f0"
+      }
+    },
+    {
+      "symbol": "en/X",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1566930,
+        "length": 2006,
+        "fingerprint": "a4604be1a470f559"
+      },
+      "edge": {
+        "offset": 1566930,
+        "length": 2000,
+        "fingerprint": "e9d945492921b91c"
+      },
+      "u7": {
+        "offset": 1581440,
+        "length": 2006,
+        "fingerprint": "a4604be1a470f559"
+      }
+    },
+    {
+      "symbol": "en/at",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1590913,
+        "length": 5098,
+        "fingerprint": "9aa845fbe4822099"
+      },
+      "edge": {
+        "offset": 1595077,
+        "length": 5169,
+        "fingerprint": "a1ebfe3d790988dc"
+      },
+      "u7": {
+        "offset": 1605920,
+        "length": 5098,
+        "fingerprint": "9aa845fbe4822099"
+      }
+    },
+    {
+      "symbol": "en/b",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1575389,
+        "length": 4680,
+        "fingerprint": "887ee0dfa580c148"
+      },
+      "edge": {
+        "offset": 1575206,
+        "length": 4711,
+        "fingerprint": "fbcba184ccd712a4"
+      },
+      "u7": {
+        "offset": 1590068,
+        "length": 4680,
+        "fingerprint": "887ee0dfa580c148"
+      }
+    },
+    {
+      "symbol": "en/de",
+      "kind": "nested-function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1624692,
+        "length": 201,
+        "fingerprint": "36578518a9d9ce77"
+      },
+      "edge": {
+        "offset": 1628927,
+        "length": 201,
+        "fingerprint": "36578518a9d9ce77"
+      },
+      "u7": {
+        "offset": 1639836,
+        "length": 246,
+        "fingerprint": "56c8ad0da3a24606"
+      }
+    },
+    {
+      "symbol": "en/edgeOuterStairWall",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1580007,
+        "length": 808,
+        "fingerprint": "f59ba067fa1a6f07"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/edgeStairCheek",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1580816,
+        "length": 758,
+        "fingerprint": "759d57705d49bb18"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/edgeV1Partitions",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1581976,
+        "length": 285,
+        "fingerprint": "e55ca965a05defdb"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/edgeV1WallsNear",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1582262,
+        "length": 743,
+        "fingerprint": "e82965090715b742"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/edgeWallY",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1581575,
+        "length": 400,
+        "fingerprint": "68859cffe8863c50"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/fi",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": {
+        "offset": 1629135,
+        "length": 1072,
+        "fingerprint": "fbe7c8a6210f4edf"
+      },
+      "edge": {
+        "offset": 1633302,
+        "length": 1089,
+        "fingerprint": "a9bbd9416317544a"
+      },
+      "u7": {
+        "offset": 1644525,
+        "length": 1072,
+        "fingerprint": "fbe7c8a6210f4edf"
+      }
+    },
+    {
+      "symbol": "en/ht",
+      "kind": "nested-function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1599149,
+        "length": 869,
+        "fingerprint": "3109113e1f4204e5"
+      },
+      "edge": {
+        "offset": 1603384,
+        "length": 869,
+        "fingerprint": "3109113e1f4204e5"
+      },
+      "u7": {
+        "offset": 1614156,
+        "length": 969,
+        "fingerprint": "c1b3d67b7f1f2b98"
+      }
+    },
+    {
+      "symbol": "en/j",
+      "kind": "nested-function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1582243,
+        "length": 823,
+        "fingerprint": "bc52c781e7e90c5a"
+      },
+      "edge": {
+        "offset": 1586407,
+        "length": 823,
+        "fingerprint": "bc52c781e7e90c5a"
+      },
+      "u7": {
+        "offset": 1597301,
+        "length": 772,
+        "fingerprint": "b56d93c1f3c0c9f9"
+      }
+    },
+    {
+      "symbol": "en/vestibule2WallBand",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1583006,
+        "length": 456,
+        "fingerprint": "1ade80e6e3ccf860"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/vestibule2WallsNear",
+      "kind": "nested-function",
+      "status": "edge-only",
+      "ancestor": null,
+      "edge": {
+        "offset": 1583463,
+        "length": 270,
+        "fingerprint": "1f1a6a42cf1acd18"
+      },
+      "u7": null
+    },
+    {
+      "symbol": "en/vestibuleCornerWalls",
+      "kind": "nested-function",
+      "status": "both-different",
+      "ancestor": {
+        "offset": 1628310,
+        "length": 824,
+        "fingerprint": "fee3e06c25518ad1"
+      },
+      "edge": {
+        "offset": 1632545,
+        "length": 756,
+        "fingerprint": "9da6f1a55571f8bf"
+      },
+      "u7": {
+        "offset": 1643653,
+        "length": 871,
+        "fingerprint": "a24a41b24392e939"
+      }
+    },
+    {
+      "symbol": "fa",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1528694,
+        "length": 76,
+        "fingerprint": "32c59973ea832e92"
+      },
+      "edge": {
+        "offset": 1528694,
+        "length": 76,
+        "fingerprint": "32c59973ea832e92"
+      },
+      "u7": {
+        "offset": 1533706,
+        "length": 76,
+        "fingerprint": "32c59973ea832e92"
+      }
+    },
+    {
+      "symbol": "ha",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1525963,
+        "length": 2144,
+        "fingerprint": "2059afb70f37760f"
+      },
+      "edge": {
+        "offset": 1525963,
+        "length": 2144,
+        "fingerprint": "2059afb70f37760f"
+      },
+      "u7": {
+        "offset": 1530961,
+        "length": 2155,
+        "fingerprint": "3b4f606510011b59"
+      }
+    },
+    {
+      "symbol": "he",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1630754,
+        "length": 118,
+        "fingerprint": "52f4e10034b2e75e"
+      },
+      "edge": {
+        "offset": 1634938,
+        "length": 118,
+        "fingerprint": "52f4e10034b2e75e"
+      },
+      "u7": {
+        "offset": 1646144,
+        "length": 118,
+        "fingerprint": "52f4e10034b2e75e"
+      }
+    },
+    {
+      "symbol": "hh",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1493276,
+        "length": 274,
+        "fingerprint": "aa5b4d1e49631dbe"
+      },
+      "edge": {
+        "offset": 1493276,
+        "length": 274,
+        "fingerprint": "aa5b4d1e49631dbe"
+      },
+      "u7": {
+        "offset": 1493329,
+        "length": 274,
+        "fingerprint": "aa5b4d1e49631dbe"
+      }
+    },
+    {
+      "symbol": "installPossessionUI",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1573539,
+        "length": 270,
+        "fingerprint": "6e0455ae791a68f3"
+      }
+    },
+    {
+      "symbol": "ir",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1557176,
+        "length": 119,
+        "fingerprint": "6cb53d0af02e880b"
+      },
+      "edge": {
+        "offset": 1557176,
+        "length": 119,
+        "fingerprint": "6cb53d0af02e880b"
+      },
+      "u7": {
+        "offset": 1565510,
+        "length": 140,
+        "fingerprint": "6f9bc0f7f83551b0"
+      }
+    },
+    {
+      "symbol": "ks",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1525337,
+        "length": 461,
+        "fingerprint": "ff5152a0430f4fc3"
+      },
+      "edge": {
+        "offset": 1525337,
+        "length": 461,
+        "fingerprint": "ff5152a0430f4fc3"
+      },
+      "u7": {
+        "offset": 1528795,
+        "length": 485,
+        "fingerprint": "646a56d40fde5e3e"
+      }
+    },
+    {
+      "symbol": "ln",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1484073,
+        "length": 264,
+        "fingerprint": "af2385d66a8b026a"
+      },
+      "edge": {
+        "offset": 1484073,
+        "length": 264,
+        "fingerprint": "af2385d66a8b026a"
+      },
+      "u7": {
+        "offset": 1484108,
+        "length": 329,
+        "fingerprint": "e85db1d4aaa15a55"
+      }
+    },
+    {
+      "symbol": "lo",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1537887,
+        "length": 48,
+        "fingerprint": "f0535d19b68ce6a6"
+      },
+      "edge": {
+        "offset": 1537887,
+        "length": 48,
+        "fingerprint": "f0535d19b68ce6a6"
+      },
+      "u7": {
+        "offset": 1542929,
+        "length": 48,
+        "fingerprint": "f0535d19b68ce6a6"
+      }
+    },
+    {
+      "symbol": "lo/bn",
+      "kind": "initializer-assignment",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1537921,
+        "length": 7,
+        "fingerprint": "36324d242215c2d9"
+      },
+      "edge": {
+        "offset": 1537921,
+        "length": 7,
+        "fingerprint": "36324d242215c2d9"
+      },
+      "u7": {
+        "offset": 1542963,
+        "length": 7,
+        "fingerprint": "36324d242215c2d9"
+      }
+    },
+    {
+      "symbol": "lr",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 597,
+        "length": 1480259,
+        "fingerprint": "9a6f517943c01dab"
+      },
+      "edge": {
+        "offset": 597,
+        "length": 1480259,
+        "fingerprint": "9a6f517943c01dab"
+      },
+      "u7": {
+        "offset": 597,
+        "length": 1480259,
+        "fingerprint": "9a6f517943c01dab"
+      }
+    },
+    {
+      "symbol": "microCell",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1652867,
+        "length": 487,
+        "fingerprint": "1c94fe08b31113f5"
+      },
+      "edge": {
+        "offset": 1657051,
+        "length": 487,
+        "fingerprint": "1c94fe08b31113f5"
+      },
+      "u7": {
+        "offset": 1669116,
+        "length": 96,
+        "fingerprint": "bd0124105300b81a"
+      }
+    },
+    {
+      "symbol": "microUpdate",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1651284,
+        "length": 1582,
+        "fingerprint": "bdfb658e06a40a24"
+      },
+      "edge": {
+        "offset": 1655468,
+        "length": 1582,
+        "fingerprint": "bdfb658e06a40a24"
+      },
+      "u7": {
+        "offset": 1666941,
+        "length": 1582,
+        "fingerprint": "bdfb658e06a40a24"
+      }
+    },
+    {
+      "symbol": "ml",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1684366,
+        "length": 1285,
+        "fingerprint": "8f48dd7434e8013f"
+      },
+      "edge": {
+        "offset": 1688550,
+        "length": 1285,
+        "fingerprint": "8f48dd7434e8013f"
+      },
+      "u7": {
+        "offset": 1704193,
+        "length": 1285,
+        "fingerprint": "8f48dd7434e8013f"
+      }
+    },
+    {
+      "symbol": "ni",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1496440,
+        "length": 463,
+        "fingerprint": "0288354fd1bc64bc"
+      },
+      "edge": {
+        "offset": 1496440,
+        "length": 463,
+        "fingerprint": "0288354fd1bc64bc"
+      },
+      "u7": {
+        "offset": 1499665,
+        "length": 551,
+        "fingerprint": "06839c231a07a72f"
+      }
+    },
+    {
+      "symbol": "nl",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1559339,
+        "length": 783,
+        "fingerprint": "d4fddb897f6c8a0a"
+      },
+      "edge": {
+        "offset": 1559339,
+        "length": 783,
+        "fingerprint": "d4fddb897f6c8a0a"
+      },
+      "u7": {
+        "offset": 1573811,
+        "length": 821,
+        "fingerprint": "d7ec376d26f1ac2a"
+      }
+    },
+    {
+      "symbol": "oa",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1525799,
+        "length": 164,
+        "fingerprint": "ac7a2c7d2e9fd35a"
+      },
+      "edge": {
+        "offset": 1525799,
+        "length": 164,
+        "fingerprint": "ac7a2c7d2e9fd35a"
+      },
+      "u7": {
+        "offset": 1530797,
+        "length": 164,
+        "fingerprint": "ac7a2c7d2e9fd35a"
+      }
+    },
+    {
+      "symbol": "openPossession",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1571902,
+        "length": 1636,
+        "fingerprint": "3af24a7027dc20b7"
+      }
+    },
+    {
+      "symbol": "paintMicro",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1653355,
+        "length": 222,
+        "fingerprint": "eb99e0d504e22a5a"
+      },
+      "edge": {
+        "offset": 1657539,
+        "length": 222,
+        "fingerprint": "eb99e0d504e22a5a"
+      },
+      "u7": {
+        "offset": 1671973,
+        "length": 194,
+        "fingerprint": "2894f5bf821204a5"
+      }
+    },
+    {
+      "symbol": "paintPose",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1663390,
+        "length": 359,
+        "fingerprint": "32b323c3160363de"
+      },
+      "edge": {
+        "offset": 1667574,
+        "length": 359,
+        "fingerprint": "32b323c3160363de"
+      },
+      "u7": {
+        "offset": 1683153,
+        "length": 379,
+        "fingerprint": "2dcdaec3828b2cdb"
+      }
+    },
+    {
+      "symbol": "passageSupport",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1497271,
+        "length": 963,
+        "fingerprint": "e6771a3ed6a6900e"
+      }
+    },
+    {
+      "symbol": "pickResident",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1662567,
+        "length": 822,
+        "fingerprint": "7b5a533dee378be0"
+      },
+      "edge": {
+        "offset": 1666751,
+        "length": 822,
+        "fingerprint": "7b5a533dee378be0"
+      },
+      "u7": {
+        "offset": 1682330,
+        "length": 822,
+        "fingerprint": "7b5a533dee378be0"
+      }
+    },
+    {
+      "symbol": "pl",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1664664,
+        "length": 284,
+        "fingerprint": "98a46dd1480d556f"
+      },
+      "edge": {
+        "offset": 1668848,
+        "length": 284,
+        "fingerprint": "98a46dd1480d556f"
+      },
+      "u7": {
+        "offset": 1684491,
+        "length": 284,
+        "fingerprint": "98a46dd1480d556f"
+      }
+    },
+    {
+      "symbol": "poseH",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1653708,
+        "length": 82,
+        "fingerprint": "ef7e2af3eee5d2a3"
+      },
+      "edge": {
+        "offset": 1657892,
+        "length": 82,
+        "fingerprint": "ef7e2af3eee5d2a3"
+      },
+      "u7": {
+        "offset": 1673471,
+        "length": 82,
+        "fingerprint": "ef7e2af3eee5d2a3"
+      }
+    },
+    {
+      "symbol": "possessionBridge",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567916,
+        "length": 3250,
+        "fingerprint": "3296ee57886ad0ec"
+      }
+    },
+    {
+      "symbol": "possessionButton",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567847,
+        "length": 21,
+        "fingerprint": "5ac9a380fb6a5df1"
+      }
+    },
+    {
+      "symbol": "possessionModelStep",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1571167,
+        "length": 286,
+        "fingerprint": "0e53505747cc7502"
+      }
+    },
+    {
+      "symbol": "possessionOverlay",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567823,
+        "length": 22,
+        "fingerprint": "ae1ace41b242179c"
+      }
+    },
+    {
+      "symbol": "possessionSequence",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567870,
+        "length": 20,
+        "fingerprint": "d6a57a431d3efa44"
+      }
+    },
+    {
+      "symbol": "possessionSession",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1567799,
+        "length": 22,
+        "fingerprint": "1487359f4eb08069"
+      }
+    },
+    {
+      "symbol": "primaryStair",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1496448,
+        "length": 106,
+        "fingerprint": "f676c5b22df2430c"
+      }
+    },
+    {
+      "symbol": "residentDirection",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1670124,
+        "length": 106,
+        "fingerprint": "038e0587a97746cd"
+      }
+    },
+    {
+      "symbol": "residentFrame",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1671175,
+        "length": 797,
+        "fingerprint": "93e8bb997feb586d"
+      }
+    },
+    {
+      "symbol": "residentLook",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1673052,
+        "length": 287,
+        "fingerprint": "fdcdc2fce9932641"
+      }
+    },
+    {
+      "symbol": "residentMicroCell",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1668524,
+        "length": 503,
+        "fingerprint": "160076acf72c918f"
+      }
+    },
+    {
+      "symbol": "residentPose",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1672168,
+        "length": 883,
+        "fingerprint": "baa006ea49609aba"
+      }
+    },
+    {
+      "symbol": "residentRestFrame",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1670345,
+        "length": 829,
+        "fingerprint": "b69a635d205a3a10"
+      }
+    },
+    {
+      "symbol": "residentStandingEye",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1670231,
+        "length": 113,
+        "fingerprint": "4c8a2e10ff6f9cd3"
+      }
+    },
+    {
+      "symbol": "restGeometry",
+      "kind": "initializer",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1653870,
+        "length": 7669,
+        "fingerprint": "4be9fa34c70cca1a"
+      },
+      "edge": {
+        "offset": 1658054,
+        "length": 7669,
+        "fingerprint": "4be9fa34c70cca1a"
+      },
+      "u7": {
+        "offset": 1673633,
+        "length": 7669,
+        "fingerprint": "4be9fa34c70cca1a"
+      }
+    },
+    {
+      "symbol": "restOccluded",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1663909,
+        "length": 161,
+        "fingerprint": "f83842b5dcadf699"
+      },
+      "edge": {
+        "offset": 1668093,
+        "length": 161,
+        "fingerprint": "f83842b5dcadf699"
+      },
+      "u7": {
+        "offset": 1683692,
+        "length": 161,
+        "fingerprint": "f83842b5dcadf699"
+      }
+    },
+    {
+      "symbol": "restOpaque",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1662253,
+        "length": 242,
+        "fingerprint": "8395c4fd0438756d"
+      },
+      "edge": {
+        "offset": 1666437,
+        "length": 242,
+        "fingerprint": "8395c4fd0438756d"
+      },
+      "u7": {
+        "offset": 1682016,
+        "length": 242,
+        "fingerprint": "8395c4fd0438756d"
+      }
+    },
+    {
+      "symbol": "restRenderX",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1661599,
+        "length": 51,
+        "fingerprint": "723935c9a3019aa8"
+      },
+      "edge": {
+        "offset": 1665783,
+        "length": 51,
+        "fingerprint": "723935c9a3019aa8"
+      },
+      "u7": {
+        "offset": 1681362,
+        "length": 51,
+        "fingerprint": "723935c9a3019aa8"
+      }
+    },
+    {
+      "symbol": "restVisual",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1661651,
+        "length": 601,
+        "fingerprint": "c305147ec79119b2"
+      },
+      "edge": {
+        "offset": 1665835,
+        "length": 601,
+        "fingerprint": "c305147ec79119b2"
+      },
+      "u7": {
+        "offset": 1681414,
+        "length": 601,
+        "fingerprint": "c305147ec79119b2"
+      }
+    },
+    {
+      "symbol": "si",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1493550,
+        "length": 2871,
+        "fingerprint": "daa995c87579b6c1"
+      },
+      "edge": {
+        "offset": 1493550,
+        "length": 2871,
+        "fingerprint": "daa995c87579b6c1"
+      },
+      "u7": {
+        "offset": 1493603,
+        "length": 2750,
+        "fingerprint": "f7e90e077e44670e"
+      }
+    },
+    {
+      "symbol": "stationPassages",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1496556,
+        "length": 714,
+        "fingerprint": "80e994a4ff718ecb"
+      }
+    },
+    {
+      "symbol": "stationStep",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1498235,
+        "length": 348,
+        "fingerprint": "29f44b235e22bc96"
+      }
+    },
+    {
+      "symbol": "stationTrain",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1529467,
+        "length": 977,
+        "fingerprint": "05a717b85dc8ed17"
+      }
+    },
+    {
+      "symbol": "tn",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1561125,
+        "length": 2500,
+        "fingerprint": "f0669be897ea2a2c"
+      },
+      "edge": {
+        "offset": 1561125,
+        "length": 2500,
+        "fingerprint": "f0669be897ea2a2c"
+      },
+      "u7": {
+        "offset": 1575635,
+        "length": 2500,
+        "fingerprint": "f0669be897ea2a2c"
+      }
+    },
+    {
+      "symbol": "tr",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1556299,
+        "length": 296,
+        "fingerprint": "36c25ab53bc6051c"
+      },
+      "edge": {
+        "offset": 1556299,
+        "length": 296,
+        "fingerprint": "36c25ab53bc6051c"
+      },
+      "u7": {
+        "offset": 1564633,
+        "length": 296,
+        "fingerprint": "36c25ab53bc6051c"
+      }
+    },
+    {
+      "symbol": "trainCache",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1529445,
+        "length": 20,
+        "fingerprint": "16b296e08abcc8c2"
+      }
+    },
+    {
+      "symbol": "trainDoorHalf",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1529421,
+        "length": 16,
+        "fingerprint": "944d14ba4b95ae9f"
+      }
+    },
+    {
+      "symbol": "trainDoorOffset",
+      "kind": "initializer",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1529379,
+        "length": 34,
+        "fingerprint": "8cc05ce5ca981227"
+      }
+    },
+    {
+      "symbol": "ua",
+      "kind": "function",
+      "status": "unchanged",
+      "ancestor": {
+        "offset": 1528474,
+        "length": 210,
+        "fingerprint": "9d6c4ff0796151ac"
+      },
+      "edge": {
+        "offset": 1528474,
+        "length": 210,
+        "fingerprint": "9d6c4ff0796151ac"
+      },
+      "u7": {
+        "offset": 1533486,
+        "length": 210,
+        "fingerprint": "9d6c4ff0796151ac"
+      }
+    },
+    {
+      "symbol": "unifiedGeometry",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1498584,
+        "length": 778,
+        "fingerprint": "c9e3c6ec06fc729c"
+      }
+    },
+    {
+      "symbol": "uo",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1538279,
+        "length": 1056,
+        "fingerprint": "b14a427d1ffafb8c"
+      },
+      "edge": {
+        "offset": 1538279,
+        "length": 1056,
+        "fingerprint": "b14a427d1ffafb8c"
+      },
+      "u7": {
+        "offset": 1543321,
+        "length": 1080,
+        "fingerprint": "00ef7465f083dee4"
+      }
+    },
+    {
+      "symbol": "visibleTrains",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1530445,
+        "length": 351,
+        "fingerprint": "ea25270ee3118206"
+      }
+    },
+    {
+      "symbol": "vl",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1636675,
+        "length": 178,
+        "fingerprint": "73646c8c6376e6eb"
+      },
+      "edge": {
+        "offset": 1640859,
+        "length": 178,
+        "fingerprint": "73646c8c6376e6eb"
+      },
+      "u7": {
+        "offset": 1652087,
+        "length": 389,
+        "fingerprint": "cc69bda9838d8bfb"
+      }
+    },
+    {
+      "symbol": "worldBounds",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1499468,
+        "length": 163,
+        "fingerprint": "4cf3da108827f0af"
+      }
+    },
+    {
+      "symbol": "worldProject",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": null,
+      "edge": null,
+      "u7": {
+        "offset": 1499363,
+        "length": 104,
+        "fingerprint": "1951b5ce60271d62"
+      }
+    },
+    {
+      "symbol": "yo",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1540753,
+        "length": 13738,
+        "fingerprint": "5dd621a7d08d6b6a"
+      },
+      "edge": {
+        "offset": 1540753,
+        "length": 13738,
+        "fingerprint": "5dd621a7d08d6b6a"
+      },
+      "u7": {
+        "offset": 1545819,
+        "length": 17006,
+        "fingerprint": "7484b5458007ceb5"
+      }
+    },
+    {
+      "symbol": "zo",
+      "kind": "function",
+      "status": "u7-only",
+      "ancestor": {
+        "offset": 1637080,
+        "length": 473,
+        "fingerprint": "c98055f29fd1d226"
+      },
+      "edge": {
+        "offset": 1641264,
+        "length": 473,
+        "fingerprint": "c98055f29fd1d226"
+      },
+      "u7": {
+        "offset": 1652703,
+        "length": 507,
+        "fingerprint": "94271aba97d1b6bd"
+      }
+    }
+  ],
+  "probe": {
+    "status": "PASS",
+    "sourceFunctions": [
+      {
+        "version": "ancestor",
+        "functions": [
+          "hh",
+          "si",
+          "Ye",
+          "di",
+          "Th",
+          "Ys",
+          "oa",
+          "$s",
+          "Fn",
+          "Ms",
+          "la",
+          "ua",
+          "restRenderX",
+          "poseH",
+          "restVisual",
+          "restOpaque",
+          "pickResident",
+          "restOccluded"
+        ],
+        "init": [
+          "Nt",
+          "ks",
+          "fa",
+          "ni",
+          "restGeometry"
+        ],
+        "resultSha256": "c2abfffe47c9242cad2f0451c7d755f9af614aa171e574fbcdb54115458d1512"
+      },
+      {
+        "version": "edge",
+        "functions": [
+          "hh",
+          "si",
+          "Ye",
+          "di",
+          "Th",
+          "Ys",
+          "oa",
+          "$s",
+          "Fn",
+          "Ms",
+          "la",
+          "ua",
+          "restRenderX",
+          "poseH",
+          "restVisual",
+          "restOpaque",
+          "pickResident",
+          "restOccluded"
+        ],
+        "init": [
+          "Nt",
+          "ks",
+          "fa",
+          "ni",
+          "restGeometry"
+        ],
+        "resultSha256": "c2abfffe47c9242cad2f0451c7d755f9af614aa171e574fbcdb54115458d1512"
+      },
+      {
+        "version": "u7",
+        "functions": [
+          "hh",
+          "si",
+          "Ye",
+          "di",
+          "Th",
+          "Ys",
+          "oa",
+          "$s",
+          "Fn",
+          "Ms",
+          "la",
+          "ua",
+          "restRenderX",
+          "poseH",
+          "restVisual",
+          "restOpaque",
+          "pickResident",
+          "restOccluded",
+          "unifiedGeometry",
+          "worldBounds",
+          "stationPassages",
+          "passageSupport",
+          "stationStep"
+        ],
+        "init": [
+          "Nt",
+          "ks",
+          "fa",
+          "ni",
+          "restGeometry",
+          "primaryStair",
+          "trainDoorOffset"
+        ],
+        "resultSha256": "c2abfffe47c9242cad2f0451c7d755f9af614aa171e574fbcdb54115458d1512"
+      }
+    ],
+    "equalAcrossAll": true,
+    "u7OnlyPassageProbe": [
+      {
+        "sign": -1,
+        "edge": 0,
+        "stairCentre": 5,
+        "stepCount": 61,
+        "first": {
+          "x": -0.1,
+          "y": 5,
+          "z": 0.12,
+          "supportId": "nc/stair/-1"
+        },
+        "next": {
+          "x": -0.15000000000000002,
+          "y": 5,
+          "z": 0.12,
+          "supportId": "nc/stair/-1"
+        },
+        "top": {
+          "x": -12.880000000000004,
+          "y": 5,
+          "z": 3.6,
+          "supportId": "nc/hall"
+        },
+        "hall": {
+          "x": -21.523333333333326,
+          "y": 5,
+          "z": 3.6,
+          "supportId": "nc/corridor/-1"
+        },
+        "outside": null
+      },
+      {
+        "sign": 1,
+        "edge": 164,
+        "stairCentre": 5,
+        "stepCount": 61,
+        "first": {
+          "x": 164.1,
+          "y": 5,
+          "z": 0.12,
+          "supportId": "nc/stair/1"
+        },
+        "next": {
+          "x": 164.15,
+          "y": 5,
+          "z": 0.12,
+          "supportId": "nc/stair/1"
+        },
+        "top": {
+          "x": 176.88000000000002,
+          "y": 5,
+          "z": 3.6,
+          "supportId": "nc/hall"
+        },
+        "hall": {
+          "x": 182.17666666666668,
+          "y": 5,
+          "z": 3.6,
+          "supportId": "nc/corridor/1"
+        },
+        "outside": null
+      }
+    ],
+    "results": {
+      "intersection": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "platform": {
+        "width": 164,
+        "depth": 10,
+        "columns": 80,
+        "benches": 9,
+        "valid": [
+          true,
+          false,
+          false
+        ],
+        "direct": false,
+        "route": [
+          {
+            "x": 3.499,
+            "y": 1.549
+          },
+          {
+            "x": 4.501,
+            "y": 1.549
+          },
+          {
+            "x": 5,
+            "y": 2.05
+          }
+        ],
+        "accepted": true,
+        "walked": [
+          {
+            "x": 3.1411382312486547,
+            "y": 1.9082960844577634
+          },
+          {
+            "x": 3.2822764624973093,
+            "y": 1.766592168915527
+          },
+          {
+            "x": 5,
+            "y": 2.05
+          }
+        ],
+        "allSegmentsClear": true,
+        "blockedEnd": null
+      },
+      "previewPaths": [
+        {
+          "id": 1,
+          "points": 116,
+          "length": 74.57833333333329,
+          "samples": [
+            {
+              "x": -79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": -94.144,
+              "y": 5.625,
+              "z": 3.500583333333302,
+              "label": "Лестница"
+            },
+            {
+              "x": -103.52333333333333,
+              "y": -3.5408333333333033,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": -110.26874999999998,
+              "y": -14,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": -122.47333333333333,
+              "y": -9,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "points": 116,
+          "length": 74.57833333333329,
+          "samples": [
+            {
+              "x": -79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": -94.144,
+              "y": 5.625,
+              "z": 3.500583333333302,
+              "label": "Лестница"
+            },
+            {
+              "x": -103.52333333333333,
+              "y": -3.5408333333333033,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": -96.77791666666667,
+              "y": -14,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": -84.57333333333332,
+              "y": -9,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "points": 116,
+          "length": 71.23166666666663,
+          "samples": [
+            {
+              "x": 79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": 93.47200000000001,
+              "y": 5.625,
+              "z": 3.3359166666666344,
+              "label": "Лестница"
+            },
+            {
+              "x": 100.17666666666666,
+              "y": -5.214166666666635,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": 92.59458333333333,
+              "y": -14,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": 81.22666666666666,
+              "y": -9,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "points": 116,
+          "length": 71.23166666666663,
+          "samples": [
+            {
+              "x": 79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": 93.47200000000001,
+              "y": 5.625,
+              "z": 3.3359166666666344,
+              "label": "Лестница"
+            },
+            {
+              "x": 100.17666666666666,
+              "y": -5.214166666666635,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": 107.75874999999999,
+              "y": -14,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": 119.12666666666667,
+              "y": -9,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "points": 116,
+          "length": 73.32833333333329,
+          "samples": [
+            {
+              "x": -79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": -93.85208333333331,
+              "y": 5.625,
+              "z": 3.48,
+              "label": "Лестница"
+            },
+            {
+              "x": -103.52333333333333,
+              "y": 14.165833333333303,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": -110.58124999999998,
+              "y": 24,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": -122.47333333333333,
+              "y": 19,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "points": 116,
+          "length": 73.32833333333329,
+          "samples": [
+            {
+              "x": -79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": -93.85208333333331,
+              "y": 5.625,
+              "z": 3.48,
+              "label": "Лестница"
+            },
+            {
+              "x": -103.52333333333333,
+              "y": 14.165833333333303,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": -96.46541666666667,
+              "y": 24,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": -84.57333333333332,
+              "y": 19,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "points": 116,
+          "length": 69.98166666666663,
+          "samples": [
+            {
+              "x": 79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": 93.25541666666665,
+              "y": 5.625,
+              "z": 3.2399999999999998,
+              "label": "Лестница"
+            },
+            {
+              "x": 100.17666666666666,
+              "y": 15.839166666666635,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": 92.28208333333333,
+              "y": 24,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": 81.22666666666666,
+              "y": 19,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "points": 116,
+          "length": 69.98166666666663,
+          "samples": [
+            {
+              "x": 79,
+              "y": 5.625,
+              "z": 0,
+              "label": "Лестница"
+            },
+            {
+              "x": 93.25541666666665,
+              "y": 5.625,
+              "z": 3.2399999999999998,
+              "label": "Лестница"
+            },
+            {
+              "x": 100.17666666666666,
+              "y": 15.839166666666635,
+              "z": 3.6,
+              "label": "Коридор"
+            },
+            {
+              "x": 108.07124999999999,
+              "y": 24,
+              "z": 5.04,
+              "label": "Лестница"
+            },
+            {
+              "x": 119.12666666666667,
+              "y": 19,
+              "z": 6.48,
+              "label": "Тротуар"
+            }
+          ]
+        }
+      ],
+      "track": [
+        [
+          0,
+          0
+        ],
+        [
+          -2.801320320710408,
+          -1.5975720705327063
+        ],
+        [
+          7.832033102828522,
+          -5.318245313803875
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0.6059525343585555,
+          -5.343390412054871
+        ],
+        [
+          4.157983621285341,
+          -2.900993563332517
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "cars": [
+        [
+          {
+            "x": -3121.28,
+            "w": 643.84
+          },
+          {
+            "x": -2477.44,
+            "w": 612.48
+          },
+          {
+            "x": -1864.96,
+            "w": 612.48
+          },
+          {
+            "x": -1252.48,
+            "w": 612.48
+          },
+          {
+            "x": -640,
+            "w": 612.48
+          },
+          {
+            "x": -27.519999999999982,
+            "w": 612.48
+          },
+          {
+            "x": 584.96,
+            "w": 612.48
+          },
+          {
+            "x": 1197.44,
+            "w": 643.84
+          },
+          {
+            "x": -32.652509765625,
+            "y": -0.12
+          }
+        ],
+        [
+          {
+            "x": -2481.28,
+            "w": 643.84
+          },
+          {
+            "x": -1837.44,
+            "w": 612.48
+          },
+          {
+            "x": -1224.96,
+            "w": 612.48
+          },
+          {
+            "x": -612.48,
+            "w": 612.48
+          },
+          {
+            "x": 0,
+            "w": 612.48
+          },
+          {
+            "x": 612.48,
+            "w": 612.48
+          },
+          {
+            "x": 1224.96,
+            "w": 612.48
+          },
+          {
+            "x": 1837.44,
+            "w": 643.84
+          },
+          {
+            "x": -12.652509765625,
+            "y": -0.12
+          }
+        ],
+        [
+          {
+            "x": -1841.2800000000002,
+            "w": 643.84
+          },
+          {
+            "x": -1197.44,
+            "w": 612.48
+          },
+          {
+            "x": -584.96,
+            "w": 612.48
+          },
+          {
+            "x": 27.519999999999982,
+            "w": 612.48
+          },
+          {
+            "x": 640,
+            "w": 612.48
+          },
+          {
+            "x": 1252.48,
+            "w": 612.48
+          },
+          {
+            "x": 1864.96,
+            "w": 612.48
+          },
+          {
+            "x": 2477.44,
+            "w": 643.84
+          },
+          {
+            "x": 7.347490234375,
+            "y": -0.12
+          }
+        ]
+      ],
+      "projections": [
+        {
+          "basis": {
+            "p": 6,
+            "a": 0,
+            "s": 0.10452846326765347,
+            "c": 0.9945218953682733,
+            "C": 1,
+            "S": -0.09533898305084745,
+            "T": 0
+          },
+          "pan": {
+            "cx": 9.166666666666666,
+            "cz": 31.59322293915311
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 6,
+            "a": 0,
+            "s": 0.10452846326765347,
+            "c": 0.9945218953682733,
+            "C": 1,
+            "S": 0,
+            "T": 0
+          },
+          "pan": {
+            "cx": 9.166666666666666,
+            "cz": 31.59322293915311
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 6,
+            "a": 0,
+            "s": 0.10452846326765347,
+            "c": 0.9945218953682733,
+            "C": 1,
+            "S": 0.09533898305084745,
+            "T": 0
+          },
+          "pan": {
+            "cx": 9.166666666666666,
+            "cz": 31.59322293915311
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 6,
+            "a": 0,
+            "s": 0.10452846326765347,
+            "c": 0.9945218953682733,
+            "C": 1,
+            "S": 0,
+            "T": 0
+          },
+          "pan": {
+            "cx": 9.166666666666666,
+            "cz": 31.59322293915311
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 18,
+            "a": 20,
+            "s": 0.3090169943749474,
+            "c": 0.9510565162951535,
+            "C": 0.9396926207859084,
+            "S": -0.3420201433256687,
+            "T": -0.3420201433256687
+          },
+          "pan": {
+            "cx": 9.113185189603406,
+            "cz": 34.13413295563895
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 18,
+            "a": 20,
+            "s": 0.3090169943749474,
+            "c": 0.9510565162951535,
+            "C": 0.9396926207859084,
+            "S": -0.3420201433256687,
+            "T": -0.3420201433256687
+          },
+          "pan": {
+            "cx": 9.113185189603406,
+            "cz": 34.13413295563895
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 18,
+            "a": 20,
+            "s": 0.3090169943749474,
+            "c": 0.9510565162951535,
+            "C": 0.9396926207859084,
+            "S": 0.3420201433256687,
+            "T": 0.3420201433256687
+          },
+          "pan": {
+            "cx": 9.113185189603406,
+            "cz": 27.826874398007252
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 18,
+            "a": 20,
+            "s": 0.3090169943749474,
+            "c": 0.9510565162951535,
+            "C": 0.9396926207859084,
+            "S": 0.3420201433256687,
+            "T": 0.3420201433256687
+          },
+          "pan": {
+            "cx": 9.113185189603406,
+            "cz": 27.826874398007252
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 35.26438968,
+            "a": 45,
+            "s": 0.5773502691503705,
+            "c": 0.8164965809554837,
+            "C": 0.7071067811865476,
+            "S": -0.7071067811865475,
+            "T": -0.7071067811865475
+          },
+          "pan": {
+            "cx": 8.82148869802242,
+            "cz": 47.52624921171879
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 35.26438968,
+            "a": 45,
+            "s": 0.5773502691503705,
+            "c": 0.8164965809554837,
+            "C": 0.7071067811865476,
+            "S": -0.7071067811865475,
+            "T": -0.7071067811865475
+          },
+          "pan": {
+            "cx": 8.82148869802242,
+            "cz": 47.52624921171879
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 35.26438968,
+            "a": 45,
+            "s": 0.5773502691503705,
+            "c": 0.8164965809554837,
+            "C": 0.7071067811865476,
+            "S": 0.7071067811865475,
+            "T": 0.7071067811865475
+          },
+          "pan": {
+            "cx": 8.82148869802242,
+            "cz": 9.813887552282472
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        },
+        {
+          "basis": {
+            "p": 35.26438968,
+            "a": 45,
+            "s": 0.5773502691503705,
+            "c": 0.8164965809554837,
+            "C": 0.7071067811865476,
+            "S": 0.7071067811865475,
+            "T": 0.7071067811865475
+          },
+          "pan": {
+            "cx": 8.82148869802242,
+            "cz": 9.813887552282472
+          },
+          "clamp": {
+            "cx": -140,
+            "cz": -500
+          }
+        }
+      ],
+      "rest": [
+        {
+          "k": 0,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 31,
+          "bounds": [
+            95,
+            26.5,
+            113,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 0,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 0,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 31,
+          "bounds": [
+            87,
+            26.5,
+            105,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 0,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 1,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 31,
+          "bounds": [
+            95.5,
+            27,
+            113,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 1,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 1,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 31,
+          "bounds": [
+            87,
+            27,
+            104.5,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 1,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 2,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 43,
+          "bounds": [
+            94.5,
+            27,
+            113,
+            66.5
+          ],
+          "hasOpaque": true,
+          "picked": 2,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 2,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 43,
+          "bounds": [
+            87,
+            27,
+            105.5,
+            66.5
+          ],
+          "hasOpaque": true,
+          "picked": 2,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 3,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            89,
+            3,
+            105,
+            51.5
+          ],
+          "hasOpaque": true,
+          "picked": 3,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 3,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            95,
+            3,
+            111,
+            51.5
+          ],
+          "hasOpaque": true,
+          "picked": 3,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 4,
+          "sign": -1,
+          "physicalOffset": 76,
+          "height": 31,
+          "bounds": [
+            86.5,
+            18.5,
+            121,
+            57
+          ],
+          "hasOpaque": true,
+          "picked": 4,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 4,
+          "sign": 1,
+          "physicalOffset": 76,
+          "height": 31,
+          "bounds": [
+            79,
+            18.5,
+            113.5,
+            57
+          ],
+          "hasOpaque": true,
+          "picked": 4,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 5,
+          "sign": -1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            82.5,
+            33,
+            124,
+            56.5
+          ],
+          "hasOpaque": true,
+          "picked": 5,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 5,
+          "sign": 1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            76,
+            33,
+            117.5,
+            56.5
+          ],
+          "hasOpaque": true,
+          "picked": 5,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 6,
+          "sign": -1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            96,
+            33,
+            124,
+            58.5
+          ],
+          "hasOpaque": true,
+          "picked": 6,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 6,
+          "sign": 1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            76,
+            33,
+            104,
+            58.5
+          ],
+          "hasOpaque": true,
+          "picked": 6,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 7,
+          "sign": -1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            77,
+            33,
+            123.5,
+            56.5
+          ],
+          "hasOpaque": true,
+          "picked": 7,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 7,
+          "sign": 1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            76.5,
+            33,
+            123,
+            56.5
+          ],
+          "hasOpaque": true,
+          "picked": 7,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 8,
+          "sign": -1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            77,
+            33,
+            123.5,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 8,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 8,
+          "sign": 1,
+          "physicalOffset": 76,
+          "height": 24,
+          "bounds": [
+            76.5,
+            33,
+            123,
+            54.5
+          ],
+          "hasOpaque": true,
+          "picked": 8,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 9,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            87,
+            -4,
+            106.5,
+            52.5
+          ],
+          "hasOpaque": true,
+          "picked": 9,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 9,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            93.5,
+            -4,
+            113,
+            52.5
+          ],
+          "hasOpaque": true,
+          "picked": 9,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 10,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            89,
+            -5,
+            107.5,
+            53
+          ],
+          "hasOpaque": true,
+          "picked": 10,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 10,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            92.5,
+            -5,
+            111,
+            53
+          ],
+          "hasOpaque": true,
+          "picked": 10,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 11,
+          "sign": -1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            92.5,
+            4,
+            110,
+            52
+          ],
+          "hasOpaque": true,
+          "picked": 11,
+          "outside": false,
+          "occluded": true
+        },
+        {
+          "k": 11,
+          "sign": 1,
+          "physicalOffset": 100,
+          "height": 51,
+          "bounds": [
+            90,
+            4,
+            107.5,
+            52
+          ],
+          "hasOpaque": true,
+          "picked": 11,
+          "outside": false,
+          "occluded": true
+        }
+      ]
+    }
+  }
+}
