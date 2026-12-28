@@ -1,0 +1,12 @@
+{
+  "roundtrip": "PASS: every byte identical",
+  "wrong_input": "PASS: rejected",
+  "existing_output": "PASS: rejected",
+  "existing_unpack_directory": "PASS: rejected",
+  "modified_shell": "PASS: rejected",
+  "modified_script": "PASS: rejected",
+  "modified_image": "PASS: rejected",
+  "missing_image": "PASS: rejected",
+  "changed_manifest": "PASS: rejected",
+  "restored": "PASS: every byte identical"
+}

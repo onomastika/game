@@ -1,0 +1,588 @@
+{
+  "format": "metropunk-edge-byte-roundtrip-v1",
+  "source": {
+    "commit": "af4aa229de8b1a12f751ef1a7188cc335bda1e02",
+    "path": "metropunk/integration/v0.9.6/index.html",
+    "bytes": 7015124,
+    "sha256": "98fb76a5d16084d13b2d83c50be3d62f9b54284fd0363b81724515a2ea316b19",
+    "git_blob": "39505bdcb03bbd49ebb433bfc4ec5fcdf64ec4e8"
+  },
+  "shell": {
+    "path": "shell.html.template",
+    "bytes": 10730,
+    "sha256": "8f17e26b540badbe6456ba04ea19b56c4cc347b9e7d966bba47f71cd7b447bf0"
+  },
+  "blocks": [
+    {
+      "path": "blocks/01-base.css",
+      "token": "@@METROPUNK_B3_BLOCK_01@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 607,
+      "source_body": {
+        "bytes": 1959,
+        "sha256": "b13f416a89c5d74ddc690b16b85816cc3bbb3087ab107d78a141375ae27bf146"
+      },
+      "bytes": 1959,
+      "sha256": "b13f416a89c5d74ddc690b16b85816cc3bbb3087ab107d78a141375ae27bf146"
+    },
+    {
+      "path": "blocks/02-compact.css",
+      "token": "@@METROPUNK_B3_BLOCK_02@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 2583,
+      "source_body": {
+        "bytes": 1455,
+        "sha256": "09983f3339dac607b74df6f0c6c3486081a70557727a2b42f2ba69f7a7751c23"
+      },
+      "bytes": 1455,
+      "sha256": "09983f3339dac607b74df6f0c6c3486081a70557727a2b42f2ba69f7a7751c23"
+    },
+    {
+      "path": "blocks/03-line-preview.css",
+      "token": "@@METROPUNK_B3_BLOCK_03@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 4559,
+      "source_body": {
+        "bytes": 2253,
+        "sha256": "2b65f87c2cb149370ac76e47ad9665dc50fe246ae46f9cccd04f859b442657ce"
+      },
+      "bytes": 2253,
+      "sha256": "2b65f87c2cb149370ac76e47ad9665dc50fe246ae46f9cccd04f859b442657ce"
+    },
+    {
+      "path": "blocks/04-speed-control.css",
+      "token": "@@METROPUNK_B3_BLOCK_04@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 6830,
+      "source_body": {
+        "bytes": 2091,
+        "sha256": "d524b100e610b3a361db318407414fff78c7df2b3e4c9de5c1b50f4b55d1cbb9"
+      },
+      "bytes": 2091,
+      "sha256": "d524b100e610b3a361db318407414fff78c7df2b3e4c9de5c1b50f4b55d1cbb9"
+    },
+    {
+      "path": "blocks/05-preview-layout.css",
+      "token": "@@METROPUNK_B3_BLOCK_05@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 8938,
+      "source_body": {
+        "bytes": 2737,
+        "sha256": "7d0bfb2d1968e8d76258539e1d812071e0838a08a9ea75f4041d9a5ff4063488"
+      },
+      "bytes": 2737,
+      "sha256": "7d0bfb2d1968e8d76258539e1d812071e0838a08a9ea75f4041d9a5ff4063488"
+    },
+    {
+      "path": "blocks/06-map-controls.css",
+      "token": "@@METROPUNK_B3_BLOCK_06@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 11691,
+      "source_body": {
+        "bytes": 938,
+        "sha256": "5d68af0d0a81f7826bd647365afc5f2e399bb04bff6dd226ce5fd712671a3cf8"
+      },
+      "bytes": 938,
+      "sha256": "5d68af0d0a81f7826bd647365afc5f2e399bb04bff6dd226ce5fd712671a3cf8"
+    },
+    {
+      "path": "blocks/07-viewport-base.css",
+      "token": "@@METROPUNK_B3_BLOCK_07@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 12644,
+      "source_body": {
+        "bytes": 3001,
+        "sha256": "f5b93b7bc00423e226c44e4c42e3f9d2efc74dd1e9d8ca16f64d4b66a0dcad6d"
+      },
+      "bytes": 3001,
+      "sha256": "f5b93b7bc00423e226c44e4c42e3f9d2efc74dd1e9d8ca16f64d4b66a0dcad6d"
+    },
+    {
+      "path": "blocks/08-line-preview.js",
+      "token": "@@METROPUNK_B3_BLOCK_08@@",
+      "kind": "script",
+      "tag_attributes": "",
+      "source_offset": 22036,
+      "source_body": {
+        "bytes": 1862,
+        "sha256": "8d8f695601976ef45a693d4a97e131adf5112219d49ffac2d2df604d2ce53483"
+      },
+      "bytes": 1862,
+      "sha256": "8d8f695601976ef45a693d4a97e131adf5112219d49ffac2d2df604d2ce53483"
+    },
+    {
+      "path": "blocks/09-metroEngine.js.template",
+      "token": "@@METROPUNK_B3_BLOCK_09@@",
+      "kind": "script",
+      "tag_attributes": " type=\"text/plain\" id=\"metroEngine\"",
+      "source_offset": 26140,
+      "source_body": {
+        "bytes": 6974853,
+        "sha256": "cc0ef2cfa9bec355040c4584d224fa4d6fd9aa0d9e64123f3c1acc32134a197d"
+      },
+      "bytes": 1689849,
+      "sha256": "ccc498c307dd20a9cb05c82bf7b81315bbf58b9163b616bc751b5c3e74c53cc4"
+    },
+    {
+      "path": "blocks/10-interface.js",
+      "token": "@@METROPUNK_B3_BLOCK_10@@",
+      "kind": "script",
+      "tag_attributes": "",
+      "source_offset": 7001231,
+      "source_body": {
+        "bytes": 4897,
+        "sha256": "662899e18bd8c06b01a93ba73cd46796a40e48bc7691d8a797339cd8ad2ce186"
+      },
+      "bytes": 4897,
+      "sha256": "662899e18bd8c06b01a93ba73cd46796a40e48bc7691d8a797339cd8ad2ce186"
+    },
+    {
+      "path": "blocks/11-hud-layout-fix.css",
+      "token": "@@METROPUNK_B3_BLOCK_11@@",
+      "kind": "style",
+      "tag_attributes": " id=\"hud-layout-fix\"",
+      "source_offset": 7006164,
+      "source_body": {
+        "bytes": 3751,
+        "sha256": "a4ccb343c78c215764812a0c891201263bc43fc3665a04e783685e0e73de6826"
+      },
+      "bytes": 3751,
+      "sha256": "a4ccb343c78c215764812a0c891201263bc43fc3665a04e783685e0e73de6826"
+    },
+    {
+      "path": "blocks/12-hud-layout-init.js",
+      "token": "@@METROPUNK_B3_BLOCK_12@@",
+      "kind": "script",
+      "tag_attributes": " id=\"hud-layout-init\"",
+      "source_offset": 7009952,
+      "source_body": {
+        "bytes": 465,
+        "sha256": "6f45a572d03507ed571e43517f590183cd082d96c0006f686f2f6fd2c36791bd"
+      },
+      "bytes": 465,
+      "sha256": "6f45a572d03507ed571e43517f590183cd082d96c0006f686f2f6fd2c36791bd"
+    },
+    {
+      "path": "blocks/13-viewport-lock.css",
+      "token": "@@METROPUNK_B3_BLOCK_13@@",
+      "kind": "style",
+      "tag_attributes": " id=\"viewport-lock\"",
+      "source_offset": 7010452,
+      "source_body": {
+        "bytes": 400,
+        "sha256": "d6dc883f6c664643cb8b5783943ca723091759b8c27a98178cf7115b80a4a6ca"
+      },
+      "bytes": 400,
+      "sha256": "d6dc883f6c664643cb8b5783943ca723091759b8c27a98178cf7115b80a4a6ca"
+    },
+    {
+      "path": "blocks/14-desktop-visibility.css",
+      "token": "@@METROPUNK_B3_BLOCK_14@@",
+      "kind": "style",
+      "tag_attributes": "",
+      "source_offset": 7010867,
+      "source_body": {
+        "bytes": 78,
+        "sha256": "6ccf8cafa1846a80b53a7870d65cfad71f1c9baaa41d8843ff92c8aae518b5d6"
+      },
+      "bytes": 78,
+      "sha256": "6ccf8cafa1846a80b53a7870d65cfad71f1c9baaa41d8843ff92c8aae518b5d6"
+    },
+    {
+      "path": "blocks/15-mobileStyle.css",
+      "token": "@@METROPUNK_B3_BLOCK_15@@",
+      "kind": "style",
+      "tag_attributes": " id=\"mobileStyle\" media=\"not all\"",
+      "source_offset": 7010993,
+      "source_body": {
+        "bytes": 2395,
+        "sha256": "fd16fe82f7614f1df6ed43bf9bfbc3e44f0750152aa651b3e9ce564682b40758"
+      },
+      "bytes": 2395,
+      "sha256": "fd16fe82f7614f1df6ed43bf9bfbc3e44f0750152aa651b3e9ce564682b40758"
+    },
+    {
+      "path": "blocks/16-phone-interface.js",
+      "token": "@@METROPUNK_B3_BLOCK_16@@",
+      "kind": "script",
+      "tag_attributes": "",
+      "source_offset": 7013405,
+      "source_body": {
+        "bytes": 1476,
+        "sha256": "3060da826822e4edfbbb99c6e5fd2c7cd6a79996b0e5513cf8929051a65eb03f"
+      },
+      "bytes": 1476,
+      "sha256": "3060da826822e4edfbbb99c6e5fd2c7cd6a79996b0e5513cf8929051a65eb03f"
+    },
+    {
+      "path": "blocks/17-service-worker-registration.js",
+      "token": "@@METROPUNK_B3_BLOCK_17@@",
+      "kind": "script",
+      "tag_attributes": "",
+      "source_offset": 7014899,
+      "source_body": {
+        "bytes": 208,
+        "sha256": "824ccf451e2edc3aeff8c32eda912622ad7e7f8b561ab781420d27188751f20b"
+      },
+      "bytes": 208,
+      "sha256": "824ccf451e2edc3aeff8c32eda912622ad7e7f8b561ab781420d27188751f20b"
+    }
+  ],
+  "images": [
+    {
+      "path": "assets/01-phaser-service-01.png",
+      "token": "@@METROPUNK_B3_IMAGE_01@@",
+      "mime": "image/png",
+      "source_offset": 118123,
+      "source_uri": {
+        "bytes": 54,
+        "sha256": "e2e5e5a08a30ddb07e29e12ace888ce534ccd345fb803fa8c6657fc7f71d675c"
+      },
+      "bytes": 24,
+      "sha256": "346904d9d765919b7f1533432fa13f39f7b395ee67d5d551064715bfe75d241c"
+    },
+    {
+      "path": "assets/02-phaser-white.png",
+      "token": "@@METROPUNK_B3_IMAGE_02@@",
+      "mime": "image/png",
+      "source_offset": 118725,
+      "source_uri": {
+        "bytes": 178,
+        "sha256": "b6e05d169ad4fe26d53afb358d8fdde3a1f71fedb89b7b419c88c2821acda936"
+      },
+      "bytes": 117,
+      "sha256": "35998019fdbb8736d1a6ac45e2117c51cc08edcaf064ada96bf6c675e24c4ff3"
+    },
+    {
+      "path": "assets/03-phaser-service-03.png",
+      "token": "@@METROPUNK_B3_IMAGE_03@@",
+      "mime": "image/png",
+      "source_offset": 160799,
+      "source_uri": {
+        "bytes": 78,
+        "sha256": "a85138021499cd5b7ff7985a2a8a0602ae3aa0b070b95a0e8aa747db41542ede"
+      },
+      "bytes": 42,
+      "sha256": "04e51871533eb2758ef503fab0a0281962a3400dc3dccdd230e75e6f6de1adb4"
+    },
+    {
+      "path": "assets/04-legacy.png",
+      "token": "@@METROPUNK_B3_IMAGE_04@@",
+      "mime": "image/png",
+      "source_offset": 1509895,
+      "source_uri": {
+        "bytes": 1099718,
+        "sha256": "f77b3b9e380efe13f563dd8fc5b65b6e71267ba0911f1fb48e58de614e66bb92"
+      },
+      "bytes": 824770,
+      "sha256": "7b5c21ce7bfe07562e0b2f36b8cfff191ac894b4d615884994716174e7c35a4e"
+    },
+    {
+      "path": "assets/05-db.png",
+      "token": "@@METROPUNK_B3_IMAGE_05@@",
+      "mime": "image/png",
+      "source_offset": 2609639,
+      "source_uri": {
+        "bytes": 715990,
+        "sha256": "cb15f3f2c526a682f1400da8a425fbffe202ea4fd760730299182a26bdaea0ee"
+      },
+      "bytes": 536975,
+      "sha256": "2848eb66848d474dcf8731af96b51f53cf057ec638c2730c267c76724b668a08"
+    },
+    {
+      "path": "assets/06-f11.png",
+      "token": "@@METROPUNK_B3_IMAGE_06@@",
+      "mime": "image/png",
+      "source_offset": 3325655,
+      "source_uri": {
+        "bytes": 632802,
+        "sha256": "0cb78cd7612acb579748ec83b6631e76b33888699d940fc0e82b102abe5f5b30"
+      },
+      "bytes": 474585,
+      "sha256": "7f243199e15bd7ba7839f49c8a7ca570a55a935027d37451774237ef69e0156b"
+    },
+    {
+      "path": "assets/07-new10.png",
+      "token": "@@METROPUNK_B3_IMAGE_07@@",
+      "mime": "image/png",
+      "source_offset": 3958483,
+      "source_uri": {
+        "bytes": 179074,
+        "sha256": "ccdabecdff1ab75ef52190f25fdeabdf960725b5b18256e66fd526b8802511ef"
+      },
+      "bytes": 134287,
+      "sha256": "2933a838698074aa51fbe81478857f3fa85f816f361a54fd75242be73bc0026d"
+    },
+    {
+      "path": "assets/08-birch.webp",
+      "token": "@@METROPUNK_B3_IMAGE_08@@",
+      "mime": "image/webp",
+      "source_offset": 4182652,
+      "source_uri": {
+        "bytes": 690915,
+        "sha256": "8bc5fd6d573882e47bdf12766278a5ee279aa05a5d758aeb1f08f7e265e72a3b"
+      },
+      "bytes": 518168,
+      "sha256": "a4d905924c81be655a762958ad7b7a5e39b59a6b8f8290ba504e20774514f72d"
+    },
+    {
+      "path": "assets/09-street.webp",
+      "token": "@@METROPUNK_B3_IMAGE_09@@",
+      "mime": "image/webp",
+      "source_offset": 4873593,
+      "source_uri": {
+        "bytes": 872463,
+        "sha256": "4863587fa0dd517faeb10857605cf08dcf7631328296c354cc25796d92f1a521"
+      },
+      "bytes": 654330,
+      "sha256": "1cff858f3c6c30423209b315f6c17e28123c04a0d94bade602f42a1957786e77"
+    },
+    {
+      "path": "assets/10-soil.webp",
+      "token": "@@METROPUNK_B3_IMAGE_10@@",
+      "mime": "image/webp",
+      "source_offset": 5746082,
+      "source_uri": {
+        "bytes": 312903,
+        "sha256": "e2de4f11d8a2562fbb991977b168ca89fecc22dc3430fdddf94562584646d4ba"
+      },
+      "bytes": 234660,
+      "sha256": "d491716715f7d77bd849deea9ec7cbeec52938d1a59e13bff187f2317ac851b3"
+    },
+    {
+      "path": "assets/11-room3.png",
+      "token": "@@METROPUNK_B3_IMAGE_11@@",
+      "mime": "image/png",
+      "source_offset": 6059011,
+      "source_uri": {
+        "bytes": 114994,
+        "sha256": "b6f866ab41a15f2358cfbcc78a136a065ea0878ebcc701c9baf71668d3086c2e"
+      },
+      "bytes": 86227,
+      "sha256": "f44a057917b372cd2692eb5ca74ae0cc9bdcf2fd730852e871d964851f536c2c"
+    },
+    {
+      "path": "assets/12-room4.png",
+      "token": "@@METROPUNK_B3_IMAGE_12@@",
+      "mime": "image/png",
+      "source_offset": 6174031,
+      "source_uri": {
+        "bytes": 64134,
+        "sha256": "6078db87b236180cad0c9c2367b549996164360762132f9d1cc57af32cde3a0f"
+      },
+      "bytes": 48083,
+      "sha256": "7912e2b9e3244bb437af42a8d41b6ce00ad1caa4cb464b7a2b4729428a40f428"
+    },
+    {
+      "path": "assets/13-room5.png",
+      "token": "@@METROPUNK_B3_IMAGE_13@@",
+      "mime": "image/png",
+      "source_offset": 6238191,
+      "source_uri": {
+        "bytes": 69346,
+        "sha256": "83fb5005c20599d5b3a890bee0db261d73fadd9de2bf8c3f970d4ee8dd51415d"
+      },
+      "bytes": 51993,
+      "sha256": "120b4638694a8a4fad8d52707c1312f35950088bc1c0ee3c24cf3da6fc5dc8ca"
+    },
+    {
+      "path": "assets/14-guest.png",
+      "token": "@@METROPUNK_B3_IMAGE_14@@",
+      "mime": "image/png",
+      "source_offset": 6307563,
+      "source_uri": {
+        "bytes": 1538,
+        "sha256": "f94fbd4b4da1d3c86d6c31b615ed1e4741bc260300dc0c52f2cdd061a05bf021"
+      },
+      "bytes": 1135,
+      "sha256": "52d117a752b0c148acae67cbbb2b055034b081ec909816895b0f18c93ced2553"
+    },
+    {
+      "path": "assets/15-person.png",
+      "token": "@@METROPUNK_B3_IMAGE_15@@",
+      "mime": "image/png",
+      "source_offset": 6309127,
+      "source_uri": {
+        "bytes": 4702,
+        "sha256": "f87c0fa337d301ec88f15f260d4ffdd156f353a2fb726f6abfb23ba906b666ab"
+      },
+      "bytes": 3509,
+      "sha256": "3c3a2e495bac3c8845ca651093ede439335c31da15b0863524429ad371f01375"
+    },
+    {
+      "path": "assets/16-stone0.png",
+      "token": "@@METROPUNK_B3_IMAGE_16@@",
+      "mime": "image/png",
+      "source_offset": 6313855,
+      "source_uri": {
+        "bytes": 7094,
+        "sha256": "ca74239b0fefa19e8e6d03f6479a5423bcc3a6cea4bdc0a6b3ea539567952c80"
+      },
+      "bytes": 5304,
+      "sha256": "69da9b69ceef123a889134675937adae4c2a562950f55d5b15d892c4fb3fb1ce"
+    },
+    {
+      "path": "assets/17-stone1.png",
+      "token": "@@METROPUNK_B3_IMAGE_17@@",
+      "mime": "image/png",
+      "source_offset": 6320975,
+      "source_uri": {
+        "bytes": 7026,
+        "sha256": "e4c4a381cc3ffb0c69d777e7bf79514aafa6f899bb978df8cf3ca86a7ed620a1"
+      },
+      "bytes": 5253,
+      "sha256": "eacae80158cd8ada7fea3b7c7e12e5b9094ba0b1536b3b09c092d18faec1f8d4"
+    },
+    {
+      "path": "assets/18-stone2.png",
+      "token": "@@METROPUNK_B3_IMAGE_18@@",
+      "mime": "image/png",
+      "source_offset": 6328027,
+      "source_uri": {
+        "bytes": 7146,
+        "sha256": "a8d3f86ca70cf6135f0725289170beb59d4405d1d98fa55405ec30226f7341bd"
+      },
+      "bytes": 5343,
+      "sha256": "6eb459d8f592df711c4b2e40b0270087203c1efdd7e82b220cbb1fdfcb012748"
+    },
+    {
+      "path": "assets/19-stone3.png",
+      "token": "@@METROPUNK_B3_IMAGE_19@@",
+      "mime": "image/png",
+      "source_offset": 6335199,
+      "source_uri": {
+        "bytes": 7138,
+        "sha256": "de113929b914827859e66f278eb0ac19d4158fc610357650d24a445d2d1a1d55"
+      },
+      "bytes": 5336,
+      "sha256": "bbfbc744472e50548ab301283a8d4b6c8da68364b1054a6facb435a2c220852b"
+    },
+    {
+      "path": "assets/20-stone4.png",
+      "token": "@@METROPUNK_B3_IMAGE_20@@",
+      "mime": "image/png",
+      "source_offset": 6342363,
+      "source_uri": {
+        "bytes": 7094,
+        "sha256": "a3761b55ea4215934728cd4627e8bbc93fe94060af309c75397f95742c3bd5b7"
+      },
+      "bytes": 5302,
+      "sha256": "fc3f59e26cefa4e9474af074bb22d4ca21084a5123b24faa2bc7b4023f3df4e6"
+    },
+    {
+      "path": "assets/21-stone5.png",
+      "token": "@@METROPUNK_B3_IMAGE_21@@",
+      "mime": "image/png",
+      "source_offset": 6349483,
+      "source_uri": {
+        "bytes": 7022,
+        "sha256": "23f82ccebd112190eec5d94a8a9cc9d6d5bcafcdbcf490f03b5c655a4444f3f9"
+      },
+      "bytes": 5250,
+      "sha256": "567280e88c16ee48f6f36d6ff4b8bff00b4611fbe432bab074c1929c7c55f853"
+    },
+    {
+      "path": "assets/22-stone6.png",
+      "token": "@@METROPUNK_B3_IMAGE_22@@",
+      "mime": "image/png",
+      "source_offset": 6356531,
+      "source_uri": {
+        "bytes": 6582,
+        "sha256": "71c4821c430d6ff110d8b1ea8bd999d5c088fe558924e57ff28c0e533264e7f4"
+      },
+      "bytes": 4918,
+      "sha256": "b86a47d7c175d3ac7212f104b935c1358b95ad0ad9ea2b948bedd670a66b3e98"
+    },
+    {
+      "path": "assets/23-stone7.png",
+      "token": "@@METROPUNK_B3_IMAGE_23@@",
+      "mime": "image/png",
+      "source_offset": 6363139,
+      "source_uri": {
+        "bytes": 6746,
+        "sha256": "12c3827578bd996c0b9e6e5a78f650e0fbf08ba41c71762f1fe3dcd09aee1238"
+      },
+      "bytes": 5041,
+      "sha256": "2d82fc97db4497ed450b27ec376c5a64eb483581cf403164a2d4ba597770f927"
+    },
+    {
+      "path": "assets/24-stone8.png",
+      "token": "@@METROPUNK_B3_IMAGE_24@@",
+      "mime": "image/png",
+      "source_offset": 6369911,
+      "source_uri": {
+        "bytes": 6734,
+        "sha256": "5c8124831fed3bc6583f03da366992244ca94726ccf4c79ff8c89a4616d9b044"
+      },
+      "bytes": 5032,
+      "sha256": "d8fa6d90cbed634739e713f89cd06b5ca56a5a9eaa84f85fb25e0c6dfb96f8f8"
+    },
+    {
+      "path": "assets/25-stone9.png",
+      "token": "@@METROPUNK_B3_IMAGE_25@@",
+      "mime": "image/png",
+      "source_offset": 6376671,
+      "source_uri": {
+        "bytes": 6702,
+        "sha256": "f35641e0838db92f36e72ef46d677257fee61916d8d3dd2930de6d89ddc74894"
+      },
+      "bytes": 5008,
+      "sha256": "cd0bc4bda2c4bf86a5da38d7fccb35de80fec7b0c6b9cbc9d03c3bb7a42f1ce5"
+    },
+    {
+      "path": "assets/26-stone10.png",
+      "token": "@@METROPUNK_B3_IMAGE_26@@",
+      "mime": "image/png",
+      "source_offset": 6383399,
+      "source_uri": {
+        "bytes": 6542,
+        "sha256": "c64f03dcaaf39f2d1946628b4568371b193e6e5b51d46d4d95ade29311124989"
+      },
+      "bytes": 4888,
+      "sha256": "38bcacb4e622db3e49aa82d36d93dfd14b8283814489a3a005795ed563301f1d"
+    },
+    {
+      "path": "assets/27-stone11.png",
+      "token": "@@METROPUNK_B3_IMAGE_27@@",
+      "mime": "image/png",
+      "source_offset": 6389967,
+      "source_uri": {
+        "bytes": 6610,
+        "sha256": "86443b499c432766a58cb2fc2110aad3fee8d0609e10b9434dfdd488ef9fb566"
+      },
+      "bytes": 4940,
+      "sha256": "84792858c6cd67a38710507e580b3084d329b0d9a56740b834f3eb02b3a6c677"
+    },
+    {
+      "path": "assets/28-micro77.png",
+      "token": "@@METROPUNK_B3_IMAGE_28@@",
+      "mime": "image/png",
+      "source_offset": 6506964,
+      "source_uri": {
+        "bytes": 400186,
+        "sha256": "617e86ad7d663c7fc53e22d156b1d67c0b0b2e9482ee8a579a59366bfb4cf266"
+      },
+      "bytes": 300123,
+      "sha256": "28698775542a28e2082b4c03a036ac79325104b2e76997cef1bbf807e57e6823"
+    },
+    {
+      "path": "assets/29-rest76.png",
+      "token": "@@METROPUNK_B3_IMAGE_29@@",
+      "mime": "image/png",
+      "source_offset": 6907163,
+      "source_uri": {
+        "bytes": 44218,
+        "sha256": "f45567a4dd0ec2fafea7fc9b6a91d2f8d5352f9d452eb0522839b4404461b1a3"
+      },
+      "bytes": 33145,
+      "sha256": "bef851ba0578e98d5e729f4843faba80d12a367d43c6f84fa9635e904bfef83c"
+    }
+  ]
+}
