@@ -1,0 +1,7 @@
+GeoBridge G9.1 regression report
+Base: current G8 revision 2.
+Confirmed defect: runner's first </body> replacement was inside a quoted string in the embedded engine, corrupting JavaScript. Original G8 output fails node --check on metroEngine. The existing visible attribution is retained; new output passes syntax checks for every script including metroEngine. This explains a possible interface-only failure; the exact reason the user's particular reload succeeded is not established.
+Startup controller waits for DOM readiness and the Phaser POST_RENDER event after the first dirty frame. A slow startup displays a non-blocking retry choice at 30 seconds. Exceptions before first frame leave a diagnostic and manual restart. Idle rendering retains the previous dirty-frame optimization, with an explicit first-frame/resize paint. No geometry or renderer algorithm rewrite.
+GeoBridge toggle reflects actual enabled state and invalidates the cached rendering directly.
+Regression results: 7 Python tests passed; the 7 Node startup scenarios passed on each of 3 generated HTML outputs; 24 syntax checks passed. Real inputs: 47 and 2110 objects; synthetic input: 1 object. No network acquisition or Windows launcher execution during this run.
+Full visual browser test: not run; Chromium executable missing (exit 127). CPU/memory performance not measured. Windows ZX-NOTE cold-start acceptance pending.

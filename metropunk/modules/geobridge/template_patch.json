@@ -1,0 +1,103 @@
+{
+  "base_commit": "af4aa229de8b1a12f751ef1a7188cc335bda1e02",
+  "base_path": "metropunk/integration/v0.9.6/index.html",
+  "base_sha256": "98fb76a5d16084d13b2d83c50be3d62f9b54284fd0363b81724515a2ea316b19",
+  "template_sha256": "6a567ac5326742de712a70b7e3202069f2f54f8bc985163e59a9fac1fc9c59b1",
+  "edits": [
+    {
+      "start": 133,
+      "end": 284,
+      "text": "\n\n"
+    },
+    {
+      "start": 6431050,
+      "end": 6431050,
+      "text": "const GB6=(()=>{const data=[];return data.map(([kind,sub,w,h,pts])=>{const p=pts.map(([x,y])=>[(x-82)*32,y]);return {kind,sub,w,h,p,b:[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))]}})})();\nwindow.GB6Stats={features:GB6.length,frames:0,lastMs:0,visible:0};\nconst GB63=(()=>{const groups=new Map(),size=64;GB6.forEach((q,id)=>{q.id=id;q.height=q.kind==='building'?Math.max(0,q.h||9):0;const [a,b,c,d]=q.b,k=Math.floor((a+c)/64/size)+','+Math.floor((b+d)/2/size);let g=groups.get(k);if(!g){g={b:[a,b,c,d],h:0,ids:[]};groups.set(k,g)}g.b=[Math.min(g.b[0],a),Math.min(g.b[1],b),Math.max(g.b[2],c),Math.max(g.b[3],d)];g.h=Math.max(g.h,q.height);g.ids.push(id)});return [...groups.values()]})();\nfunction gbCandidates(project,I){const ids=[];for(const g of GB63){const [a,b,c,d]=g.b;const p=project([a,b]),q=project([a,d]),r=project([c,b]),s=project([c,d]),h=project([a,b],g.h),dx=h[0]-p[0],dy=h[1]-p[1];if(Math.max(p[0],q[0],r[0],s[0])+Math.max(0,dx)<-100||Math.min(p[0],q[0],r[0],s[0])+Math.min(0,dx)>I.width+100||Math.max(p[1],q[1],r[1],s[1])+Math.max(0,dy)<-100||Math.min(p[1],q[1],r[1],s[1])+Math.min(0,dy)>I.height+100)continue;for(const id of g.ids)ids.push(id)}return ids.sort((a,b)=>a-b).map(id=>GB6[id])}\n"
+    },
+    {
+      "start": 6457964,
+      "end": 6458042,
+      "text": "(Mt===1&&window.GB6Enabled?void 0:(F(-4368,-22,7980,6,207.36,\"#969697\",7))),(Mt===1&&window.GB6Enabled?void 0:(F(-2624,-16,5248,3,207.36,\"#848386\",5))),(Mt===1&&window.GB6Enabled?void 0:("
+    },
+    {
+      "start": 6458092,
+      "end": 6458092,
+      "text": "))"
+    },
+    {
+      "start": 6459906,
+      "end": 6459906,
+      "text": "function gbSurface(){const start=performance.now();let visible=0;t.save();t.resetTransform();const project=(p,z=0)=>[2*yt*l(p[0],p[1]),2*yt*(v(p[0],p[1])-(207.36+z*32)*e)];function poly(p,color){t.beginPath();p.forEach(([X,Y],j)=>j?t.lineTo(X,Y):t.moveTo(X,Y));t.closePath();t.fillStyle=color;t.fill()}const buildings=[],ground=[];const candidates=gbCandidates(project,I);window.GB6Stats.candidates=candidates.length;for(const q of candidates){const [x0,y0,x1,y1]=q.b;const h=q.height;const corners=[[x0,y0],[x0,y1],[x1,y0],[x1,y1]].flatMap(p=>[project(p),project(p,h)]);const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);if(Math.max(...xs)<-100||Math.min(...xs)>I.width+100||Math.max(...ys)<-100||Math.min(...ys)>I.height+100)continue;visible++;if(q.kind==='building'){buildings.push([q,h,Math.max(...q.p.map(p=>project(p)[1]))]);continue;}ground.push(q); }for(const kind of ['area','road','line'])for(const q of ground){if(q.kind!==kind)continue;const p=q.p.map(p=>project(p));if(kind==='area')poly(p,'#83916f');else{t.beginPath();p.forEach(([X,Y],j)=>j?t.lineTo(X,Y):t.moveTo(X,Y));t.strokeStyle=kind==='road'?'#686e76':'#777b70';t.lineWidth=Math.max(1,(q.w||1)*32*yt*2*Math.max(.25,s));t.lineJoin='round';t.lineCap='round';t.stroke()}}buildings.sort((a,b)=>a[2]-b[2]);for(const [q,h] of buildings){const base=q.p.map(p=>project(p)),roof=q.p.map(p=>project(p,h));const sides=[];for(let j=1;j<base.length;j++)sides.push([base[j-1],base[j],roof[j],roof[j-1]]);sides.sort((a,b)=>Math.max(a[0][1],a[1][1])-Math.max(b[0][1],b[1][1]));for(const side of sides)poly(side,'#827b71');poly(roof,'#b3aca0')}t.restore();window.GB6Stats.frames++;window.GB6Stats.visible=visible;window.GB6Stats.lastMs=performance.now()-start;}\n"
+    },
+    {
+      "start": 6460080,
+      "end": 6460094,
+      "text": "if(!(Mt===1&&window.GB6Enabled))rt()}u&&Mt===1&&!window.GB6Enabled"
+    },
+    {
+      "start": 6485979,
+      "end": 6485979,
+      "text": "Mt===1&&Bt.city&&window.GB6Enabled&&gbSurface(),u&&"
+    },
+    {
+      "start": 6486042,
+      "end": 6486042,
+      "text": "!(Mt===1&&window.GB6Enabled)&&"
+    },
+    {
+      "start": 6501728,
+      "end": 6501728,
+      "text": "window.GB6Invalidate=()=>{qt=null;_t()};"
+    },
+    {
+      "start": 6999779,
+      "end": 6999779,
+      "text": "presented=false;"
+    },
+    {
+      "start": 7000183,
+      "end": 7000196,
+      "text": "window.GBStartup.fail"
+    },
+    {
+      "start": 7000253,
+      "end": 7000288,
+      "text": ";try{V=zo(W)}catch(e){if(!this.presented){window.GBStartup.fail(e);return}throw e}if("
+    },
+    {
+      "start": 7000599,
+      "end": 7000740,
+      "text": "const resized=this.scale.width!==Y||this.scale.height!==p;if(resized){this.scale.resize(Y,p);this.textures.get(\"station\").setSize(Y,p);this.layer.setSizeToFrame()}this.layer.setVisible(V||resized||!this.presented);if(V&&!this.presented){this.game.events.once(Ws.default.Core.Events.POST_RENDER,()=>{this.presented=true;window.GBStartup.frame()})}"
+    },
+    {
+      "start": 7001230,
+      "end": 7001230,
+      "text": " id=\"gb-startup\">\n(()=> {\n  const overlay=document.getElementById('periodStart');\n  const message=overlay.querySelector('p');\n  const options=overlay.querySelectorAll('[data-period]');\n  const retry=document.createElement('button');\n  retry.textContent='Перезапустить'; retry.hidden=true;\n  retry.onclick=()=>location.reload(); overlay.firstElementChild.append(retry);\n  message.setAttribute('role','status'); message.setAttribute('aria-live','polite');\n  let state='idle',timer,startedAt=0;\n  const set=(value,text)=>{state=value;overlay.dataset.startup=value;message.textContent=text};\n  const pending=()=>state==='loading'||state==='slow';\n  const fail=error=>{\n    if(!pending()) return;\n    clearTimeout(timer);set('error','Не удалось загрузить карту. Перезапустите игру.');\n    retry.hidden=false; console.error('GeoBridge startup:',error);\n  };\n  window.GBStartup={\n    get state(){return state},\n    get durationMs(){return startedAt?Math.round(performance.now()-startedAt):0},\n    start(launch){\n      if(state!=='idle')return false;\n      startedAt=performance.now();set('loading','Загрузка карты…');\n      options.forEach(b=>b.disabled=true);\n      timer=setTimeout(()=>{if(pending()){set('slow','Карта ещё загружается. Можно подождать или перезапустить.');retry.hidden=false;}},30000);\n      const schedule=()=>setTimeout(()=>{try{launch()}catch(e){fail(e)}},0);\n      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});\n      else schedule();\n      return true;\n    },\n    fail,\n    frame(){\n      if(!pending())return;\n      clearTimeout(timer);set('ready','Карта готова');overlay.remove();\n    }\n  };\n  window.addEventListener('error',e=>fail(e.error||e.message));\n  window.addEventListener('unhandledrejection',e=>fail(e.reason));\n})();\n</script><script"
+    },
+    {
+      "start": 7005777,
+      "end": 7005867,
+      "text": "const period=Number(e.target.dataset.period);window.GBStartup.start(()=>{window.metroPeriod=period;$('wall36').selectedIndex=p"
+    },
+    {
+      "start": 7005920,
+      "end": 7005992,
+      "text": "period?'Новый':'Старый'"
+    },
+    {
+      "start": 7006122,
+      "end": 7006122,
+      "text": ")}"
+    },
+    {
+      "start": 7014904,
+      "end": 7014963,
+      "text": "false"
+    },
+    {
+      "start": 7015118,
+      "end": 7015118,
+      "text": "script>window.GB6Enabled=false;const gb=document.createElement('button');gb.textContent='GeoBridge: '+(window.GB6Enabled?'вкл.':'выкл.');gb.id='gb-toggle';gb.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;padding:8px';gb.onclick=()=>{window.GB6Enabled=!window.GB6Enabled;gb.textContent='GeoBridge: '+(window.GB6Enabled?'вкл.':'выкл.');window.GB6Invalidate?.()};document.body.append(gb);const credit=document.createElement('a');credit.href='https://www.openstreetmap.org/copyright';credit.textContent='© OpenStreetMap contributors · ODbL';credit.style.cssText='position:fixed;bottom:8px;left:8px;z-index:99999;background:#fff;color:#222;font-size:11px';document.body.append(credit);</script><"
+    }
+  ]
+}

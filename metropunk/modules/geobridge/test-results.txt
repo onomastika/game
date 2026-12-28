@@ -1,0 +1,39 @@
+test_bbox (test_links.Links.test_bbox) ... ok
+test_equivalent (test_links.Links.test_equivalent) ... ok
+test_invalid (test_links.Links.test_invalid) ... ok
+test_dtd (test_g8.Audit.test_dtd) ... ok
+test_real_large (test_g8.Audit.test_real_large) ... map.osm 2110 {'road': 1397, 'line': 106, 'area': 221, 'building': 386} 8 scripts checked
+PASS first launch: wait for engine and rendered frame, no double launch
+PASS DOM loading: await DOMContentLoaded
+PASS slow startup remains recoverable without automatic reload
+PASS startup exception is visible, retry is manual
+PASS script parse and async errors are surfaced
+PASS Phaser first frame and resize, no hidden first frame or idle redraw
+PASS engine error before first frame leaves diagnostic visible
+7 startup tests passed
+ok
+test_real_small (test_g8.Audit.test_real_small) ... planet_10.068,48.135_10.071,48.137.txt 47 {'road': 14, 'building': 32, 'line': 1} 8 scripts checked
+PASS first launch: wait for engine and rendered frame, no double launch
+PASS DOM loading: await DOMContentLoaded
+PASS slow startup remains recoverable without automatic reload
+PASS startup exception is visible, retry is manual
+PASS script parse and async errors are surfaced
+PASS Phaser first frame and resize, no hidden first frame or idle redraw
+PASS engine error before first frame leaves diagnostic visible
+7 startup tests passed
+ok
+test_synthetic (test_g8.Audit.test_synthetic) ... fixture.osm 1 {'road': 1} 8 scripts checked
+PASS first launch: wait for engine and rendered frame, no double launch
+PASS DOM loading: await DOMContentLoaded
+PASS slow startup remains recoverable without automatic reload
+PASS startup exception is visible, retry is manual
+PASS script parse and async errors are surfaced
+PASS Phaser first frame and resize, no hidden first frame or idle redraw
+PASS engine error before first frame leaves diagnostic visible
+7 startup tests passed
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.751s
+
+OK
