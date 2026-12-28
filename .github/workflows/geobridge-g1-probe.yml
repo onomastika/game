@@ -2,7 +2,7 @@ name: GeoBridge G1 probe
 on:
   push:
     branches: [geobridge/g1-probe]
-    paths: ['.github/workflows/geobridge-g1-probe.yml', 'metropunk/tools/geobridge/fetch_osm.py']
+    paths: ['.github/workflows/geobridge-g1-probe.yml']
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch approximate Novye Cheryomushki test area
         run: python3 metropunk/tools/geobridge/fetch_osm.py --bbox 37.550,55.667,37.558,55.674
+      - name: Diagnostic summary
+        if: always()
+        run: |
+          if test -f geobridge-output/report.json; then
+            cat geobridge-output/report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: geobridge-g1
           path: geobridge-output/
