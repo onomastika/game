@@ -1,4 +1,4 @@
-# MetroPunk · Готовность графической архитектуры A1–A7
+# MetroPunk · Готовность графической архитектуры A1–B2
 
 29.12.2026 · Статическая сверка исходников и ресурсов. [Руководство v1.5](../../../docs/MetroPunk_Animation_and_Performance.md). Статусы относятся к проверенным версиям до коммита документации.
 
@@ -99,3 +99,50 @@ A1–A3 завершены как инвентаризация проверен�
 6. При потере состояния, стены, проходимости или управления остановить перенос на последнем проверенном шаге. Сохранить воспроизводимый сценарий. До отдельной приёмки оставлять Edge основной версией. Слияние и публикация в этот аудит не входят.
 
 Основания для повторных проверок — [U2–U7](https://github.com/onomastika/game/tree/9445356a57bfc222d32de9d917b687e13235528f/metropunk/audits/unified-world), [L7.7c](../l7.7c/REPORT.md) и руководство v1.5. A4–A7 выполнены аналитически. Проверок игры на устройстве, запуска сценариев, прототипирования и изменений кода не было.
+
+## B1–B2. Поиск исходных материалов и карта происхождения
+
+29.12.2026. Проверена основа main 38d314d35c79ec9b209abcea2c4949faa03aa3fc и кандидат U7 из A1. Просмотрены деревья 16 связанных веток GitHub и история пяти ключевых веток (до 25 коммитов каждой). В Библиотеке просмотрено 487 записей метаданных за три страницы (ZIP, HTML, JS, TS, JSON; фильтр по названиям проекта) и дополнительно выполнен целевой поиск названий Integration 096 / Unified / Edge source. Локально проверены 11 ZIP и 13 HTML. Исходный код игры не менялся. Генераторы и игру не запускали.
+
+### B1. Резервные копии и достоверность
+
+Побайтное совпадение подтверждено для следующих HTML (Git blob вычислен как SHA-1 от заголовка blob, длины и байтов):
+
+| Версия | Файл Библиотеки | Git-коммит / blob |
+|---|---|---|
+| L7.6 | [MetroPunk_Integration_096_L76.html](https://chatgpt.com/library?file_id=libfile_e484405f78a0819182a56683d253f8b3&account_id=personal) | [c12da7ae](https://github.com/onomastika/game/commit/c12da7aed180cd3fd00a221b86ff7188ded87354) / b7d01ec953567c4a6992f2762e422a5bec3a9bcc |
+| L7.7a.1 | [MetroPunk_Integration_096_L77a1.html](https://chatgpt.com/library?file_id=libfile_913372b301048191ba2502736b4f385a&account_id=personal) | [a75f5fec](https://github.com/onomastika/game/commit/a75f5fecf4ef6d2358447e45a3a0e254eda1b4c2) / 521f5c8e375a6429d283b2c7283ff39cd2743071 |
+| L7.7b | [MetroPunk_Integration_096_L77b.html](https://chatgpt.com/library?file_id=libfile_3574611d3c788191b608e652363ca10b&account_id=personal) | [7af5a03d](https://github.com/onomastika/game/commit/7af5a03dbd09ea53cc7de6eda9756c119ce1b9d3) / 374e157def4685831ef9b5671a864bb9f9633943 |
+| L7.7c | [MetroPunk_Integration_096_L77c.html](https://chatgpt.com/library?file_id=libfile_bc1f9c9762608191b7f20589f88c2a92&account_id=personal) | [d51d7fd2](https://github.com/onomastika/game/commit/d51d7fd2325c9b93c3481b1bf20823681a8c7292) / 0549f32261b9525d13f8bb26313b4c92060fc602 |
+| Edge v1.6 | [MetroPunk_Integration_096_L77c_Edge_v1.6.html](https://chatgpt.com/library?file_id=libfile_493eadf169148191911db2f998bce661&account_id=personal) | 39505bdcb03bbd49ebb433bfc4ec5fcdf64ec4e8 — неизменный blob main |
+
+Найдены также Edge v1.0–v1.5; метаданные всех шести промежуточных версий, локальные копии v1.4 и v1.5. Полная сверка промежуточных версий не требовалась.
+
+[MetroPunk_096_Unified_U7.html](https://chatgpt.com/library?file_id=libfile_6860c16a6c0881918660b5e0e1e99ca6&account_id=personal) — автономная поставка U7, 7 061 445 байт; GitHub — 7 061 794 байта. Все шесть присутствующих блоков script совпадают по SHA-256 UTF-8. В GitHub есть седьмой блок регистрации service worker. Оболочки не побайтно равны. В частности:
+
+- metroEngine — 6 990 807 байт, SHA-256 1d841dcdd36a5f9d58735ee94bdb2bcd18f9ad6d031a7c14455d2e381cfb1d38.
+- possession-p11-core — 30 027 байт, SHA-256 e68d831043472ca52069bb4355c833281422e2284bb512ed6f3e53c18a3e5ffe.
+
+Для переноса брать именно GitHub U7, а автономную копию — как резерв логики, не как замену PWA.
+
+### B2. Источники, доступные для повторного использования
+
+| Подсистема | Найденный источник | Проверка / ограничение |
+|---|---|---|
+| Окружение, основа движка | [Engine 0.3.3 на landscape](https://github.com/onomastika/game/tree/455bdab8d552af4cf0013c4429706662c0da310f/metropunk/engine-0.3.3) | Модульные src, сборщик, проверки, 20 идентичных файлов окружения (A3). Не полные исходники 0.9.6. |
+| Архитектурная работа v8.17 | [MetroPunk_Source_8.17.zip](https://chatgpt.com/library?file_id=libfile_c0ec3ddc1e10819193947d9f4a6151a5&account_id=personal) | v17.src, assemble.py, station.diff и контрольные сборки. Источник раннего отдельного проекта, не сборщик Edge. |
+| Готовые банки персонажей | [MetroPunk_T63g.zip](https://chatgpt.com/library?file_id=libfile_97a2673270088191965d689c1582a5ea&account_id=personal), [MetroPunk_P0_resources.zip](https://chatgpt.com/library?file_id=libfile_d9774f0202408191ad6eabaf08da7e7f&account_id=personal), [MetroPunk_F161_Source.zip](https://chatgpt.com/library?file_id=libfile_951b4c547fb081918a6e487d74fcd5e1&account_id=personal) | В каждом четыре PNG legacy, db, f11, new10 побайтно совпадают с Edge. actors.json в этих архивах также одинаков. Сохранять банки; не перерисовывать. |
+| Генерация персонажей | [MetroPunk_T63f.zip](https://chatgpt.com/library?file_id=libfile_14d34860093c81918e9455a6714efb0d&account_id=personal) | build.cjs, bake.cjs, raster.cjs, исходники банков и verify.cjs. Наличие исходников подтверждено; сборка точных PNG T63g не проверена. |
+| Микрожесты | [MetroPunk_L75.zip](https://chatgpt.com/library?file_id=libfile_a7cc70fdaeb0819194fd802b48c8785a&account_id=personal), [pack77c.cjs](../l7.7c/pack77c.cjs), [micro77-atlas.json](../l7.7c/micro77-atlas.json), [patch77c.cjs](../l7.7c/patch77c.cjs) | Все три SHA-256 источников crowd/poses/special совпадают с JSON. Все 308 прямоугольников микроатласа Edge сверены по видимым RGBA (RGB полностью прозрачных пикселей не учитывается). HTML L75 в ZIP равен отдельной поставке. SHA-256 L77b равен условию входа patch77c. |
+| Поза отдыха | [MetroPunk_L76c3a.zip](https://chatgpt.com/library?file_id=libfile_9e8d78fa30f881918d4b51f5ce8a179e&account_id=personal), [инструменты L7.7a.1](../l7.7a.1/) | rest.png в L76c3a отличается от rest76 Edge, включая видимые пиксели всех 12 ячеек. Для неизменной внешности брать встроенный rest76 из L76/L77a1/L77b/Edge (точное совпадение между ними), сохранить разметку rest77meta. Как заново получить именно rest76 из истории генераторов, не установлено. |
+| Анимация и мимика | [MetroPunk_L1-L7_RC_Handoff.zip](https://chatgpt.com/library?file_id=libfile_aa71c96c526c8191b409b1b910f1b499&account_id=personal), [MetroPunk_L7_RC.zip](https://chatgpt.com/library?file_id=libfile_c7ed3820c0dc8191b62443c202b79447&account_id=personal), [MetroPunk_F161_Adapter.zip](https://chatgpt.com/library?file_id=libfile_92456b3eeca88191aa291c0631a8e23c&account_id=personal) и F161 Source выше | Найдены исходные runtime, метаданные, демонстрации и проверки. Не считать их автоматически интегрированными в основной HTML. |
+| Первое лицо | [MetroPunk_Possession_P11_Integration.zip](https://chatgpt.com/library?file_id=libfile_e1e07c70f66081918183d429be32cc1c&account_id=personal) | contract.mjs, possession.mjs, assets.mjs, тесты, сборщик. Архив API 1.1; U7 содержит API 1.2, требует дополнительно getActorFrame и setLook, использует другой кэш и общий банк. Родство подтверждено именами/структурой функций; подмена исходником 1.1 приведёт к потере изменений. demo-world.mjs не переносить. |
+
+Для повторной проверки микроатласа: из Edge декодировать 28-е вхождение data:image/...; из формулы pack77c.cjs взять строки и колонки исходных кадров 80×128, из JSON — rect=[x,y,w,h,left,top]. Сравнить RGBA области (x,y,w,h) атласа с областью (col×80+left,row×128+top,w,h) исходного PNG. Сверка выполнена для 304 обычных и четырёх специальных кадров. Для обычных банков 4–7-е вхождения соответственно legacy, db, f11, new10. 29-е — rest76 (SHA-256 начинается bef851ba0578e98d).
+
+### Контрольная точка B2 и дальнейшие границы работы
+
+- **B1 DONE**: найдены и проверены резервные сборки, архивы, ветки и исторические материалы в доступной области поиска.
+- **B2 DONE (карта происхождения)**: подтверждены готовые источники банков, среды и микрожестов; уточнены самостоятельный модуль P1.1 и ограничения его переноса. Полная цепочка редактируемых исходников → Edge/U7 остаётся **PARTIAL**: не найдены полная модульная сборка Integration 0.9.6, source map и точный генератор rest76. Это отсутствие находки в проверенных ветках/типах файлов/названиях, а не доказательство отсутствия материалов в других местах.
+
+При отдельном разрешении B3 — обратимый разбор утверждённого Edge HTML без рефакторинга, изменения графики или выбора движка; обязательное условие — обратная сборка в точности того же Git blob. Повторно использовать выявленные ресурсы, не создавать их заново. Затем отдельными шагами B4–B6: выборочное выделение частей, согласование Edge/U7 по A7 и регрессии A5. Сохранить реализацию и результаты графического исследования независимыми до решения владельца. Эта запись фиксирует стратегическую карту источников, не решение о технологическом стеке и не разрешение на реализацию.
