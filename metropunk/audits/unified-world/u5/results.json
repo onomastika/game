@@ -1,0 +1,134 @@
+[
+  {
+    "name": "platform-1",
+    "total": 2693,
+    "checked": 1440,
+    "skipped": 79,
+    "submitted": 1322,
+    "reused": false,
+    "previous": 1343,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "diagonal-1",
+    "total": 2693,
+    "checked": 1328,
+    "skipped": 86,
+    "submitted": 383,
+    "reused": false,
+    "previous": 607,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "stairs-1",
+    "total": 2693,
+    "checked": 384,
+    "skipped": 145,
+    "submitted": 311,
+    "reused": false,
+    "previous": 357,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "down-1",
+    "total": 2693,
+    "checked": 2517,
+    "skipped": 11,
+    "submitted": 2414,
+    "reused": false,
+    "previous": 2438,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "hall-1",
+    "total": 2693,
+    "checked": 272,
+    "skipped": 152,
+    "submitted": 75,
+    "reused": false,
+    "previous": 84,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "corridor-1",
+    "total": 2693,
+    "checked": 400,
+    "skipped": 144,
+    "submitted": 284,
+    "reused": false,
+    "previous": 312,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "platform1",
+    "total": 2693,
+    "checked": 1381,
+    "skipped": 82,
+    "submitted": 1281,
+    "reused": false,
+    "previous": 1302,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "diagonal1",
+    "total": 2693,
+    "checked": 1285,
+    "skipped": 88,
+    "submitted": 347,
+    "reused": false,
+    "previous": 434,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "stairs1",
+    "total": 2693,
+    "checked": 325,
+    "skipped": 148,
+    "submitted": 252,
+    "reused": false,
+    "previous": 300,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "down1",
+    "total": 2693,
+    "checked": 2512,
+    "skipped": 12,
+    "submitted": 2450,
+    "reused": false,
+    "previous": 2474,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "hall1",
+    "total": 2693,
+    "checked": 213,
+    "skipped": 155,
+    "submitted": 42,
+    "reused": false,
+    "previous": 52,
+    "reference": 2693,
+    "different": 0
+  },
+  {
+    "name": "corridor1",
+    "total": 2693,
+    "checked": 405,
+    "skipped": 143,
+    "submitted": 285,
+    "reused": false,
+    "previous": 307,
+    "reference": 2693,
+    "different": 0
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "original": {
+    "pillar": {
+      "x": 4,
+      "y": 2.05,
+      "artIndex": 1
+    },
+    "isoX": -2496,
+    "firstPersonX": 4,
+    "collision": {
+      "left": 3.5,
+      "right": 4.5,
+      "top": 1.5499999999999998,
+      "bottom": 2.55
+    },
+    "blocks4": true,
+    "blocks6": false,
+    "occludes4": true,
+    "occludes6": false,
+    "floor": {
+      "x": 0,
+      "y": 5,
+      "w": 5248,
+      "d": 320,
+      "h": 0,
+      "z": 0
+    },
+    "bench": {
+      "x": -128,
+      "y": 4.3,
+      "w": 88,
+      "d": 19.2,
+      "h": 15,
+      "z": 0
+    },
+    "benchFirstPersonX": 78,
+    "benchBlocks78": true,
+    "benchBlocks80": false,
+    "columns": 80,
+    "benches": 9,
+    "faces": 2237
+  },
+  "shifted": {
+    "pillar": {
+      "x": 6,
+      "y": 2.05,
+      "artIndex": 1
+    },
+    "isoX": -2432,
+    "firstPersonX": 6,
+    "collision": {
+      "left": 5.5,
+      "right": 6.5,
+      "top": 1.5499999999999998,
+      "bottom": 2.55
+    },
+    "blocks4": false,
+    "blocks6": true,
+    "occludes4": false,
+    "occludes6": true,
+    "floor": {
+      "x": 0,
+      "y": 5,
+      "w": 5248,
+      "d": 320,
+      "h": 0,
+      "z": 0
+    },
+    "bench": {
+      "x": -64,
+      "y": 4.3,
+      "w": 88,
+      "d": 19.2,
+      "h": 15,
+      "z": 0
+    },
+    "benchFirstPersonX": 80,
+    "benchBlocks78": false,
+    "benchBlocks80": true,
+    "columns": 80,
+    "benches": 9,
+    "faces": 2237
+  }
+}
