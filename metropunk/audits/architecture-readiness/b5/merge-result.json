@@ -1,0 +1,408 @@
+{
+  "bytes": 7066004,
+  "sha256": "b58d4f1f01b551654749bb2c2085a7b171348fd7f5d4708d146cea530b6ea855",
+  "gitBlob": "7efb897eba4282e7995eec8984926f9485ae5cca",
+  "engineSha256": "a97fa76d6e5ed2472c5700ae77b8cff1ba64d62c34b95ce21e9db387ced940e8",
+  "rendererSha256": "936a74217ec4efbbb75cad1fdca05271dd08feb61a98ab3ef1e9ab203407f87e",
+  "resources": 29,
+  "reconciled": [
+    "H",
+    "R",
+    "vestibuleCornerWalls"
+  ],
+  "decisions": [
+    {
+      "ordinal": 0,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 1,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 2,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 3,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 4,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 5,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 6,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 7,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 8,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 9,
+      "name": "S",
+      "choice": "same"
+    },
+    {
+      "ordinal": 10,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 11,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 12,
+      "name": "L",
+      "choice": "same"
+    },
+    {
+      "ordinal": 13,
+      "name": "F",
+      "choice": "same"
+    },
+    {
+      "ordinal": 14,
+      "name": "G",
+      "choice": "same"
+    },
+    {
+      "ordinal": 15,
+      "name": "X",
+      "choice": "edge"
+    },
+    {
+      "ordinal": 16,
+      "name": "D",
+      "choice": "edge"
+    },
+    {
+      "ordinal": 17,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 18,
+      "name": "P",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 19,
+      "name": "U",
+      "choice": "edge"
+    },
+    {
+      "ordinal": 20,
+      "name": "R",
+      "choice": "manual-edge-art-plus-u7-data"
+    },
+    {
+      "ordinal": 21,
+      "name": "z",
+      "choice": "same"
+    },
+    {
+      "ordinal": 22,
+      "name": "b",
+      "choice": "edge"
+    },
+    {
+      "name": "edgeOuterStairWall",
+      "choice": "edge-added"
+    },
+    {
+      "name": "edgeStairCheek",
+      "choice": "edge-added"
+    },
+    {
+      "name": "edgeWallY",
+      "choice": "edge-added"
+    },
+    {
+      "name": "edgeV1Partitions",
+      "choice": "edge-added"
+    },
+    {
+      "name": "edgeV1WallsNear",
+      "choice": "edge-added"
+    },
+    {
+      "name": "vestibule2WallBand",
+      "choice": "edge-added"
+    },
+    {
+      "name": "vestibule2WallsNear",
+      "choice": "edge-added"
+    },
+    {
+      "ordinal": 23,
+      "name": "H",
+      "choice": "manual-edge-art-plus-u7-data"
+    },
+    {
+      "ordinal": 24,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 25,
+      "name": "j",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 26,
+      "name": "J",
+      "choice": "same"
+    },
+    {
+      "ordinal": 27,
+      "name": "rt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 28,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 29,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 30,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 31,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 32,
+      "name": "xt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 33,
+      "name": "at",
+      "choice": "edge"
+    },
+    {
+      "ordinal": 34,
+      "name": "vt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 35,
+      "name": "Et",
+      "choice": "same"
+    },
+    {
+      "ordinal": 36,
+      "name": "q",
+      "choice": "same"
+    },
+    {
+      "ordinal": 37,
+      "name": "ht",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 38,
+      "name": "pt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 39,
+      "name": "Ot",
+      "choice": "same"
+    },
+    {
+      "ordinal": 40,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 41,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 42,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 43,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 44,
+      "name": "It",
+      "choice": "same"
+    },
+    {
+      "ordinal": 45,
+      "name": "$t",
+      "choice": "same"
+    },
+    {
+      "ordinal": 46,
+      "name": "Gt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 47,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 48,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 49,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 50,
+      "name": "VariableDeclaration",
+      "choice": "same"
+    },
+    {
+      "ordinal": 51,
+      "name": "restCover",
+      "choice": "same"
+    },
+    {
+      "ordinal": 52,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 53,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 54,
+      "name": "ForOfStatement",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 55,
+      "name": "Jt",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 56,
+      "name": "de",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 57,
+      "name": "Vt",
+      "choice": "same"
+    },
+    {
+      "ordinal": 58,
+      "name": "ie",
+      "choice": "same"
+    },
+    {
+      "ordinal": 59,
+      "name": "ForOfStatement",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 60,
+      "name": "IfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 61,
+      "name": "ExpressionStatement",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 62,
+      "name": "IfStatement",
+      "choice": "u7"
+    },
+    {
+      "ordinal": 63,
+      "name": "Ct",
+      "choice": "same"
+    },
+    {
+      "ordinal": 64,
+      "name": "ve",
+      "choice": "same"
+    },
+    {
+      "ordinal": 65,
+      "name": "ForOfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 66,
+      "name": "ForOfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 67,
+      "name": "ForOfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 68,
+      "name": "ForOfStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 69,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    },
+    {
+      "ordinal": 70,
+      "name": "vestibuleCornerWalls",
+      "choice": "manual-edge-art-plus-u7-data"
+    },
+    {
+      "ordinal": 71,
+      "name": "fi",
+      "choice": "edge"
+    },
+    {
+      "ordinal": 72,
+      "name": "ExpressionStatement",
+      "choice": "same"
+    }
+  ]
+}
