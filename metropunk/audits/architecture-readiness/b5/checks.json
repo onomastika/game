@@ -1,0 +1,242 @@
+{
+  "render_candidate": [
+    {
+      "side": 0,
+      "sign": -1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "ec1c6942d939b724ef6fb1559c2d401442bc2f3fa36a647385ae67a15bd6e38a"
+    },
+    {
+      "side": 0,
+      "sign": -1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "11d67927bc64fc7f0c5cb527492d4285fbc7e6b94cf91cee689d5270e218f593"
+    },
+    {
+      "side": 0,
+      "sign": 1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "98164cbed8bcbd2e8b0e3c66892c27c8949f90ac8bd443273e44ba052b563491"
+    },
+    {
+      "side": 0,
+      "sign": 1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "42a992992f37d9dce69029e82eac46a7fa705e592e1ad12f457a82b6d25a8a32"
+    },
+    {
+      "side": 1,
+      "sign": -1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "6bc30230b9053df409b34ad6bb3e7cbe9903cb86f446b87b6098a824a7f69c0a"
+    },
+    {
+      "side": 1,
+      "sign": -1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "44035e710dac9d7856a3b5a3e234816b1cfd3d067a49f428ebbee687a51be66c"
+    },
+    {
+      "side": 1,
+      "sign": 1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "0eef5a2dada2e2842136c1576d67e67fba46aca4bdc7c83d28ff2dcaffcc9281"
+    },
+    {
+      "side": 1,
+      "sign": 1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "fb4f8e1b2d4f99e99f13bd13c674ba57a478593344ecf6f0d209144e2d82949e"
+    }
+  ],
+  "render_edge": [
+    {
+      "side": 0,
+      "sign": -1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "1e4a24ee0aa61891e0072b9d9f516e4bbe5341a856013faf6ca182357419723d"
+    },
+    {
+      "side": 0,
+      "sign": -1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "e1fcafe277e069f51b39b4595b5bdf12b402897e2a8989a13bd8adc4f0c5610b"
+    },
+    {
+      "side": 0,
+      "sign": 1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "b971e5554aa7a2cca41a20a538f9b232d286ca477368af2226d9d93895e72331"
+    },
+    {
+      "side": 0,
+      "sign": 1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "3638fbde95ece3636969b56597de580e6349f8502a0744096e6626dc9046ec8a"
+    },
+    {
+      "side": 1,
+      "sign": -1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "84c00197199112ea8c18864a38c6d4941b31a32b071b2ca4349e4a3adf4ce7ff"
+    },
+    {
+      "side": 1,
+      "sign": -1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "e3b06e38338d1baf4ed003a5eabfb507cd514585ac936c66f764d5d3982e9001"
+    },
+    {
+      "side": 1,
+      "sign": 1,
+      "mode": 0,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "f7b2ce03d561c73e5c4fc135353cf81142a0b1cb3240549e3362835f90f1ab53"
+    },
+    {
+      "side": 1,
+      "sign": 1,
+      "mode": 2,
+      "width": 1600,
+      "height": 904,
+      "nonzero": 1446400,
+      "sha256": "5d6339c2bc8cab5cf96126f6803c4980e353cff3decab34171ac40bc169c3f8e"
+    }
+  ],
+  "render_comparison": [
+    {
+      "case": "0_-1_0",
+      "different_pixels": 17289,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "0_-1_2",
+      "different_pixels": 12265,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "0_1_0",
+      "different_pixels": 19623,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "0_1_2",
+      "different_pixels": 13173,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "1_-1_0",
+      "different_pixels": 18526,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "1_-1_2",
+      "different_pixels": 15869,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "1_1_0",
+      "different_pixels": 16350,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    },
+    {
+      "case": "1_1_2",
+      "different_pixels": 13482,
+      "total_pixels": 1446400,
+      "bounds": [
+        0,
+        0,
+        1600,
+        904
+      ]
+    }
+  ],
+  "u7_probe": "PASS 5 open/close cycles, Escape + button, same scene and unchanged snapshot, no outstanding frame",
+  "browser": "BLOCKED: Chromium launcher present, executable missing. No real browser or mobile test executed."
+}
