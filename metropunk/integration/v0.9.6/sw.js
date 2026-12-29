@@ -1,4 +1,4 @@
-const CACHE='mpb5-7efb897eba42';
+const CACHE='mpb5-0ec07c12a386';
 const FILES=["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mpb5-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

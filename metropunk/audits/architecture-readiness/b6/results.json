@@ -1,0 +1,892 @@
+{
+  "u2-geometry": {
+    "exit": 0,
+    "wall_time": "1s",
+    "log": "{\n  \"status\": \"PASS\",\n  \"original\": {\n    \"pillar\": {\n      \"x\": 4,\n      \"y\": 2.05,\n      \"artIndex\": 1\n    },\n    \"isoX\": -2496,\n    \"firstPersonX\": 4,\n    \"collision\": {\n      \"left\": 3.5,\n      \"right\": 4.5,\n      \"top\": 1.5499999999999998,\n      \"bottom\": 2.55\n    },\n    \"blocks4\": true,\n    \"blocks6\": false,\n    \"occludes4\": true,\n    \"occludes6\": false,\n    \"floor\": {\n      \"x\": 0,\n      \"y\": 5,\n      \"w\": 5248,\n      \"d\": 320,\n      \"h\": 0,\n      \"z\": 0\n    },\n    \"bench\": {\n      \"x\": -128,\n      \"y\": 4.3,\n      \"w\": 88,\n      \"d\": 19.2,\n      \"h\": 15,\n      \"z\": 0\n    },\n    \"benchFirstPersonX\": 78,\n    \"benchBlocks78\": true,\n    \"benchBlocks80\": false,\n    \"columns\": 80,\n    \"benches\": 9,\n    \"faces\": 2693\n  },\n  \"shifted\": {\n    \"pillar\": {\n      \"x\": 6,\n      \"y\": 2.05,\n      \"artIndex\": 1\n    },\n    \"isoX\": -2432,\n    \"firstPersonX\": 6,\n    \"collision\": {\n      \"left\": 5.5,\n      \"right\": 6.5,\n      \"top\": 1.5499999999999998,\n      \"bottom\": 2.55\n    },\n    \"blocks4\": false,\n    \"blocks6\": true,\n    \"occludes4\": false,\n    \"occludes6\": true,\n    \"floor\": {\n      \"x\": 0,\n      \"y\": 5,\n      \"w\": 5248,\n      \"d\": 320,\n      \"h\": 0,\n      \"z\": 0\n    },\n    \"bench\": {\n      \"x\": -64,\n      \"y\": 4.3,\n      \"w\": 88,\n      \"d\": 19.2,\n      \"h\": 15,\n      \"z\": 0\n    },\n    \"benchFirstPersonX\": 80,\n    \"benchBlocks78\": false,\n    \"benchBlocks80\": true,\n    \"columns\": 80,\n    \"benches\": 9,\n    \"faces\": 2693\n  }\n}\n"
+  },
+  "u2-equivalence-edge": {
+    "exit": 0,
+    "wall_time": "6s",
+    "log": "PASS: 3 deterministic existing scenarios unchanged without possession\n"
+  },
+  "u2-equivalence-u7": {
+    "exit": 0,
+    "wall_time": "5s",
+    "log": "PASS: 3 deterministic existing scenarios unchanged without possession\n"
+  },
+  "u3-model": {
+    "exit": 0,
+    "wall_time": "5s",
+    "log": "{\n  \"status\": \"PASS\",\n  \"restLandmarks\": [\n    {\n      \"pose\": 0,\n      \"kind\": \"floor-seat\",\n      \"eyeHeight\": 0.8,\n      \"baseZ\": 0.15,\n      \"eyeDx\": -0.078,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 1,\n      \"kind\": \"floor-seat\",\n      \"eyeHeight\": 0.8,\n      \"baseZ\": 0.153,\n      \"eyeDx\": -0.063,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 2,\n      \"kind\": \"chair\",\n      \"eyeHeight\": 1.076,\n      \"baseZ\": 0.5,\n      \"eyeDx\": -0.063,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 3,\n      \"kind\": \"upright\",\n      \"eyeHeight\": 1.512,\n      \"baseZ\": 0,\n      \"eyeDx\": 0.094,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 4,\n      \"kind\": \"floor-seat\",\n      \"eyeHeight\": 1.02,\n      \"baseZ\": 0.22,\n      \"eyeDx\": 0.109,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 5,\n      \"kind\": \"side\",\n      \"eyeHeight\": 0.3,\n      \"baseZ\": 0.115,\n      \"eyeDx\": -0.563,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 6,\n      \"kind\": \"side\",\n      \"eyeHeight\": 0.3,\n      \"baseZ\": 0.134,\n      \"eyeDx\": -0.563,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 7,\n      \"kind\": \"supine\",\n      \"eyeHeight\": 0.31,\n      \"baseZ\": 0.112,\n      \"eyeDx\": -0.516,\n      \"pitch\": 0.7853981633974483\n    },\n    {\n      \"pose\": 8,\n      \"kind\": \"supine\",\n      \"eyeHeight\": 0.31,\n      \"baseZ\": 0.087,\n      \"eyeDx\": -0.531,\n      \"pitch\": 0.7853981633974483\n    },\n    {\n      \"pose\": 9,\n      \"kind\": \"upright\",\n      \"eyeHeight\": 1.665,\n      \"baseZ\": 0,\n      \"eyeDx\": -0.031,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 10,\n      \"kind\": \"upright\",\n      \"eyeHeight\": 1.895,\n      \"baseZ\": 0,\n      \"eyeDx\": 0.063,\n      \"pitch\": 0\n    },\n    {\n      \"pose\": 11,\n      \"kind\": \"upright\",\n      \"eyeHeight\": 1.569,\n      \"baseZ\": 0,\n      \"eyeDx\": -0.078,\n      \"pitch\": 0\n    }\n  ],\n  \"camps\": {\n    \"left\": [\n      {\n        \"id\": \"vera\",\n        \"pose\": 2,\n        \"eyeHeight\": 1.076,\n        \"offset\": 0,\n        \"eyeOffset\": -0.063,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"oleg\",\n        \"pose\": 10,\n        \"eyeHeight\": 1.895,\n        \"offset\": 0,\n        \"eyeOffset\": 0.063,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"nina\",\n        \"pose\": -1,\n        \"eyeHeight\": 1.378,\n        \"offset\": 0,\n        \"eyeOffset\": 0,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"lev\",\n        \"pose\": 5,\n        \"eyeHeight\": 0.3,\n        \"offset\": -0.75,\n        \"eyeOffset\": -1.313,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"ira\",\n        \"pose\": 11,\n        \"eyeHeight\": 1.569,\n        \"offset\": 0,\n        \"eyeOffset\": -0.078,\n        \"eyeClamped\": false\n      }\n    ],\n    \"leftTransition\": {\n      \"from\": 5,\n      \"to\": 4,\n      \"minute\": 0,\n      \"eyeHeight\": 1.02,\n      \"testDeadlineOverride\": true\n    },\n    \"right\": [\n      {\n        \"id\": \"vera\",\n        \"pose\": 0,\n        \"eyeHeight\": 0.8,\n        \"offset\": 0,\n        \"eyeOffset\": -0.078,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"oleg\",\n        \"pose\": 10,\n        \"eyeHeight\": 1.895,\n        \"offset\": 0,\n        \"eyeOffset\": 0.063,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"nina\",\n        \"pose\": -1,\n        \"eyeHeight\": 1.378,\n        \"offset\": 0,\n        \"eyeOffset\": 0,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"lev\",\n        \"pose\": 6,\n        \"eyeHeight\": 0.3,\n        \"offset\": -0.75,\n        \"eyeOffset\": -1.313,\n        \"eyeClamped\": false\n      },\n      {\n        \"id\": \"ira\",\n        \"pose\": 11,\n        \"eyeHeight\": 1.569,\n        \"offset\": 0,\n        \"eyeOffset\": -0.078,\n        \"eyeClamped\": false\n      }\n    ],\n    \"rightTransition\": {\n      \"from\": 6,\n      \"to\": 4,\n      \"minute\": 0,\n      \"eyeHeight\": 1.02,\n      \"testDeadlineOverride\": true\n    }\n  },\n  \"micro\": {\n    \"code\": 4,\n    \"cell\": 114,\n    \"sharedCrop\": true,\n    \"independentOfStrategicZoom\": true,\n    \"minute\": 15\n  },\n  \"walking\": {\n    \"manualMotionActuallyMoved\": true,\n    \"duplicateSyncPreservesGait\": true,\n    \"acquisitionExitsRest\": true,\n    \"resetClearsLook\": true\n  },\n  \"look\": {\n    \"yaw\": 0.6,\n    \"pitch\": 0.4,\n    \"modelPositionUnchanged\": true,\n    \"clockUnchanged\": true\n  },\n  \"readOnlySnapshots\": true\n}\n"
+  },
+  "u3-canvas": {
+    "exit": 0,
+    "wall_time": "3s",
+    "log": "PASS: actual Canvas2D renderer mounted with DOM double; image strips drawn: 64 ; diagonal look, per-resident gaze restore and level verified.\n"
+  },
+  "u4-routes": {
+    "exit": 0,
+    "wall_time": "3s",
+    "log": "PASS -1 30 risers, landing, hall, both corridor arms, parked AI, resume and return, matching iso and perspective coordinates\nPASS 1 30 risers, landing, hall, both corridor arms, parked AI, resume and return, matching iso and perspective coordinates\n"
+  },
+  "u5-render": {
+    "exit": 0,
+    "wall_time": "3s",
+    "log": "[\n  {\n    \"name\": \"platform-1\",\n    \"total\": 2693,\n    \"checked\": 1440,\n    \"skipped\": 79,\n    \"submitted\": 1322,\n    \"reused\": false,\n    \"previous\": 1343,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"diagonal-1\",\n    \"total\": 2693,\n    \"checked\": 1328,\n    \"skipped\": 86,\n    \"submitted\": 383,\n    \"reused\": false,\n    \"previous\": 607,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"stairs-1\",\n    \"total\": 2693,\n    \"checked\": 384,\n    \"skipped\": 145,\n    \"submitted\": 311,\n    \"reused\": false,\n    \"previous\": 357,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"down-1\",\n    \"total\": 2693,\n    \"checked\": 2517,\n    \"skipped\": 11,\n    \"submitted\": 2414,\n    \"reused\": false,\n    \"previous\": 2438,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"hall-1\",\n    \"total\": 2693,\n    \"checked\": 272,\n    \"skipped\": 152,\n    \"submitted\": 75,\n    \"reused\": false,\n    \"previous\": 84,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"corridor-1\",\n    \"total\": 2693,\n    \"checked\": 400,\n    \"skipped\": 144,\n    \"submitted\": 284,\n    \"reused\": false,\n    \"previous\": 312,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"platform1\",\n    \"total\": 2693,\n    \"checked\": 1381,\n    \"skipped\": 82,\n    \"submitted\": 1281,\n    \"reused\": false,\n    \"previous\": 1302,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"diagonal1\",\n    \"total\": 2693,\n    \"checked\": 1285,\n    \"skipped\": 88,\n    \"submitted\": 347,\n    \"reused\": false,\n    \"previous\": 434,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"stairs1\",\n    \"total\": 2693,\n    \"checked\": 325,\n    \"skipped\": 148,\n    \"submitted\": 252,\n    \"reused\": false,\n    \"previous\": 300,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"down1\",\n    \"total\": 2693,\n    \"checked\": 2512,\n    \"skipped\": 12,\n    \"submitted\": 2450,\n    \"reused\": false,\n    \"previous\": 2474,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"hall1\",\n    \"total\": 2693,\n    \"checked\": 213,\n    \"skipped\": 155,\n    \"submitted\": 42,\n    \"reused\": false,\n    \"previous\": 52,\n    \"reference\": 2693,\n    \"different\": 0\n  },\n  {\n    \"name\": \"corridor1\",\n    \"total\": 2693,\n    \"checked\": 405,\n    \"skipped\": 143,\n    \"submitted\": 285,\n    \"reused\": false,\n    \"previous\": 307,\n    \"reference\": 2693,\n    \"different\": 0\n  }\n]\n"
+  },
+  "u6-trains": {
+    "exit": 0,
+    "wall_time": "3s",
+    "log": "[[\"approach\",[[false,18,6,false],[true,0,0,false]]],[\"stop\",[[false,0,0,false],[true,0,0,false]]],[\"paused\",[[false,0,0,false],[true,0,0,false]]],[\"closed\",[[false,0,0,false],[true,0,0,false]]],[\"open\",[[false,0,0,true],[true,0,0,false]]],[\"again\",[[false,0,0,false],[true,0,0,false]]],[\"near\",[[false,24.5,7,false],[true,0,0,false]]],[\"departure\",[[false,-4.5,3,false]]],[\"braked\",[[false,-9,0,false]]],[\"held\",[[false,-9,0,false]]]]\n"
+  },
+  "u7-lifecycle": {
+    "exit": 0,
+    "wall_time": "2s",
+    "log": "PASS 5 open/close cycles, Escape + button, same scene and unchanged snapshot, no outstanding frame\n"
+  },
+  "l77c-atlas-animation": {
+    "exit": 0,
+    "wall_time": "16s",
+    "log": "{\n  \"atlas\": {\n    \"extracted\": 308,\n    \"unique\": 308,\n    \"feetChecks\": 228,\n    \"width\": 1024,\n    \"height\": 1100,\n    \"rgbaBytes\": 4505600,\n    \"pngBytes\": 300123\n  },\n  \"walkCells\": 640,\n  \"renderedCells\": 308,\n  \"idle\": [\n    {\n      \"side\": \"left\",\n      \"minute\": 360,\n      \"counts\": {\n        \"nina\": 5,\n        \"oleg\": 3,\n        \"vera\": 5,\n        \"ira\": 3\n      },\n      \"activeMinutes\": 96,\n      \"overlapMinutes\": 1,\n      \"seen\": {\n        \"nina\": [\n          4,\n          5,\n          6,\n          1,\n          2,\n          3,\n          7,\n          8,\n          9,\n          10\n        ],\n        \"oleg\": [\n          2,\n          1\n        ],\n        \"vera\": [\n          2,\n          1\n        ],\n        \"ira\": [\n          2,\n          1\n        ]\n      }\n    },\n    {\n      \"side\": \"right\",\n      \"minute\": 360,\n      \"counts\": {\n        \"nina\": 5,\n        \"oleg\": 5,\n        \"ira\": 3,\n        \"vera\": 3\n      },\n      \"activeMinutes\": 96,\n      \"overlapMinutes\": 3,\n      \"seen\": {\n        \"nina\": [\n          4,\n          5,\n          6,\n          1,\n          2,\n          3,\n          7,\n          8,\n          9,\n          10\n        ],\n        \"oleg\": [\n          2,\n          1\n        ],\n        \"ira\": [\n          2,\n          1\n        ],\n        \"vera\": [\n          2,\n          1\n        ]\n      }\n    }\n  ],\n  \"full\": [\n    {\n      \"side\": \"left\",\n      \"minute\": 1440,\n      \"observations\": 2817,\n      \"events\": 65,\n      \"eligible\": [\n        \"nina\",\n        \"oleg\",\n        \"ira\",\n        \"vera\"\n      ],\n      \"gestured\": [\n        \"nina\",\n        \"oleg\",\n        \"ira\",\n        \"vera\"\n      ],\n      \"conflicts\": 0\n    },\n    {\n      \"side\": \"right\",\n      \"minute\": 1440,\n      \"observations\": 2585,\n      \"events\": 55,\n      \"eligible\": [\n        \"nina\",\n        \"oleg\",\n        \"ira\",\n        \"vera\"\n      ],\n      \"gestured\": [\n        \"nina\",\n        \"oleg\",\n        \"ira\",\n        \"vera\"\n      ],\n      \"conflicts\": 0\n    }\n  ],\n  \"pauseAndZoom\": [\n    {\n      \"side\": \"left\",\n      \"combos\": 24,\n      \"unchanged\": true\n    },\n    {\n      \"side\": \"right\",\n      \"combos\": 24,\n      \"unchanged\": true\n    }\n  ],\n  \"dispatch\": [\n    {\n      \"side\": \"left\",\n      \"immediate\": true\n    },\n    {\n      \"side\": \"right\",\n      \"immediate\": true\n    }\n  ],\n  \"special\": [\n    {\n      \"side\": \"left\",\n      \"directions\": 16,\n      \"specialDirection\": 2,\n      \"otherDirections\": \"generic\",\n      \"fastSpeed\": \"neutral\"\n    },\n    {\n      \"side\": \"right\",\n      \"directions\": 16,\n      \"specialDirection\": 2,\n      \"otherDirections\": \"generic\",\n      \"fastSpeed\": \"neutral\"\n    }\n  ],\n  \"skip\": [\n    {\n      \"side\": \"left\",\n      \"oneOrZero\": true\n    },\n    {\n      \"side\": \"right\",\n      \"oneOrZero\": true\n    }\n  ],\n  \"fallback\": [\n    {\n      \"side\": \"left\",\n      \"missingAtlas\": \"base\"\n    },\n    {\n      \"side\": \"right\",\n      \"missingAtlas\": \"base\"\n    }\n  ]\n}\n"
+  },
+  "l77c-isolated": {
+    "exit": 0,
+    "wall_time": "6s",
+    "log": "[\n  {\n    side: 'left',\n    who: 'vera',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'left',\n    who: 'oleg',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'left',\n    who: 'nina',\n    variants: 112,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'left',\n    who: 'lev',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'left',\n    who: 'ira',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'right',\n    who: 'vera',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'right',\n    who: 'oleg',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'right',\n    who: 'nina',\n    variants: 112,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'right',\n    who: 'lev',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  },\n  {\n    side: 'right',\n    who: 'ira',\n    variants: 48,\n    centerHits: 8,\n    interrupted: true\n  }\n]\n"
+  },
+  "l77c-rest": {
+    "exit": 0,
+    "wall_time": "7s",
+    "log": "{\n  \"scheduled\": 53,\n  \"idle\": [\n    {\n      \"side\": \"left\",\n      \"minute\": 360,\n      \"seen\": {\n        \"2\": [\n          -1,\n          2\n        ],\n        \"3\": [\n          -1,\n          10\n        ],\n        \"4\": [\n          -1\n        ],\n        \"5\": [\n          -1,\n          11\n        ],\n        \"15\": [\n          -1,\n          4,\n          5,\n          6,\n          7,\n          8\n        ]\n      },\n      \"changes\": 33,\n      \"maxSimul\": 1\n    },\n    {\n      \"side\": \"right\",\n      \"minute\": 360,\n      \"seen\": {\n        \"2\": [\n          -1,\n          0,\n          1\n        ],\n        \"3\": [\n          -1,\n          10\n        ],\n        \"4\": [\n          -1\n        ],\n        \"5\": [\n          -1,\n          11\n        ],\n        \"15\": [\n          -1,\n          4,\n          5,\n          6,\n          7,\n          8\n        ]\n      },\n      \"changes\": 35,\n      \"maxSimul\": 1\n    }\n  ],\n  \"full\": [\n    {\n      \"side\": \"left\",\n      \"minute\": 1440,\n      \"observations\": 4017,\n      \"transitions\": 133,\n      \"bad\": 0,\n      \"events\": [\n        {\n          \"minute\": 509,\n          \"choice\": \"decline\"\n        },\n        {\n          \"minute\": 509,\n          \"choice\": \"queue\"\n        }\n      ]\n    },\n    {\n      \"side\": \"right\",\n      \"minute\": 1440,\n      \"observations\": 4224,\n      \"transitions\": 130,\n      \"bad\": 0,\n      \"events\": [\n        {\n          \"minute\": 508,\n          \"choice\": \"decline\"\n        },\n        {\n          \"minute\": 508,\n          \"choice\": \"queue\"\n        }\n      ]\n    }\n  ],\n  \"worst\": [\n    {\n      \"label\": \"initial\",\n      \"side\": \"left\",\n      \"minute\": 0,\n      \"d\": -1,\n      \"scale\": 0.5,\n      \"slot\": 2,\n      \"k\": 2,\n      \"count\": 1539,\n      \"bad\": 0\n    },\n    {\n      \"label\": \"initial\",\n      \"side\": \"left\",\n      \"minute\": 0,\n      \"d\": -1,\n      \"scale\": 0.5,\n      \"slot\": 3,\n      \"k\": 10,\n      \"count\": 2409,\n      \"bad\": 0\n    },\n    {\n      \"label\": \"initial\",\n      \"side\": \"left\",\n      \"minute\": 0,\n      \"d\": -1,\n      \"scale\": 0.5,\n      \"slot\": 5,\n      \"k\": 11,\n      \"count\": 2046,\n      \"bad\": 0\n    },\n    {\n      \"label\": \"initial\",\n      \"side\": \"left\",\n      \"minute\": 0,\n      \"d\": -1,\n      \"scale\": 0.5,\n      \"slot\": 15,\n      \"k\": 5,\n      \"count\": 2056,\n      \"bad\": 0\n    },\n    {\n      \"label\": \"initial\",\n      \"side\": \"left\",\n      \"minute\": 0,\n      \"d\": -1,\n      \"scale\": 1,\n      \"slot\": 2,\n      \"k\": 2,\n      \"count\": 1539,\n      \"bad\": 0\n    }\n  ],\n  \"view\": [\n    {\n      \"side\": \"left\",\n      \"minute\": 360,\n      \"unchanged\": true\n    },\n    {\n      \"side\": \"right\",\n      \"minute\": 360,\n      \"unchanged\": true\n    }\n  ]\n}\n"
+  },
+  "l77b-model-edge": {
+    "exit": 0,
+    "wall_time": "2s",
+    "log": "left 1440 12f6b666ae32139fa9c22da6059a7232a11fe26f9e0cc062e726fa3d7dc2912c\nright 1440 051b1161ea5a3dce781fba5410c0d39188fe1192dc0b33866fa9ca0d08fe5e51\n"
+  },
+  "l77b-model-candidate": {
+    "exit": 0,
+    "wall_time": "1s",
+    "log": "left 1440 12f6b666ae32139fa9c22da6059a7232a11fe26f9e0cc062e726fa3d7dc2912c\nright 1440 051b1161ea5a3dce781fba5410c0d39188fe1192dc0b33866fa9ca0d08fe5e51\n"
+  },
+  "edge-transition": {
+    "exit": 1,
+    "log": "Error: 0_-1_1_2 cache=[false,false,false,true] Cannot read properties of undefined (reading 'width')\n    at global.run (eval at <anonymous> (/workspace/scratch/224545e46284/b6_work/render_matrix.cjs:40:1), <anonymous>:6741:27)\n"
+  },
+  "b5-transition": {
+    "exit": 1,
+    "log": "Error: 0_-1_1_2 cache=[false,false,false,true] Cannot read properties of undefined (reading 'width')\n    at global.run (eval at <anonymous> (/workspace/scratch/224545e46284/b6_work/render_matrix.cjs:40:1), <anonymous>:7028:27)\n"
+  },
+  "pwa": {
+    "kind": "simulated ServiceWorker environment, actual script and file bytes",
+    "cache": "mpb5-0ec07c12a386",
+    "html_sha256": "d50c775d135fe77ad275b29c47b7a7e5b7fddbd335f1b6ec7174704b975fcb1f",
+    "checks": [
+      "install caches 5 files with reload",
+      "activation removes prior candidate only",
+      "offline root/index and 4 assets byte-exact, no network",
+      "cross-origin and non-GET ignored",
+      "failed network install does not skipWaiting or replace active cache",
+      "successful update and subsequent offline navigation"
+    ]
+  },
+  "render_matrix": {
+    "candidate": [
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "7ffdda6c0e10a0a9c7a2f21d7d09280a2ab86cf5db7a7d6f032e2df775bcbf62"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "4b615ea1f9f27ba777d1a29c2b86a8cd7e11851adc7774030a2d564beda3b8f0"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "ec1c6942d939b724ef6fb1559c2d401442bc2f3fa36a647385ae67a15bd6e38a"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "05b0fb641db35234a2c26ac5d10a59083574c4ed4442383ce5a3bac55e1ced42"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "54eb469e0a092600cd53b81c6829fa7fd4412a4c0264bf812a7fbaf79e498c93"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "11d67927bc64fc7f0c5cb527492d4285fbc7e6b94cf91cee689d5270e218f593"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "61112abb84f97064540a154b563429314a36a32993d575c9e0861d7aff09abe0"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "e1085651d567aa5dfa09ac0f3775e1b3fba7a1395d7b02329758eb284c3ddf50"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "57102b88c5fdf1e1cf1a87c6a54ff1906909d266615046d6578b0848ffd30879"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "98164cbed8bcbd2e8b0e3c66892c27c8949f90ac8bd443273e44ba052b563491"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "5642bdbb385341dee262c8ad1d91f96ab9156b2a2a2771daf3de4f94200a4166"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "49e435a956ab148067c14c1e960b9f0209e058c00896d4c7e53b78eac6c3c32c"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "42a992992f37d9dce69029e82eac46a7fa705e592e1ad12f457a82b6d25a8a32"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "25fe2574aad85331b6092a11e894f7cff28ea0512b986d3686e01e9522c61e51"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "a5531a402fdf3a84e201ad578f0bad2fa5392b4df5fb1f5b34b1b99e6cc6b2dd"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "3037fa7e3888d781549cc1f9b337435b59677a3205f0c5b7954951807c1f3959"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "6bc30230b9053df409b34ad6bb3e7cbe9903cb86f446b87b6098a824a7f69c0a"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "0406650661ad49f70c5db0b064d5a719c80523bef21cfc9c5f3c62639d6ce504"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "889098d4842c0bdd270c0e85fbccefccddd9ff14c23f943cfdfa26cd16168a8b"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "44035e710dac9d7856a3b5a3e234816b1cfd3d067a49f428ebbee687a51be66c"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "b2a547a1c84a9d564e076ed5bcf6656971e1eca37092ceb9abb61fdfccd66515"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "f7a2cbf80f6577fd3a7fa55e3bc5c73952080ce1f42f2479bb3742eeeecf0019"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "bcadce9bee97b46c55fe069412be0b339c1102f86d47d6204582e9a819f49fef"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "0eef5a2dada2e2842136c1576d67e67fba46aca4bdc7c83d28ff2dcaffcc9281"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "d00de047b4e5dbd5269b1e96774dbdbb10e04abaa2525fffcb66be91cf0a95c5"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "8fd1931c01ffe5a9dd5a3fa7e5789240a5c662aaa3743eac63bbf9cd200ca5e1"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "fb4f8e1b2d4f99e99f13bd13c674ba57a478593344ecf6f0d209144e2d82949e"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "c5f7e04e629f03a0445ce4ed1dbdc514bfc63c8a67ef9e83e6c79bea0498635f"
+      }
+    ],
+    "b5_masked": [
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "7ffdda6c0e10a0a9c7a2f21d7d09280a2ab86cf5db7a7d6f032e2df775bcbf62"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "4b615ea1f9f27ba777d1a29c2b86a8cd7e11851adc7774030a2d564beda3b8f0"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "ec1c6942d939b724ef6fb1559c2d401442bc2f3fa36a647385ae67a15bd6e38a"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "05b0fb641db35234a2c26ac5d10a59083574c4ed4442383ce5a3bac55e1ced42"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "54eb469e0a092600cd53b81c6829fa7fd4412a4c0264bf812a7fbaf79e498c93"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "11d67927bc64fc7f0c5cb527492d4285fbc7e6b94cf91cee689d5270e218f593"
+      },
+      {
+        "side": 0,
+        "sign": -1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "61112abb84f97064540a154b563429314a36a32993d575c9e0861d7aff09abe0"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "e1085651d567aa5dfa09ac0f3775e1b3fba7a1395d7b02329758eb284c3ddf50"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "57102b88c5fdf1e1cf1a87c6a54ff1906909d266615046d6578b0848ffd30879"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "98164cbed8bcbd2e8b0e3c66892c27c8949f90ac8bd443273e44ba052b563491"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "5642bdbb385341dee262c8ad1d91f96ab9156b2a2a2771daf3de4f94200a4166"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "49e435a956ab148067c14c1e960b9f0209e058c00896d4c7e53b78eac6c3c32c"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "42a992992f37d9dce69029e82eac46a7fa705e592e1ad12f457a82b6d25a8a32"
+      },
+      {
+        "side": 0,
+        "sign": 1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "25fe2574aad85331b6092a11e894f7cff28ea0512b986d3686e01e9522c61e51"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "a5531a402fdf3a84e201ad578f0bad2fa5392b4df5fb1f5b34b1b99e6cc6b2dd"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "3037fa7e3888d781549cc1f9b337435b59677a3205f0c5b7954951807c1f3959"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "6bc30230b9053df409b34ad6bb3e7cbe9903cb86f446b87b6098a824a7f69c0a"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "0406650661ad49f70c5db0b064d5a719c80523bef21cfc9c5f3c62639d6ce504"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "889098d4842c0bdd270c0e85fbccefccddd9ff14c23f943cfdfa26cd16168a8b"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "44035e710dac9d7856a3b5a3e234816b1cfd3d067a49f428ebbee687a51be66c"
+      },
+      {
+        "side": 1,
+        "sign": -1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "b2a547a1c84a9d564e076ed5bcf6656971e1eca37092ceb9abb61fdfccd66515"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "f7a2cbf80f6577fd3a7fa55e3bc5c73952080ce1f42f2479bb3742eeeecf0019"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "bcadce9bee97b46c55fe069412be0b339c1102f86d47d6204582e9a819f49fef"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 0,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "0eef5a2dada2e2842136c1576d67e67fba46aca4bdc7c83d28ff2dcaffcc9281"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 0,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "d00de047b4e5dbd5269b1e96774dbdbb10e04abaa2525fffcb66be91cf0a95c5"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 1,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "8fd1931c01ffe5a9dd5a3fa7e5789240a5c662aaa3743eac63bbf9cd200ca5e1"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 2,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "fb4f8e1b2d4f99e99f13bd13c674ba57a478593344ecf6f0d209144e2d82949e"
+      },
+      {
+        "side": 1,
+        "sign": 1,
+        "mode": 1,
+        "camera": 2,
+        "width": 1600,
+        "height": 904,
+        "nonzero": 1446400,
+        "sha256": "c5f7e04e629f03a0445ce4ed1dbdc514bfc63c8a67ef9e83e6c79bea0498635f"
+      }
+    ],
+    "edge_masked_comparison": [
+      {
+        "key": "0_-1_0_0",
+        "pixels": 20282,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "7150dfb438b794d636d373c2099aec03574ab0002aa4919195b35ac5b7e25992",
+        "candidate_sha": "7ffdda6c0e10a0a9c7a2f21d7d09280a2ab86cf5db7a7d6f032e2df775bcbf62"
+      },
+      {
+        "key": "0_-1_0_1",
+        "pixels": 14209,
+        "total": 1446400,
+        "delta_max": 133,
+        "edge_sha": "1a5a9378177b0202cde8b3cf800f82000ae1a67f81a81ca38261f0189c45c76a",
+        "candidate_sha": "4b615ea1f9f27ba777d1a29c2b86a8cd7e11851adc7774030a2d564beda3b8f0"
+      },
+      {
+        "key": "0_-1_0_2",
+        "pixels": 17289,
+        "total": 1446400,
+        "delta_max": 112,
+        "edge_sha": "1e4a24ee0aa61891e0072b9d9f516e4bbe5341a856013faf6ca182357419723d",
+        "candidate_sha": "ec1c6942d939b724ef6fb1559c2d401442bc2f3fa36a647385ae67a15bd6e38a"
+      },
+      {
+        "key": "0_-1_2_0",
+        "pixels": 20284,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "7d83cdaee67d5ffdc426e30a8aed0f640564b538ff963a7bea25132b6cb75348",
+        "candidate_sha": "05b0fb641db35234a2c26ac5d10a59083574c4ed4442383ce5a3bac55e1ced42"
+      },
+      {
+        "key": "0_-1_2_1",
+        "pixels": 14205,
+        "total": 1446400,
+        "delta_max": 133,
+        "edge_sha": "c1806d04ac4b7f9bdb8bfa7c07bacb23a2c3b20411e081ad39a8427e1cac3ea0",
+        "candidate_sha": "54eb469e0a092600cd53b81c6829fa7fd4412a4c0264bf812a7fbaf79e498c93"
+      },
+      {
+        "key": "0_-1_2_2",
+        "pixels": 12265,
+        "total": 1446400,
+        "delta_max": 108,
+        "edge_sha": "e1fcafe277e069f51b39b4595b5bdf12b402897e2a8989a13bd8adc4f0c5610b",
+        "candidate_sha": "11d67927bc64fc7f0c5cb527492d4285fbc7e6b94cf91cee689d5270e218f593"
+      },
+      {
+        "key": "0_-1_1_2",
+        "pixels": 0,
+        "total": 1446400,
+        "delta_max": 0,
+        "edge_sha": "61112abb84f97064540a154b563429314a36a32993d575c9e0861d7aff09abe0",
+        "candidate_sha": "61112abb84f97064540a154b563429314a36a32993d575c9e0861d7aff09abe0"
+      },
+      {
+        "key": "0_1_0_0",
+        "pixels": 18336,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "09a8dd2e17674448d6e246ab274e563d8f7ded32a15ca18c84a1a4489d1f445b",
+        "candidate_sha": "e1085651d567aa5dfa09ac0f3775e1b3fba7a1395d7b02329758eb284c3ddf50"
+      },
+      {
+        "key": "0_1_0_1",
+        "pixels": 17684,
+        "total": 1446400,
+        "delta_max": 116,
+        "edge_sha": "854c2b5272bcc98ab004960307c7f2dc759b54f764a1694b1ba80fbb034b8e38",
+        "candidate_sha": "57102b88c5fdf1e1cf1a87c6a54ff1906909d266615046d6578b0848ffd30879"
+      },
+      {
+        "key": "0_1_0_2",
+        "pixels": 19623,
+        "total": 1446400,
+        "delta_max": 112,
+        "edge_sha": "b971e5554aa7a2cca41a20a538f9b232d286ca477368af2226d9d93895e72331",
+        "candidate_sha": "98164cbed8bcbd2e8b0e3c66892c27c8949f90ac8bd443273e44ba052b563491"
+      },
+      {
+        "key": "0_1_2_0",
+        "pixels": 18333,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "3327fd337ebfae85ac0db31cc3ec513a101f238c9d35483224f860a10eeb7e47",
+        "candidate_sha": "5642bdbb385341dee262c8ad1d91f96ab9156b2a2a2771daf3de4f94200a4166"
+      },
+      {
+        "key": "0_1_2_1",
+        "pixels": 17667,
+        "total": 1446400,
+        "delta_max": 116,
+        "edge_sha": "795e64de9dafa4dfb2fd5bee57da7cae93750577fe7bc63d3df3f230e6f866d5",
+        "candidate_sha": "49e435a956ab148067c14c1e960b9f0209e058c00896d4c7e53b78eac6c3c32c"
+      },
+      {
+        "key": "0_1_2_2",
+        "pixels": 13173,
+        "total": 1446400,
+        "delta_max": 108,
+        "edge_sha": "3638fbde95ece3636969b56597de580e6349f8502a0744096e6626dc9046ec8a",
+        "candidate_sha": "42a992992f37d9dce69029e82eac46a7fa705e592e1ad12f457a82b6d25a8a32"
+      },
+      {
+        "key": "0_1_1_2",
+        "pixels": 0,
+        "total": 1446400,
+        "delta_max": 0,
+        "edge_sha": "25fe2574aad85331b6092a11e894f7cff28ea0512b986d3686e01e9522c61e51",
+        "candidate_sha": "25fe2574aad85331b6092a11e894f7cff28ea0512b986d3686e01e9522c61e51"
+      },
+      {
+        "key": "1_-1_0_0",
+        "pixels": 12851,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "df4aab066f3f670c519e8b35c8c482242f2ed09656b1fd18210ddef19b152b0b",
+        "candidate_sha": "a5531a402fdf3a84e201ad578f0bad2fa5392b4df5fb1f5b34b1b99e6cc6b2dd"
+      },
+      {
+        "key": "1_-1_0_1",
+        "pixels": 17353,
+        "total": 1446400,
+        "delta_max": 141,
+        "edge_sha": "19454b523aeac1abc71caa1e883b2f2b010405ca1580122f8c48ac7a26ff6233",
+        "candidate_sha": "3037fa7e3888d781549cc1f9b337435b59677a3205f0c5b7954951807c1f3959"
+      },
+      {
+        "key": "1_-1_0_2",
+        "pixels": 18526,
+        "total": 1446400,
+        "delta_max": 112,
+        "edge_sha": "84c00197199112ea8c18864a38c6d4941b31a32b071b2ca4349e4a3adf4ce7ff",
+        "candidate_sha": "6bc30230b9053df409b34ad6bb3e7cbe9903cb86f446b87b6098a824a7f69c0a"
+      },
+      {
+        "key": "1_-1_2_0",
+        "pixels": 12849,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "061db67a84c5b4263990205581dbd75911a03207a83c21e186cf76602d01bc09",
+        "candidate_sha": "0406650661ad49f70c5db0b064d5a719c80523bef21cfc9c5f3c62639d6ce504"
+      },
+      {
+        "key": "1_-1_2_1",
+        "pixels": 17359,
+        "total": 1446400,
+        "delta_max": 141,
+        "edge_sha": "92bfd0c4712670b87567a59dfdc46f64ea7c6eda9942f90db24051496ab45bf6",
+        "candidate_sha": "889098d4842c0bdd270c0e85fbccefccddd9ff14c23f943cfdfa26cd16168a8b"
+      },
+      {
+        "key": "1_-1_2_2",
+        "pixels": 15869,
+        "total": 1446400,
+        "delta_max": 108,
+        "edge_sha": "e3b06e38338d1baf4ed003a5eabfb507cd514585ac936c66f764d5d3982e9001",
+        "candidate_sha": "44035e710dac9d7856a3b5a3e234816b1cfd3d067a49f428ebbee687a51be66c"
+      },
+      {
+        "key": "1_-1_1_2",
+        "pixels": 0,
+        "total": 1446400,
+        "delta_max": 0,
+        "edge_sha": "b2a547a1c84a9d564e076ed5bcf6656971e1eca37092ceb9abb61fdfccd66515",
+        "candidate_sha": "b2a547a1c84a9d564e076ed5bcf6656971e1eca37092ceb9abb61fdfccd66515"
+      },
+      {
+        "key": "1_1_0_0",
+        "pixels": 12150,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "01794570f98ba4d3c8cad9cf414cbf460790c68c392e2a3c335a0e89e8aa7651",
+        "candidate_sha": "f7a2cbf80f6577fd3a7fa55e3bc5c73952080ce1f42f2479bb3742eeeecf0019"
+      },
+      {
+        "key": "1_1_0_1",
+        "pixels": 14897,
+        "total": 1446400,
+        "delta_max": 156,
+        "edge_sha": "edb9097b746c983c54d590e314d48778317fca8d4fbdaafb6e105abc9974f2a7",
+        "candidate_sha": "bcadce9bee97b46c55fe069412be0b339c1102f86d47d6204582e9a819f49fef"
+      },
+      {
+        "key": "1_1_0_2",
+        "pixels": 16350,
+        "total": 1446400,
+        "delta_max": 112,
+        "edge_sha": "f7b2ce03d561c73e5c4fc135353cf81142a0b1cb3240549e3362835f90f1ab53",
+        "candidate_sha": "0eef5a2dada2e2842136c1576d67e67fba46aca4bdc7c83d28ff2dcaffcc9281"
+      },
+      {
+        "key": "1_1_2_0",
+        "pixels": 12151,
+        "total": 1446400,
+        "delta_max": 104,
+        "edge_sha": "fe3da0ed2974a6412e66720086d44c83a51056a03bedd17ea69d6417465cf9b9",
+        "candidate_sha": "d00de047b4e5dbd5269b1e96774dbdbb10e04abaa2525fffcb66be91cf0a95c5"
+      },
+      {
+        "key": "1_1_2_1",
+        "pixels": 14897,
+        "total": 1446400,
+        "delta_max": 156,
+        "edge_sha": "1d36af9a6266ea52a1d5ac0487dca56d7910948f4533cfeaf4f6a803c8f438af",
+        "candidate_sha": "8fd1931c01ffe5a9dd5a3fa7e5789240a5c662aaa3743eac63bbf9cd200ca5e1"
+      },
+      {
+        "key": "1_1_2_2",
+        "pixels": 13482,
+        "total": 1446400,
+        "delta_max": 108,
+        "edge_sha": "5d6339c2bc8cab5cf96126f6803c4980e353cff3decab34171ac40bc169c3f8e",
+        "candidate_sha": "fb4f8e1b2d4f99e99f13bd13c674ba57a478593344ecf6f0d209144e2d82949e"
+      },
+      {
+        "key": "1_1_1_2",
+        "pixels": 0,
+        "total": 1446400,
+        "delta_max": 0,
+        "edge_sha": "c5f7e04e629f03a0445ce4ed1dbdc514bfc63c8a67ef9e83e6c79bea0498635f",
+        "candidate_sha": "c5f7e04e629f03a0445ce4ed1dbdc514bfc63c8a67ef9e83e6c79bea0498635f"
+      }
+    ]
+  },
+  "input": {
+    "candidate_sha256": "d50c775d135fe77ad275b29c47b7a7e5b7fddbd335f1b6ec7174704b975fcb1f",
+    "candidate_git_blob": "0ec07c12a3864327854b2bbbed3d6065126f1d3d",
+    "b5_git_blob": "7efb897eba4282e7995eec8984926f9485ae5cca",
+    "edge_git_blob": "39505bdcb03bbd49ebb433bfc4ec5fcdf64ec4e8",
+    "u7_commit": "9445356a57bfc222d32de9d917b687e13235528f"
+  }
+}
